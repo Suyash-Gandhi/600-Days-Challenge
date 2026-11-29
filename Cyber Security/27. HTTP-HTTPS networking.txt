@@ -1,0 +1,595 @@
+# 27. HTTP/HTTPS Networking
+
+## 1. What is HTTP?
+
+HTTP (Hypertext Transfer Protocol) is a communication protocol used by web browsers and web servers to exchange information over the internet.
+
+Whenever you open a website, your browser communicates with its server using HTTP or HTTPS.
+
+For example, when you visit `https://www.google.com`:
+
+1. Your browser sends a request to Google's server.
+2. Google's server processes the request.
+3. The server sends back a response.
+4. Your browser displays the webpage.
+
+HTTP follows a request-response model, meaning the client sends a request and the server returns a response.
+
+[A Guide to HTTP Live Streaming (HLS) | Uploadcare](https://images.openai.com/static-rsc-4/DNq49p8u5ngDJV2Vpy0WxnQZNI96sMpTxYh4YUlZsDlEgRK0xX8upMR2UeGjkvUfdBNZRN6LTgcPQESS6WBj4mRwhVXBfdUEvV9mLwmFwOO5ljCXvyEFMiDKWyy4xT7DvhkALuTzAPTNGv5sHLSpgGR5NGezqwXXHelPsOyXGZQ?purpose=inline)
+
+[uploadcare.com](https://uploadcare.com/blog/hls-guide/?utm_source=chatgpt.com)
+
+### Important characteristics of HTTP
+
+- It works at the application layer.
+- It follows a client-server architecture.
+- It is stateless, meaning each request is independent by default.
+- It supports different data formats, including HTML, JSON, XML and images.
+- It commonly uses TCP for communication with HTTP/1.1 and HTTP/2.
+
+## 2. What is HTTPS?
+
+HTTPS (Hypertext Transfer Protocol Secure) is the secure version of HTTP.
+
+It uses TLS (Transport Layer Security) to encrypt communication between the client and server.
+
+For example:
+
+- HTTP: `http://example.com`
+- HTTPS: `https://example.com`
+
+When you use HTTPS, information exchanged between your browser and the server is encrypted.
+
+This makes it difficult for attackers to read or modify the information during transmission.
+
+[Web Development Roadmap for Beginners | DevStepLab](https://images.openai.com/static-rsc-4/6wlfCGIIn5mOb9-8zZqLphY2qTTUdP2RN7Nda_pDlYPHOgJXnRkAVOtfnYBTraBKZn_nAkqF4gFyvUf9YcnztC2m7QQQfI6xfUlY8QlycWriZETpToka2qgjOOrhrN1pdyW9QVUdHEzjf4eIzrNF9t283-GbtXC54kyrD74DBNc?purpose=inline)
+
+[devsteplab.com](https://devsteplab.com/guides/web-development-roadmap-for-beginners/?utm_source=chatgpt.com)
+
+### Three important security features of HTTPS
+
+1. Encryption
+
+Data is converted into an unreadable form during transmission.
+
+For example, if you enter your password on a website, HTTPS protects it from being easily read by someone monitoring the network.
+
+2. Authentication
+
+TLS certificates help verify that the server belongs to the domain you intended to visit.
+
+This helps prevent attackers from impersonating legitimate websites.
+
+3. Data Integrity
+
+HTTPS helps ensure that information is not modified during transmission without detection.
+
+### HTTP vs HTTPS
+
+| Feature         | HTTP                     | HTTPS                    |
+| --------------- | ------------------------ | ------------------------ |
+| Security        | Not encrypted            | Encrypted                |
+| Protocol        | HTTP                     | HTTP over TLS            |
+| Default port    | 80                       | 443                      |
+| Authentication  | No TLS authentication    | TLS certificates         |
+| Data protection | No transport encryption  | Encryption and integrity |
+| Usage           | Non-secure communication | Secure web communication |
+
+Important: HTTPS does not guarantee that a website itself is trustworthy. A phishing website can also use HTTPS.
+
+## 3. HTTP Request and Response
+
+HTTP communication mainly involves two components:
+
+- HTTP Request: Message sent by the client to the server.
+- HTTP Response: Message sent by the server back to the client.
+
+### A. HTTP Request
+
+When you visit a website or submit a form, your browser sends an HTTP request.
+
+An HTTP request generally contains:
+
+1. Request Method
+2. URL or Path
+3. HTTP Version
+4. Headers
+5. Body (optional)
+
+Example:
+
+```
+POST /api/login HTTP/1.1
+Host: example.com
+Content-Type: application/json
+Authorization: Bearer token123
+
+{
+  "email": "user@example.com",
+  "password": "mypassword"
+}
+```
+
+Explanation:
+
+- `POST`: The HTTP method.
+- `/api/login`: The requested endpoint.
+- `HTTP/1.1`: HTTP version.
+- `Host`: The destination hostname.
+- `Content-Type`: Format of the request body.
+- `Authorization`: Authentication information.
+- Request body: Contains the login credentials.
+
+### B. HTTP Response
+
+After processing the request, the server sends an HTTP response.
+
+Example:
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "message": "Login successful",
+  "userId": 101
+}
+```
+
+Explanation:
+
+- `HTTP/1.1`: HTTP version.
+- `200 OK`: Status code indicating success.
+- `Content-Type`: Response data format.
+- Response body: Contains the returned information.
+
+[Что такое HTTP и HTTPS простыми словами и зачем это нужно в IT](https://images.openai.com/static-rsc-4/Nsf52OKPsxbmH8vmyxYEOvNm7Nn5KoRb7Z4dW2mRifTcQMHaLzGbP9nVh-npVkp8quxz_oJRY_YeeDLS5z7EEb9bhZ0MXeaY0ufViLVFtMPzoSrwwowZQVzRej70eykkC34KGspQygEtkxOGuK8AQGHaUTXWZ_R9GE2LtpmCBQY?purpose=inline)
+
+[maxitet.ru](https://maxitet.ru/media/chto-takoe-http-i-zachem-ego-ponimat?utm_source=chatgpt.com)
+
+## 4. HTTP Methods
+
+HTTP methods tell the server what action the client wants to perform.
+
+The most commonly used methods are:
+
+| Method  | Purpose                                  | Example                 |
+| ------- | ---------------------------------------- | ----------------------- |
+| GET     | Retrieve information                     | Get user details        |
+| POST    | Create or submit data                    | Register a user         |
+| PUT     | Replace an existing resource             | Replace user profile    |
+| PATCH   | Partially update a resource              | Update username         |
+| DELETE  | Delete a resource                        | Delete an account       |
+| HEAD    | Retrieve headers without response body   | Check resource metadata |
+| OPTIONS | Discover supported communication options | Check allowed methods   |
+
+### Example
+
+Suppose you have a user management API:
+
+```
+GET /api/users
+POST /api/users
+PUT /api/users/10
+PATCH /api/users/10
+DELETE /api/users/10
+```
+
+These requests perform different operations on users.
+
+### Important concept: Idempotency
+
+An HTTP method is called idempotent if performing the same request multiple times has the same intended effect as performing it once.
+
+Examples:
+
+- GET: Idempotent.
+- PUT: Idempotent.
+- DELETE: Idempotent in terms of intended server state.
+- POST: Generally not idempotent.
+- PATCH: Depends on the operation.
+
+For example, sending the same payment creation POST request multiple times might create multiple payments unless the application uses an idempotency mechanism.
+
+## 5. HTTP Status Codes
+
+HTTP status codes tell the client what happened when the server processed a request.
+
+They are divided into five categories.
+
+| Category | Meaning       |
+| -------- | ------------- |
+| 1xx      | Informational |
+| 2xx      | Successful    |
+| 3xx      | Redirection   |
+| 4xx      | Client errors |
+| 5xx      | Server errors |
+
+### Important HTTP status codes
+
+1xx – Informational
+
+- `100 Continue`: Client can continue sending its request.
+- `101 Switching Protocols`: Server agrees to switch protocols.
+
+2xx – Success
+
+- `200 OK`: Request successful.
+- `201 Created`: Resource successfully created.
+- `202 Accepted`: Request accepted for processing.
+- `204 No Content`: Request successful, but no response body.
+
+3xx – Redirection
+
+- `301 Moved Permanently`: Resource has permanently moved.
+- `302 Found`: Temporary redirection.
+- `304 Not Modified`: Cached resource can be reused.
+
+4xx – Client Errors
+
+- `400 Bad Request`: Invalid request.
+- `401 Unauthorized`: Authentication is required or has failed.
+- `403 Forbidden`: Client does not have permission.
+- `404 Not Found`: Requested resource does not exist.
+- `405 Method Not Allowed`: HTTP method is not supported for that resource.
+- `429 Too Many Requests`: Too many requests were sent.
+
+5xx – Server Errors
+
+- `500 Internal Server Error`: Unexpected server error.
+- `502 Bad Gateway`: Invalid response from an upstream server.
+- `503 Service Unavailable`: Server is temporarily unavailable.
+- `504 Gateway Timeout`: Upstream server did not respond in time.
+
+### Important security distinction
+
+- 401: The user is not successfully authenticated.
+- 403: The user is authenticated or identified, but does not have permission to access the resource.
+
+For example, a student trying to access an administrator-only endpoint should receive `403 Forbidden`.
+
+## 6. HTTP Headers
+
+HTTP headers provide additional information about requests and responses.
+
+They communicate details such as content type, authentication, caching and browser behavior.
+
+### Common HTTP headers
+
+| Header        | Purpose                                    |
+| ------------- | ------------------------------------------ |
+| Host          | Specifies the destination hostname         |
+| User-Agent    | Identifies the client application          |
+| Content-Type  | Specifies the format of the data           |
+| Accept        | Specifies acceptable response formats      |
+| Authorization | Contains authentication credentials        |
+| Cookie        | Sends stored cookies                       |
+| Set-Cookie    | Server instructs browser to store a cookie |
+| Cache-Control | Controls caching behavior                  |
+| Origin        | Identifies the origin of a request         |
+| Referer       | Indicates the referring page               |
+
+### Example
+
+```
+GET /api/profile HTTP/1.1
+Host: example.com
+Authorization: Bearer abc123
+Accept: application/json
+User-Agent: Chrome
+```
+
+Here, the browser is requesting profile information and sending an authentication token.
+
+### Security-related HTTP headers
+
+Some headers help protect websites against common attacks.
+
+| Header                    | Security purpose                    |
+| ------------------------- | ----------------------------------- |
+| Strict-Transport-Security | Forces browsers to use HTTPS        |
+| Content-Security-Policy   | Restricts allowed content sources   |
+| X-Content-Type-Options    | Helps prevent MIME-type sniffing    |
+| Referrer-Policy           | Controls referrer information       |
+| Permissions-Policy        | Controls access to browser features |
+
+For example:
+
+```
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+```
+
+This tells the browser to use HTTPS for the specified period.
+
+## 7. HTTP Cookies and Sessions
+
+HTTP is stateless.
+
+This means the server does not automatically remember previous requests made by a client.
+
+For example:
+
+1. You log in to a website.
+2. You open your profile.
+3. You visit your dashboard.
+
+Without some mechanism for maintaining state, the server would not automatically know that all three requests belong to the same logged-in user.
+
+Cookies and sessions help solve this problem.
+
+### A. Cookies
+
+Cookies are small pieces of information stored by the browser.
+
+The server can send a cookie using the `Set-Cookie` header.
+
+Example:
+
+```
+Set-Cookie: sessionId=abc123; HttpOnly; Secure; SameSite=Lax
+```
+
+The browser stores this cookie and may automatically send it with future matching requests.
+
+Important cookie attributes:
+
+- HttpOnly: Prevents JavaScript from reading the cookie.
+- Secure: Sends the cookie only over secure connections.
+- SameSite: Controls when cookies are sent in cross-site requests.
+- Expires / Max-Age: Controls cookie lifetime.
+
+### B. Sessions
+
+A session stores user-related state on the server.
+
+For example:
+
+- User ID
+- Login status
+- Session expiration
+- Authentication information
+
+The browser stores a session identifier, usually in a cookie.
+
+When another request arrives, the server uses that identifier to find the corresponding session.
+
+[JWT Authentication Tutorial with Node JS - DEV Community](https://images.openai.com/static-rsc-4/KNpoKJIT_tZrabJVPnWS2fddxo_Hc4JY6kA4rm_9vCjUeLoubOFphHa2y4u2cDz4NLtVWMDSatChlnKFWBkLkpwCFKRvZkumqlvoLdQywPiwQxxOq_DfMtQtwjFhm6Dmr9a2wVQNu7n2D0ADKJtRP1vKkcV4jUmZ0Jv0d79oE0I?purpose=inline)
+
+[dev.to](https://dev.to/harsha/jwt-authentication-tutorial-with-node-js-3bgo?utm_source=chatgpt.com)
+
+### Cookies vs Sessions
+
+| Cookies                           | Sessions                                        |
+| --------------------------------- | ----------------------------------------------- |
+| Stored in browser                 | Usually stored on server                        |
+| Can contain small amounts of data | Can contain larger amounts of application state |
+| Sent with matching requests       | Identified using a session identifier           |
+| Can have expiration dates         | Usually have server-controlled expiration       |
+
+Security note: Session IDs should be unpredictable, protected with Secure and HttpOnly cookie attributes where appropriate, and regenerated after login to prevent session fixation.
+
+## 8. TLS Handshake and HTTPS Communication
+
+TLS (Transport Layer Security) is the protocol that provides security to HTTPS communication.
+
+Before securely exchanging application data, the client and server establish a TLS connection.
+
+A simplified TLS 1.3 handshake works as follows:
+
+1. Client Hello: Browser sends supported TLS versions, cipher suites and key exchange information.
+2. Server Hello: Server selects the security parameters and sends its key exchange information.
+3. Certificate Verification: Server provides its digital certificate, which the browser validates.
+4. Key Establishment: Both sides derive shared encryption keys.
+5. Secure Communication: HTTP data is exchanged using encryption.
+
+[SSL Policy](https://images.openai.com/static-rsc-4/DQ-qiI_jnCD_sWOzn7JTmpYwFA9G8WRf3HM-VS0_LWQYWUK1TCwrpxVLj5-KjU11di5rn8iGpXT2Kk9qAPdaWPLdoj5EB3isyHqvfdlxnhdHCy6T09J9L2F2rNc0BnlAcrgX06C6MBmVzoR4o-pHqqnkIujqhbC-yJqld_B1Nk0?purpose=inline)
+
+[secure.cisco.com](https://secure.cisco.com/secure-firewall/v7.2/docs/ssl-policy?utm_source=chatgpt.com)
+
+### What is a digital certificate?
+
+A digital certificate is an electronic document that connects a domain name with a public key.
+
+It is generally issued by a trusted Certificate Authority (CA).
+
+For example, when you visit `https://example.com`, your browser checks whether the certificate is valid for that domain and whether it chains to a trusted CA.
+
+If certificate verification fails, the browser may display a security warning.
+
+### What is a Certificate Authority?
+
+A Certificate Authority is an organization trusted to issue and sign digital certificates.
+
+Examples include:
+
+- Let's Encrypt
+- DigiCert
+- GlobalSign
+
+Important: TLS 1.3 normally uses a single round trip for its full handshake. TLS 1.2 commonly requires two round trips.
+
+## 9. HTTP Versions
+
+HTTP has evolved over time to improve performance, security and communication efficiency.
+
+| Version  | Main features                                       |
+| -------- | --------------------------------------------------- |
+| HTTP/1.0 | Basic request-response communication                |
+| HTTP/1.1 | Persistent connections and improved caching         |
+| HTTP/2   | Multiplexing, binary framing and header compression |
+| HTTP/3   | Uses QUIC over UDP instead of TCP                   |
+
+### HTTP/1.1
+
+- Supports persistent connections.
+- Allows multiple requests over the same TCP connection.
+- Can suffer from application-level head-of-line blocking when requests are pipelined.
+
+### HTTP/2
+
+- Uses binary framing.
+- Supports multiplexing, allowing multiple streams over one connection.
+- Uses HPACK header compression.
+- Usually operates over TLS in browsers.
+
+### HTTP/3
+
+- Uses QUIC, which runs over UDP.
+- Supports independent streams.
+- Reduces the impact of packet loss on unrelated streams.
+- Integrates TLS 1.3 into QUIC.
+
+[The Transport Layer Rethink](https://images.openai.com/static-rsc-4/tt818SYNsXYi-smtpATEJfVg6xvKHA9RzegR9pCr8ivAl4dcO1JXSFScLmOo2pcf9ivBdg71nFXNu6k7DotoqgcVjR8PeaSjz1lFonCpz7Sg-t7BrPclzu9X4UpYb4gfv-AeJEFvR3Zxv5xSKVLYkt4DvKXLxOFHFXaie8qNbRc?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/pulse/transport-layerrethink-sanjay-basu-phd-bmsjc?utm_source=chatgpt.com)
+
+## 10. HTTP/HTTPS Security Vulnerabilities
+
+HTTP and HTTPS are important topics in cybersecurity because attackers frequently target web communication.
+
+Some common vulnerabilities and attack techniques include:
+
+### A. Man-in-the-Middle (MITM) Attack
+
+An attacker secretly positions themselves between two communicating parties.
+
+They may attempt to intercept or modify communication.
+
+HTTPS with properly validated TLS certificates helps protect against this attack.
+
+### B. HTTP Request Smuggling
+
+This vulnerability occurs when front-end and back-end servers interpret the boundaries of HTTP requests differently.
+
+An attacker may exploit this disagreement to make one server process unintended requests.
+
+Commonly discussed techniques include:
+
+- CL.TE
+- TE.CL
+- TE.TE
+
+These refer to disagreements involving `Content-Length` and `Transfer-Encoding` headers.
+
+### C. Cookie Theft
+
+Attackers may steal session cookies through techniques such as cross-site scripting (XSS) or network interception when communication is not properly protected.
+
+A stolen session cookie can allow an attacker to impersonate a logged-in user.
+
+### D. SSL Stripping
+
+An attacker attempts to downgrade a victim's connection from HTTPS to HTTP, removing transport encryption.
+
+HSTS helps prevent this by instructing browsers to use HTTPS.
+
+### E. HTTP Header Injection
+
+An attacker manipulates input that is inserted into HTTP response headers.
+
+This can potentially lead to response splitting, cache poisoning or other attacks.
+
+### F. Weak TLS Configuration
+
+Outdated TLS versions, weak cipher suites, expired certificates or incorrect certificate validation can weaken HTTPS security.
+
+## 11. Practical Example: HTTP Communication in a Web Application
+
+Consider a login system built using Next.js and NestJS.
+
+When a user logs in:
+
+1. Browser (Next.js)
+
+User enters email and password
+
+HTTPS POST request
+
+2. NestJS Backend
+
+Receives and validates credentials
+
+Database query
+
+3. PostgreSQL Database
+
+Checks user credentials
+
+Returns user information
+
+4. NestJS Backend
+
+Creates session or authentication token
+
+HTTPS response: 200 OK
+
+5. Browser
+
+User is redirected to the dashboard
+
+Example API request:
+
+```
+POST /api/auth/login HTTP/1.1
+Host: cuetplus.com
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "password123"
+}
+```
+
+Possible response:
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "message": "Login successful",
+  "user": {
+    "id": 101,
+    "role": "student"
+  }
+}
+```
+
+In a production application, passwords should be securely hashed in the database, and authentication tokens or session cookies should be handled securely.
+
+## 12. Important Concepts to Remember
+
+| Concept               | Meaning                                          |
+| --------------------- | ------------------------------------------------ |
+| HTTP                  | Protocol for web communication                   |
+| HTTPS                 | HTTP secured using TLS                           |
+| TLS                   | Protocol providing encryption and authentication |
+| SSL                   | Older predecessor to TLS                         |
+| HTTP Method           | Defines the requested operation                  |
+| Status Code           | Indicates the result of a request                |
+| Headers               | Provide additional request/response information  |
+| Cookies               | Small data stored by browsers                    |
+| Sessions              | Server-side mechanism for maintaining user state |
+| Digital Certificate   | Connects a domain identity with a public key     |
+| Certificate Authority | Trusted organization that issues certificates    |
+| HSTS                  | Forces browsers to use HTTPS                     |
+| QUIC                  | Transport protocol used by HTTP/3                |
+
+## 13. Practical Skills to Develop
+
+For cybersecurity and ethical hacking, practice the following:
+
+1. Inspect HTTP requests and responses using browser Developer Tools.
+2. Learn to analyze HTTP headers.
+3. Use Burp Suite to intercept and modify HTTP requests in authorized labs.
+4. Understand cookies, sessions and authentication.
+5. Experiment with GET, POST, PUT, PATCH and DELETE using Postman or Bruno.
+6. Study TLS certificates and inspect certificate errors.
+7. Understand HTTP request smuggling and its variations.
+8. Practice identifying security misconfigurations in HTTP headers.
+9. Learn how HTTPS protects data during transmission.
+10. Analyze HTTP traffic using Wireshark.
+
+Cybersecurity takeaway: HTTP/HTTPS is one of the most important foundations for web penetration testing. Before learning advanced vulnerabilities such as SQL injection, XSS, CSRF and request smuggling, you should understand how HTTP requests, responses, headers, cookies, sessions and TLS work.
+
+For practical learning, I recommend starting with Burp Suite Community Edition and the PortSwigger Web Security Academy. These will help you move from theoretical understanding to real-world web security testing.

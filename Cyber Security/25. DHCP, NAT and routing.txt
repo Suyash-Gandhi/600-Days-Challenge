@@ -1,0 +1,410 @@
+# 25. DHCP, NAT and Routing
+
+These three concepts are important in networking because they help devices obtain IP addresses, communicate with other networks, and send data to the correct destination.
+
+Let's understand each one.
+
+## 1. DHCP (Dynamic Host Configuration Protocol)
+
+DHCP is a network protocol that automatically assigns IP addresses and other network configuration details to devices connected to a network.
+
+Whenever you connect your laptop or smartphone to Wi-Fi, it needs an IP address to communicate with other devices.
+
+Instead of manually configuring an IP address on every device, DHCP handles this automatically.
+
+### How DHCP works
+
+DHCP follows a four-step process commonly called DORA.
+
+## DHCP DORA Process
+
+1. Discover
+
+   The device broadcasts a DHCP Discover message to find an available DHCP server.
+2. Offer
+
+   The DHCP server offers an available IP address to the device.
+3. Request
+
+   The device requests the offered IP address.
+4. Acknowledge
+
+   The DHCP server confirms the assignment and provides network configuration.
+
+[What is DHCP DORA Process](https://images.openai.com/static-rsc-4/A6IvIV-IHtaZekx_QQn6rVFu9zYLP7V_-hhG5Tw0rw0qy_lvHBsozA2v1smM0Vrl0FHdbhvPqxt7mykbaXWcyrpH60hq_oGetfMucuaLcMtW7W3yfqnWsG8xCb3NX-gvSmlAHh9OiGAqlnXvqGR-rRvQzb4SiyzgIEZeF6f4Rd0?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/pulse/what-dhcp-dora-process-mohammed-sami-wn1if?utm_source=chatgpt.com)
+
+### What information does DHCP provide?
+
+A DHCP server can provide:
+
+- IP Address: Unique address assigned to the device, such as `192.168.1.10`.
+- Subnet Mask: Defines which devices belong to the local network.
+- Default Gateway: The router's IP address used to communicate outside the local network.
+- DNS Server: Converts domain names into IP addresses.
+- Lease Time: Determines how long the device can use the assigned IP address.
+
+### DHCP Lease
+
+DHCP addresses are generally assigned for a limited period called a lease.
+
+For example:
+
+1. Your laptop receives IP address `192.168.1.10`.
+2. The lease duration is 24 hours.
+3. Before the lease expires, your laptop attempts to renew it.
+4. If renewal succeeds, it continues using the same IP address.
+
+### DHCP Ports
+
+DHCP uses UDP:
+
+- Server listens on port 67.
+- Client listens on port 68.
+
+Cybersecurity importance:
+
+Attackers can exploit DHCP through attacks such as:
+
+- Rogue DHCP Server: An attacker creates a fake DHCP server and provides malicious network configurations.
+- DHCP Starvation: An attacker sends numerous DHCP requests using fake MAC addresses, exhausting the available IP address pool.
+- DHCP Spoofing: An attacker provides incorrect gateway or DNS information to redirect network traffic.
+
+## 2. NAT (Network Address Translation)
+
+NAT is a technique used by routers to translate private IP addresses into public IP addresses and vice versa.
+
+Consider a home network containing:
+
+- Laptop: `192.168.1.10`
+- Smartphone: `192.168.1.11`
+- Smart TV: `192.168.1.12`
+
+All these devices use private IP addresses.
+
+However, when they access the internet, websites need to communicate with a publicly reachable IP address.
+
+NAT allows multiple devices to share a single public IP address.
+
+### How NAT works
+
+Suppose your laptop wants to visit Google.
+
+[IPv4 Addressing and Subnetting Fundamentals | by Adem Dikkaya | Apr, 2026 | Medium](https://images.openai.com/static-rsc-4/D4kEV61DE_V70RdFEj3l7Nir9DfkPvDglSMraRZNVzJlT0YugmhRAXTOAhmzY0_OKVyVXw5q0orGXGbtM-F-wQMt1JmnS9Ttce3c7RaWiZvW_I3RlMBkSUlX52snTJe_8D8s2A8yQlX0gyfY8g5DC073ZNX8nCRMJxxIdQaHQcs?purpose=inline)
+
+[medium.com](https://medium.com/%40ademdikkaya/ipv4-addressing-and-subnetting-fundamentals-c0ab59ba59ce?utm_source=chatgpt.com)
+
+The process:
+
+1. Your laptop sends a request using its private IP address.
+2. The router receives the request.
+3. The router replaces the private source IP with its public IP address.
+4. It records the translation in its NAT table.
+5. Google's server responds to the router's public IP.
+6. The router checks its NAT table and forwards the response to your laptop.
+
+This allows multiple devices to access the internet using one public IP address.
+
+### Types of NAT
+
+There are three commonly discussed types:
+
+1. Static NAT
+
+- Maps one private IP address to one public IP address.
+- The mapping remains fixed.
+- Often used when an internal server needs a consistent public address.
+
+Example:
+
+`192.168.1.10` → `203.0.113.10`
+
+2. Dynamic NAT
+
+- Maps private IP addresses to public IP addresses from a predefined pool.
+- The mapping is temporary.
+- A public IP is assigned when needed.
+
+3. PAT (Port Address Translation)
+
+Also called NAT Overload.
+
+- Multiple private devices share one public IP address.
+- Different port numbers identify individual connections.
+- This is commonly used in home and office networks.
+
+Example:
+
+| Device | Private IP        | Translated public connection |
+| ------ | ----------------- | ---------------------------- |
+| Laptop | 192.168.1.10:5000 | 203.0.113.5:40001            |
+| Mobile | 192.168.1.11:5000 | 203.0.113.5:40002            |
+| TV     | 192.168.1.12:5000 | 203.0.113.5:40003            |
+
+Notice that all three devices use the same public IP, but different port numbers.
+
+### Private vs Public IP addresses
+
+| Private IP                                     | Public IP                                  |
+| ---------------------------------------------- | ------------------------------------------ |
+| Used inside local networks                     | Used for communication across the internet |
+| Not directly routable over the public internet | Routable over the public internet          |
+| Can be reused in different networks            | Must be globally unique at a given time    |
+| Usually assigned by router/DHCP                | Usually assigned by ISP                    |
+
+Common private IPv4 ranges:
+
+- `10.0.0.0 – 10.255.255.255`
+- `172.16.0.0 – 172.31.255.255`
+- `192.168.0.0 – 192.168.255.255`
+
+Cybersecurity importance:
+
+- NAT can make internal devices less directly reachable from the internet.
+- It does not replace a firewall.
+- Attackers may exploit incorrectly configured port forwarding.
+- NAT traversal techniques can sometimes be abused to establish unwanted connections.
+
+## 3. Routing
+
+Routing is the process of selecting the path through which network packets travel to reach their destination.
+
+Routers are networking devices responsible for forwarding packets between different networks.
+
+For example, when you open a website:
+
+1. Your laptop creates a network packet.
+2. The packet reaches your default gateway (router).
+3. The router examines the destination IP address.
+4. It checks its routing table.
+5. It forwards the packet toward the next router or destination network.
+6. Eventually, the packet reaches the destination server.
+
+[The Life of a Packet | CCNA 200-301](https://images.openai.com/static-rsc-4/BNE-LuCuOHRdT1131iQCSH02R_C6jeHHUxUcLPjN84Cmmxj_ctJ4yktC4DxfoJkfiywUiT7XiC8210_5HuCiV6zVeIvwNCwrtM0v4a5xgedSsnSRujFk2ZynUDtq3Dis-RBEGrKJ28-7r6jWmMI4HTuWanKQM5o5Lk5YuymSnls?purpose=inline)
+
+[pingmynetwork.com](https://pingmynetwork.com/network/ccna-200-301/the-life-of-a-packet?utm_source=chatgpt.com)
+
+### What is a Routing Table?
+
+A routing table is a collection of information that tells a router where to forward packets.
+
+A simplified routing table might look like this:
+
+| Destination network | Next hop           | Interface |
+| ------------------- | ------------------ | --------- |
+| 192.168.1.0/24      | Directly connected | LAN       |
+| 10.0.0.0/8          | 192.168.1.2        | LAN       |
+| 0.0.0.0/0           | 192.168.1.1        | WAN       |
+
+Explanation:
+
+- Destination network: The network where the packet needs to go.
+- Next hop: The next router to which the packet should be forwarded.
+- Interface: The network interface used to send the packet.
+
+### Default Route
+
+A default route is used when a router does not find a more specific matching route for the destination.
+
+It is represented as:
+
+`0.0.0.0/0`
+
+Think of it as saying:
+
+"If I don't know where this destination belongs, send the packet to my default gateway."
+
+### Types of Routing
+
+1. Static Routing
+
+- Routes are manually configured by a network administrator.
+- They do not automatically change when network conditions change.
+- Useful for small and predictable networks.
+
+2. Dynamic Routing
+
+- Routers automatically exchange routing information.
+- They can update routes when network topology changes.
+- Useful for large and complex networks.
+
+Common dynamic routing protocols:
+
+| Protocol | Description                                                                                                     |
+| -------- | --------------------------------------------------------------------------------------------------------------- |
+| RIP      | Uses hop count to determine the route.                                                                          |
+| OSPF     | Uses link-state information to calculate efficient routes.                                                      |
+| BGP      | Exchanges routing information between different autonomous systems, forming the foundation of internet routing. |
+| EIGRP    | Cisco-developed advanced distance-vector routing protocol.                                                      |
+
+### What is Hop Count?
+
+Hop count represents the number of routers a packet passes through to reach its destination.
+
+For example:
+
+Source
+
+Destination
+
+PC
+
+R1
+
+R2
+
+Server
+
+Two routers are crossed, so the packet has 2 router hops.
+
+Cybersecurity importance:
+
+- Attackers may manipulate routing information to redirect network traffic.
+- BGP hijacking can cause internet traffic to follow incorrect routes.
+- Route manipulation can enable man-in-the-middle attacks.
+- Incorrect routing configurations can expose internal networks.
+
+## 4. Difference Between DHCP, NAT and Routing
+
+| Feature      | DHCP                   | NAT                                | Routing                     |
+| ------------ | ---------------------- | ---------------------------------- | --------------------------- |
+| Main purpose | Assign IP addresses    | Translate IP addresses             | Forward packets             |
+| Works with   | IP configuration       | IP addresses and ports             | Network paths               |
+| Main device  | DHCP server/router     | Router/firewall                    | Router                      |
+| Example      | Assigns `192.168.1.10` | Translates private IP to public IP | Sends packets toward Google |
+
+## 5. How They Work Together
+
+Let's understand this through a real-world example.
+
+You connect your laptop to your home Wi-Fi and open YouTube.
+
+[Free Network Diagram Maker | Create Network Topology Online - Figviz](https://images.openai.com/static-rsc-4/yzJRQK6Ua-exNwK8uZrCcfgRMqA62FNUp44_8fk7edSLQlepfj6VObPokf22b8VrkHl2Za1__QKAf9gq7vO4-Sr_vmY47fgwkQwvzkil5wEp9T_y6GRqTvwKCxiz8f1oqIf0NZdL7qhWt06vdnL67v7dm9qV_b35uWP_P-DuykA?purpose=inline)
+
+[figviz.com](https://figviz.com/tools/network-diagram-generator?utm_source=chatgpt.com)
+
+Step 1: DHCP
+
+Your router assigns your laptop an IP address:
+
+`192.168.1.10`
+
+It also provides the subnet mask, default gateway and DNS server.
+
+Step 2: Routing
+
+Your laptop wants to communicate with YouTube's server. Since the destination is outside your local network, it sends the packet to its default gateway.
+
+Step 3: NAT
+
+Your router translates your laptop's private IP address into its public IP address.
+
+Step 4: Internet communication
+
+The packet travels through multiple routers until it reaches YouTube's server.
+
+Step 5: Response
+
+YouTube sends a response back. Your router uses its NAT translation table to forward the response to your laptop.
+
+All three technologies work together to make everyday internet communication possible.
+
+## 6. Important Terms to Remember
+
+| Term          | Meaning                                                                   |
+| ------------- | ------------------------------------------------------------------------- |
+| DHCP          | Automatically assigns IP configurations.                                  |
+| DORA          | Discover, Offer, Request, Acknowledge.                                    |
+| DHCP Lease    | Duration for which an IP is assigned.                                     |
+| NAT           | Translates network addresses.                                             |
+| PAT           | Allows multiple devices to share one public IP using ports.               |
+| Routing       | Determines where packets should travel.                                   |
+| Routing Table | Stores available network routes.                                          |
+| Default Route | Route used when no more specific route matches.                           |
+| Hop Count     | Number of routers crossed.                                                |
+| BGP           | Protocol used to exchange routing information between autonomous systems. |
+
+## 7. Interview Practice Questions
+
+Test your understanding with these questions:
+
+Knowledge Check
+
+5/5 answered
+
+1. What does DORA stand for in DHCP?
+
+Discover, Offer, Request, Acknowledge
+
+Data, Operation, Routing, Address
+
+Discover, Open, Receive, Assign
+
+Dynamic, Offer, Route, Access
+
+Correct
+
+DORA represents the four steps through which a DHCP client obtains its network configuration.
+
+2. Which DHCP ports are used by the client and server?
+
+Client 80, Server 443
+
+Client 68, Server 67
+
+Client 53, Server 54
+
+Client 20, Server 21
+
+Correct
+
+DHCP uses UDP port 67 for the server and UDP port 68 for the client.
+
+3. Which NAT type allows multiple devices to share one public IP using port numbers?
+
+Static NAT
+
+Dynamic NAT
+
+PAT
+
+OSPF
+
+Correct
+
+PAT uses different port numbers to distinguish connections sharing the same public IP.
+
+4. What does 0.0.0.0/0 represent in a routing table?
+
+Loopback route
+
+Default route
+
+Broadcast address
+
+Private network
+
+Correct
+
+It represents the default IPv4 route, used when no more specific route matches.
+
+5. Which routing protocol is primarily used between autonomous systems on the internet?
+
+RIP
+
+OSPF
+
+BGP
+
+ARP
+
+Incorrect — BGP
+
+BGP exchanges routing information between autonomous systems.
+
+Your score: 4/5
+
+Retry quiz
+
+Cybersecurity learning tip: Pay special attention to DHCP starvation, rogue DHCP servers, NAT misconfigurations, routing table manipulation and BGP hijacking. These concepts will become useful when you start studying network attacks and penetration testing.

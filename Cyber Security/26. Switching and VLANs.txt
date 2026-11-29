@@ -1,0 +1,437 @@
+# 26. Switching and VLANs
+
+## 1. What is Switching?
+
+Switching is the process of forwarding data between devices within a network using a network switch.
+
+A switch is a networking device that connects multiple devices, such as computers, printers, servers, and access points, within a Local Area Network (LAN).
+
+For example, imagine an office with 10 computers connected to a switch. When one computer sends data to another computer, the switch determines which port the destination computer is connected to and forwards the data there.
+
+[Wireless vs Wired Network: 5 Essential Differences (CCNA Guide)](https://images.openai.com/static-rsc-4/TOdcIE9w36s4M1RI11yYP1YQtAxK7f9UHezPXkapeSXHUHLX-TYSl71tRv3i2X28gEAxrkaNZjdXIoDYF29EBfpEsvvnvGC-TlTFoPKZMTquuar-rc1mTbW6fEbOi2CtrHHMU78qRrLAidB1sOqs9I94KSbHWnFeC9t8r1j53n8?purpose=inline)
+
+[pingmynetwork.com](https://pingmynetwork.com/network/ccna-200-301/wireless-vs-wired-networks?utm_source=chatgpt.com)
+
+### How does a switch work?
+
+A switch primarily works using MAC addresses (Layer 2 of the OSI model).
+
+It follows these steps:
+
+1. Receives a frame: A device sends an Ethernet frame to the switch.
+2. Learns the source MAC address: The switch records the source MAC address and the port from which the frame arrived.
+3. Checks the destination MAC address: It looks for the destination MAC address in its MAC address table.
+4. Forwards the frame: If the destination is known, it forwards the frame to the correct port.
+5. Floods if unknown: If the destination MAC address is unknown, it forwards the frame through all relevant ports except the incoming port.
+
+### What is a MAC Address Table?
+
+A MAC address table is a table maintained by a switch that stores the relationship between MAC addresses and switch ports.
+
+Example:
+
+| MAC Address | Switch Port |
+| ----------- | ----------- |
+| AA:BB:CC:11 | Port 1      |
+| AA:BB:CC:22 | Port 2      |
+| AA:BB:CC:33 | Port 3      |
+| AA:BB:CC:44 | Port 4      |
+
+When a frame arrives, the switch checks this table to determine where to forward it.
+
+Important: Switches learn MAC addresses automatically by examining incoming frames. They do not normally require manual configuration for this process.
+
+## 2. Types of Switching
+
+There are different types of switching used in computer networks.
+
+### A. Store-and-Forward Switching
+
+In this method, the switch receives the entire Ethernet frame before forwarding it.
+
+- Checks the frame for errors using FCS (Frame Check Sequence).
+- If the frame is corrupted, it is discarded.
+- Provides better error checking.
+- Can introduce slightly more delay.
+
+### B. Cut-Through Switching
+
+In this method, the switch starts forwarding a frame as soon as it reads the destination MAC address.
+
+- Does not wait for the entire frame.
+- Provides lower latency.
+- Does not perform complete frame error checking before forwarding.
+- Corrupted frames may also be forwarded.
+
+### C. Fragment-Free Switching
+
+This method waits until the first 64 bytes of a frame are received before forwarding it.
+
+- Helps avoid forwarding many collision fragments.
+- Provides a balance between speed and error checking.
+- Less commonly used in modern networks.
+
+## 3. Collision Domains and Broadcast Domains
+
+These are two important networking concepts.
+
+### Collision Domain
+
+A collision domain is a network area where two devices could potentially interfere with each other's transmissions.
+
+In older networks using hubs and half-duplex Ethernet, collisions could occur when multiple devices transmitted simultaneously.
+
+A switch creates a separate collision domain for each port.
+
+For example:
+
+- Computer A connects to Port 1.
+- Computer B connects to Port 2.
+- Computer C connects to Port 3.
+
+Each port has its own collision domain.
+
+Modern switched Ethernet generally uses full-duplex communication, so collisions do not occur during normal operation.
+
+### Broadcast Domain
+
+A broadcast domain is a group of devices that receive the same Layer 2 broadcast traffic.
+
+For example, when a computer sends an ARP broadcast to discover the MAC address associated with an IP address, switches forward that broadcast to other ports within the same VLAN.
+
+By default:
+
+- A normal switch places all its ports in the same VLAN.
+- All those ports belong to the same broadcast domain.
+- Routers separate broadcast domains.
+- VLANs can also separate broadcast domains.
+
+[PPT - Chapter 9 Ethernet Part II PowerPoint Presentation, free download - ID:5386331](https://images.openai.com/static-rsc-4/mE4ndZi43wA3P4qQ30F_QSgUcimXM43mxDh3wIXwefyuKmPcdEfr50Tv9rkI9oXEdrzVJeWwZNCvcJT45VU6Tyg0_OItpvsHKIKSqUEQxl6ujmO5zO58Mu6zGFBAHM3P0lXlj1VWJHSQ5ZZXSw6DoMTJLOsexB8N4DkFQh0HTew?purpose=inline)
+
+[slideserve.com](https://www.slideserve.com/sezja/chapter-9-ethernet-part-ii?utm_source=chatgpt.com)
+
+Important difference:
+
+| Collision Domain                                     | Broadcast Domain                   |
+| ---------------------------------------------------- | ---------------------------------- |
+| Related to collisions                                | Related to broadcast traffic       |
+| Each switch port creates a separate collision domain | VLANs separate broadcast domains   |
+| Switches separate collision domains                  | Routers separate broadcast domains |
+
+## 4. What is a VLAN?
+
+VLAN stands for Virtual Local Area Network.
+
+A VLAN allows network administrators to divide one physical network into multiple logical networks.
+
+In simple words, VLANs allow us to separate devices into different network groups without requiring separate physical switches for every group.
+
+### Example
+
+Imagine a company with three departments:
+
+- HR Department
+- Finance Department
+- IT Department
+
+All departments use the same physical switch, but we want to keep their network traffic logically separated.
+
+We can create three VLANs:
+
+| Department | VLAN ID | Network         |
+| ---------- | ------- | --------------- |
+| HR         | 10      | 192.168.10.0/24 |
+| Finance    | 20      | 192.168.20.0/24 |
+| IT         | 30      | 192.168.30.0/24 |
+
+[Comprehensive Buying Guide to Ethernet Switch Port Types 2025 – network-switch.com](https://images.openai.com/static-rsc-4/CIUIIrPXR235bg0ijs_LTgSvXgersS-KS64szNZVKD41z3tcZayd_LrmUf2KEzB0Ef08Sr-8hwsNG8CR8HJNoRq00iSKprFtGp9EAepXHqwmL59LqAzvBcGJx2EaxxtDBa1_k61ORAonquGMFC-FHtToeXPnQ4gvx9UU7yqY5UY?purpose=inline)
+
+[network-switch.com](https://network-switch.com/blogs/networking/essential-guide-to-ethernet-switch-port-types?utm_source=chatgpt.com)
+
+Now:
+
+- HR devices communicate within VLAN 10.
+- Finance devices communicate within VLAN 20.
+- IT devices communicate within VLAN 30.
+- Devices in different VLANs cannot directly communicate at Layer 2.
+
+To communicate between different VLANs, we need a Layer 3 device, such as a router or Layer 3 switch.
+
+### Why are VLANs important?
+
+1. Security: Separates departments and limits unnecessary access between them.
+2. Network management: Makes it easier to organize devices.
+3. Reduced broadcast traffic: Broadcast traffic stays within its VLAN.
+4. Flexibility: Devices can belong to the same logical network even when connected to different physical switches.
+5. Isolation: Helps prevent unnecessary communication between different groups of devices.
+
+## 5. Types of VLANs
+
+There are several VLAN types used in enterprise networks.
+
+| VLAN Type       | Purpose                                                   |
+| --------------- | --------------------------------------------------------- |
+| Default VLAN    | VLAN assigned to switch ports by default, commonly VLAN 1 |
+| Data VLAN       | Carries normal user data traffic                          |
+| Voice VLAN      | Carries IP phone traffic                                  |
+| Management VLAN | Used to manage network devices                            |
+| Native VLAN     | Carries untagged traffic on an 802.1Q trunk               |
+| Guest VLAN      | Separates guest devices from internal networks            |
+
+Example: A company might use VLAN 10 for employees, VLAN 20 for IP phones, VLAN 30 for IT management and VLAN 40 for visitors.
+
+## 6. Access Ports and Trunk Ports
+
+Switch ports can be configured in different modes depending on how they connect to other devices.
+
+### A. Access Port
+
+An access port belongs to a single VLAN.
+
+It is commonly used to connect:
+
+- Desktop computers
+- Printers
+- Regular network devices
+
+Example:
+
+A computer connected to an access port assigned to VLAN 10 sends and receives normal untagged Ethernet frames. The switch associates those frames with VLAN 10.
+
+### B. Trunk Port
+
+A trunk port carries traffic from multiple VLANs over a single physical connection.
+
+It is commonly used to connect:
+
+- Two switches.
+- A switch and a router.
+- A switch and a virtualization server.
+
+Trunk ports commonly use IEEE 802.1Q to identify which VLAN a frame belongs to.
+
+[What is Trunking in Networking? How it Works | SALEEM .. posted on the topic | LinkedIn](https://images.openai.com/static-rsc-4/rz0LU8no78XWPyn0cjHHKKFt_kxN7IBQeeJ06i6Bmaa2Zi7KOxqt3rv4QnkX-CSEAnfA2ovQw9-u14i8f8Yz3XaF8muKOKJjhh9ZzHz90nWHi-Gz0ZO0p0pwfU5I0aQdlPXPpNTI_SMrv1XNeqWl_CoVodVgXGZ7wmLynsR-uGk?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/posts/saleemdev_networking-itjobs-networkengineer-activity-7367140228551131138-zbZR?utm_source=chatgpt.com)
+
+### Difference between Access and Trunk Ports
+
+| Access Port                  | Trunk Port                       |
+| ---------------------------- | -------------------------------- |
+| Carries one VLAN             | Carries multiple VLANs           |
+| Usually connects end devices | Usually connects network devices |
+| Frames are normally untagged | Frames are generally VLAN-tagged |
+| Commonly used for PCs        | Commonly used between switches   |
+
+## 7. What is VLAN Tagging (802.1Q)?
+
+IEEE 802.1Q is a networking standard that allows switches to identify which VLAN an Ethernet frame belongs to.
+
+When a frame travels through a trunk port, the switch adds a VLAN tag to identify its VLAN.
+
+This tag contains important information, including:
+
+- VLAN ID (VID): Identifies the VLAN.
+- Priority information: Helps support traffic prioritization.
+- Other control information.
+
+The VLAN ID is 12 bits long, allowing VLAN IDs from 0 to 4095, although VLAN 0 and 4095 are reserved. Normal usable VLAN IDs are generally 1–4094, subject to platform-specific restrictions.
+
+Example:
+
+A frame belonging to VLAN 10 travels through a trunk link with VLAN ID 10 in its tag.
+
+The receiving switch reads the tag and forwards the frame within VLAN 10.
+
+## 8. Inter-VLAN Routing
+
+As discussed earlier, devices in different VLANs cannot directly communicate at Layer 2.
+
+To allow communication between VLANs, we use Inter-VLAN Routing.
+
+There are two common approaches.
+
+### A. Router-on-a-Stick
+
+In this method, a router connects to a switch through one physical link configured as a trunk.
+
+The router uses multiple logical subinterfaces, each associated with a different VLAN.
+
+Example:
+
+- VLAN 10 → 192.168.10.1
+- VLAN 20 → 192.168.20.1
+- VLAN 30 → 192.168.30.1
+
+When a device in VLAN 10 wants to communicate with a device in VLAN 20, traffic travels through the router, which routes it between the networks.
+
+[InterVlan Routing : Router on a Stick - @iEducation](https://images.openai.com/static-rsc-4/dVDiN1Dj3uIM_zF8uBncmQV3QC3otUzSTtKrL1UaEVVTc7JRtcjpysa4n3DXcv7f6lnFyQqIS9ZkwoPeDcg3TGMjDvU6xPTOep1lvn0wWMKggCohBBbM2wogThF1iEfvMFw7ym56S-prFnYakPCQyBIv_C7yJQpeWInLHZoIaJU?purpose=inline)
+
+[iedusolution.blogspot.com](https://iedusolution.blogspot.com/p/intervlan-routing-router-on-stick.html?utm_source=chatgpt.com)
+
+### B. Layer 3 Switch
+
+A Layer 3 switch can perform both switching and routing.
+
+It uses SVIs (Switched Virtual Interfaces) to provide Layer 3 interfaces for VLANs.
+
+For example:
+
+- VLAN 10 → SVI 192.168.10.1
+- VLAN 20 → SVI 192.168.20.1
+- VLAN 30 → SVI 192.168.30.1
+
+The Layer 3 switch routes traffic between these VLANs without requiring a separate external router.
+
+This is commonly used in enterprise networks because it provides efficient inter-VLAN communication.
+
+## 9. VLAN Hopping (Cybersecurity Perspective)
+
+VLAN hopping is a network attack in which an attacker attempts to gain access to traffic belonging to another VLAN.
+
+It can happen because of incorrect switch configurations.
+
+Two commonly discussed techniques are:
+
+### A. Switch Spoofing
+
+An attacker configures their device to behave like a switch and attempts to negotiate a trunk connection with a poorly configured switch.
+
+If successful, the attacker may gain access to traffic from multiple VLANs.
+
+### B. Double Tagging
+
+In this attack, an attacker sends an Ethernet frame containing two VLAN tags.
+
+Under certain conditions involving native VLAN handling and switch configurations, the first switch removes the outer tag and the next switch processes the inner tag, potentially forwarding the frame into another VLAN.
+
+This attack has specific network requirements and is not successful against every VLAN configuration.
+
+[A Must-Have Guide - Risk-Free: Protect Against VLAN and STP Attacks](https://images.openai.com/static-rsc-4/hBub6MCbQfJBPnnZdk7zmGssNFd694jYCNit4YKXRzpsfvE4LrDg0zD9FNh65_0NDrtHvNe7IfxdSs4HY1HvWiIQyuVUnfcauGJw93n8wt7sN5Cn5-eect9vZ2DlwMx0BAfCux7g6HPn191zjXxzjScjnHFOJATBxU-0ml5d7qc?purpose=inline)
+
+[info.pivitglobal.com](https://info.pivitglobal.com/resources/protect-against-vlan-stp-attacks?utm_source=chatgpt.com)
+
+### How to Prevent VLAN Hopping
+
+1. Disable Dynamic Trunking Protocol (DTP) where it is not required.
+2. Configure user-facing ports explicitly as access ports.
+3. Avoid using VLAN 1 as the native VLAN.
+4. Use an unused VLAN as the native VLAN.
+5. Disable unused switch ports.
+6. Restrict allowed VLANs on trunk ports.
+7. Apply proper network access controls.
+
+These practices help prevent unauthorized access between VLANs.
+
+## 10. Basic Cisco Switch Configuration
+
+Here are some basic Cisco IOS commands used to configure VLANs.
+
+Create VLANs:
+
+```
+configure terminal
+
+vlan 10
+name HR
+
+vlan 20
+name Finance
+
+vlan 30
+name IT
+```
+
+Assign a port to VLAN 10:
+
+```
+interface fastEthernet 0/1
+
+switchport mode access
+switchport access vlan 10
+```
+
+Configure a trunk port:
+
+```
+interface gigabitEthernet 0/1
+
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30
+```
+
+Useful verification commands:
+
+```
+show vlan brief
+show interfaces trunk
+show mac address-table
+show interfaces status
+```
+
+These commands help administrators inspect VLANs, trunk links, connected devices and MAC address information.
+
+## 11. Switching vs Routing
+
+| Switching                      | Routing                                            |
+| ------------------------------ | -------------------------------------------------- |
+| Primarily operates at Layer 2  | Operates at Layer 3                                |
+| Uses MAC addresses             | Uses IP addresses                                  |
+| Connects devices within a LAN  | Connects different networks                        |
+| Forwards Ethernet frames       | Forwards IP packets                                |
+| Commonly performed by switches | Commonly performed by routers and Layer 3 switches |
+
+Note: Modern Layer 3 switches can perform both switching and routing.
+
+## 12. Real-World Example
+
+Imagine a university with 500 computers across different departments.
+
+Instead of creating separate physical networks for each department, administrators can use VLANs.
+
+| VLAN    | Department     | Purpose                |
+| ------- | -------------- | ---------------------- |
+| VLAN 10 | Administration | Administrative systems |
+| VLAN 20 | Students       | Student computers      |
+| VLAN 30 | Faculty        | Faculty systems        |
+| VLAN 40 | IT             | IT management          |
+| VLAN 50 | Guest          | Visitor Wi-Fi          |
+
+Now, a student cannot automatically access the administrative network just because both devices connect to the same physical switch.
+
+The network administrator can configure routing and firewall rules to control which departments are allowed to communicate.
+
+This improves network organization and security.
+
+## 13. Important Points to Remember
+
+- Switching primarily operates at Layer 2 of the OSI model.
+- Switches use MAC addresses to forward Ethernet frames.
+- A MAC address table stores MAC-to-port mappings.
+- Each switch port creates a separate collision domain.
+- VLANs divide a physical network into multiple logical networks.
+- Each VLAN represents a separate broadcast domain.
+- Access ports carry traffic for one VLAN.
+- Trunk ports carry traffic for multiple VLANs.
+- IEEE 802.1Q is used for VLAN tagging.
+- Inter-VLAN routing allows communication between different VLANs.
+- VLAN hopping is an attack that attempts to bypass VLAN isolation.
+
+For cybersecurity: Understanding switching and VLANs is important for network penetration testing, internal network security assessments, lateral movement analysis, network segmentation and identifying misconfigured network infrastructure.
+
+## 14. Quick Revision Questions
+
+Test your understanding:
+
+1. What is switching, and how does a switch forward frames?
+2. What is a MAC address table?
+3. What is the difference between a collision domain and a broadcast domain?
+4. What is a VLAN, and why is it used?
+5. What is the difference between an access port and a trunk port?
+6. What is IEEE 802.1Q?
+7. What is inter-VLAN routing?
+8. What is Router-on-a-Stick?
+9. What is the difference between a Layer 2 and Layer 3 switch?
+10. What is VLAN hopping, and how can it be prevented?
+
+Practical recommendation: Use Cisco Packet Tracer to create three VLANs, connect multiple PCs, configure trunk ports, implement inter-VLAN routing and test communication between devices. Then try to identify what happens when VLAN configurations are incorrect.
