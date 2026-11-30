@@ -1,0 +1,446 @@
+# 28. DNS (Domain Name System)
+
+## 1. What is DNS?
+
+DNS (Domain Name System) is a system that converts human-readable domain names into IP addresses that computers use to communicate with each other.
+
+For example, when you visit:
+
+`www.google.com`
+
+Your computer does not directly understand this domain name. It needs the IP address of Google's server to establish communication.
+
+DNS finds the IP address associated with that domain name.
+
+Think of DNS as the phonebook of the internet:
+
+- A phonebook converts a person's name into their phone number.
+- DNS converts a domain name into an IP address.
+
+Example:
+
+User enters a domain
+
+`www.google.com`
+
+DNS lookup
+
+DNS finds the IP address
+
+`142.250.x.x` (illustrative)
+
+Browser connects to the server
+
+Website loads
+
+Without DNS, users would need to remember the IP addresses of websites instead of their domain names.
+
+## 2. Why is DNS important?
+
+DNS makes internet communication easier and more manageable.
+
+Its main purposes are:
+
+1. Name resolution: Converts domain names into IP addresses.
+2. User convenience: Users can remember names instead of numerical IP addresses.
+3. Load distribution: DNS can return different IP addresses for the same domain.
+4. Service discovery: Helps locate mail servers and other network services.
+5. Infrastructure flexibility: A website can change its server IP without changing its domain name.
+
+## 3. How does DNS work?
+
+When you enter a website address, several steps happen behind the scenes.
+
+Let's understand this with an example:
+
+You enter `www.example.com` in your browser.
+
+## DNS resolution process
+
+1. Browser cache
+
+   The browser checks whether it already knows the IP address of the domain.
+2. Operating system cache
+
+   If the browser doesn't have the answer, the operating system checks its DNS cache.
+3. Recursive DNS resolver
+
+   If the IP address is not cached, the request goes to a recursive resolver, usually provided by your ISP or a public DNS provider.
+4. Root DNS server
+
+   The resolver asks a root server where it can find information about the `.com` domain.
+5. TLD DNS server
+
+   The `.com` TLD server points the resolver towards the authoritative DNS server for `example.com`.
+6. Authoritative DNS server
+
+   It provides the actual DNS record containing the IP address of `www.example.com`.
+7. Response to browser
+
+   The resolver returns the IP address to your computer, and the browser connects to the web server.
+
+Important: The root, TLD and authoritative servers do not normally communicate directly with your browser. The recursive resolver performs these queries on its behalf.
+
+## 4. Types of DNS servers
+
+There are four important types of DNS servers.
+
+### A. DNS Recursive Resolver
+
+- Receives DNS queries from clients.
+- Searches for the requested IP address.
+- Contacts other DNS servers if the answer is not cached.
+- Returns the final result to the client.
+
+Example: Your ISP's DNS resolver or Google's Public DNS.
+
+### B. Root DNS Server
+
+- Located at the top of the DNS hierarchy.
+- Directs resolvers towards the appropriate Top-Level Domain server.
+- Does not normally provide the final IP address of a website.
+
+There are 13 logical root server identities, labelled A through M, operated through many physical instances worldwide.
+
+### C. TLD (Top-Level Domain) Server
+
+TLD servers manage domain extensions.
+
+Examples:
+
+- `.com`
+- `.org`
+- `.net`
+- `.in`
+- `.edu`
+
+If you request `example.com`, the root server directs the resolver to the `.com` TLD server.
+
+### D. Authoritative DNS Server
+
+- Contains the actual DNS records for a domain.
+- Provides authoritative answers about that domain.
+- Is managed by the domain owner or DNS hosting provider.
+
+For example, it can provide the IP address associated with `www.example.com`.
+
+## 5. DNS Records
+
+DNS records are instructions stored in DNS servers that provide information about a domain.
+
+Different records serve different purposes.
+
+| Record | Purpose                                              | Example                 |
+| ------ | ---------------------------------------------------- | ----------------------- |
+| A      | Maps domain to IPv4 address                          | example.com → 192.0.2.1 |
+| AAAA   | Maps domain to IPv6 address                          | example.com → IPv6      |
+| CNAME  | Creates an alias for another domain name             | www → example.com       |
+| MX     | Specifies mail servers                               | mail.example.com        |
+| NS     | Specifies authoritative name servers                 | ns1.example.com         |
+| TXT    | Stores text information                              | SPF verification        |
+| PTR    | Maps IP address to domain name                       | Reverse DNS             |
+| SOA    | Contains administrative information about a DNS zone | Primary DNS details     |
+| SRV    | Specifies servers and ports for services             | SIP services            |
+
+Let's understand the most important records.
+
+A Record: Maps a domain name to an IPv4 address.
+
+AAAA Record: Maps a domain name to an IPv6 address.
+
+CNAME Record: Points one domain name to another domain name. It does not directly point to an IP address.
+
+MX Record: Identifies which mail servers receive emails for a domain.
+
+TXT Record: Stores text-based information. It is commonly used for domain verification and email security configurations such as SPF and DKIM.
+
+NS Record: Identifies the authoritative name servers responsible for a DNS zone.
+
+## 6. DNS Query Types
+
+DNS queries are requests made to obtain DNS information.
+
+There are three important types.
+
+### A. Recursive Query
+
+The client asks the DNS resolver to provide a final answer.
+
+- The resolver must return the requested answer or an error.
+- It performs additional lookups if required.
+
+Example: Your computer asks a DNS resolver for the IP address of Google.
+
+### B. Iterative Query
+
+The DNS server responds with the best information it has, which may include a referral to another DNS server.
+
+The requester then contacts that server itself.
+
+Example:
+
+- Root server refers the resolver to `.com`.
+- `.com` refers it to the authoritative server.
+- The resolver contacts the authoritative server.
+
+### C. Non-Recursive Query
+
+The DNS server responds using information it already has, such as a cached result or authoritative record.
+
+It does not need to perform additional lookups.
+
+## 7. DNS Caching and TTL
+
+DNS caching means temporarily storing DNS lookup results to avoid repeatedly querying DNS servers.
+
+For example:
+
+1. You visit `example.com`.
+2. Your computer obtains its IP address.
+3. The result is cached.
+4. You visit the website again.
+5. The cached IP address can be reused.
+
+This makes DNS resolution faster and reduces network traffic.
+
+What is TTL?
+
+TTL stands for Time To Live.
+
+It specifies how long a DNS record can be cached before it should be refreshed.
+
+Example:
+
+If a DNS record has a TTL of 3600 seconds, it can generally be cached for one hour.
+
+Example of DNS caching
+
+DNS record TTL
+
+3600 seconds
+
+After the TTL expires, the cached record generally needs to be refreshed before reuse.
+
+Note: TTL expiry does not mean the website stops working. It means the cached DNS information is no longer considered fresh.
+
+## 8. Common DNS Ports and Protocols
+
+DNS primarily uses port 53.
+
+| Protocol | Port | Usage                                                       |
+| -------- | ---- | ----------------------------------------------------------- |
+| UDP      | 53   | Most regular DNS queries                                    |
+| TCP      | 53   | Large responses, zone transfers and other DNS communication |
+
+Other DNS-related technologies include:
+
+- DoH (DNS over HTTPS): Sends DNS queries through HTTPS, usually over port 443.
+- DoT (DNS over TLS): Encrypts DNS communication using TLS, commonly over port 853.
+- DoQ (DNS over QUIC): Sends encrypted DNS queries using QUIC, commonly over UDP port 853.
+
+Traditional DNS queries are generally unencrypted, meaning network observers may be able to see which domains you are looking up.
+
+## 9. DNS Security Threats
+
+DNS is an important target for cybercriminals because almost every internet user depends on it.
+
+Understanding DNS attacks is essential for ethical hacking and cybersecurity.
+
+### A. DNS Spoofing
+
+DNS spoofing occurs when an attacker provides false DNS information to redirect users to a malicious IP address.
+
+Example:
+
+- You enter `bank.com`.
+- A manipulated DNS response provides an attacker's IP address.
+- Your browser connects to a fake banking website.
+
+This can be used for phishing and credential theft.
+
+### B. DNS Cache Poisoning
+
+An attacker injects malicious DNS information into a DNS resolver's cache.
+
+As a result, users relying on that resolver may be redirected to malicious websites.
+
+Difference: DNS spoofing involves providing false DNS information, while cache poisoning specifically involves corrupting cached DNS data.
+
+### C. DNS Hijacking
+
+DNS hijacking occurs when an attacker or unauthorized party changes DNS settings or redirects DNS queries.
+
+For example, malware could modify your router's DNS settings to use an attacker's DNS server.
+
+### D. DNS Tunneling
+
+DNS tunneling uses DNS queries and responses to transfer data through the DNS protocol.
+
+Attackers may use it to:
+
+- Communicate with malware.
+- Bypass certain network restrictions.
+- Extract sensitive information.
+- Establish command-and-control communication.
+
+### E. DNS Amplification Attack
+
+This is a type of Distributed Denial of Service (DDoS) attack.
+
+The attacker sends small DNS requests with a spoofed victim IP address. DNS servers return much larger responses to the victim.
+
+This generates large amounts of traffic and can overwhelm the victim's network.
+
+## 10. DNS Security Protection
+
+Organizations use several techniques to protect DNS infrastructure.
+
+| Security measure | Purpose                                                                     |
+| ---------------- | --------------------------------------------------------------------------- |
+| DNSSEC           | Provides authentication and integrity for DNS data using digital signatures |
+| DoH              | Encrypts DNS queries using HTTPS                                            |
+| DoT              | Encrypts DNS queries using TLS                                              |
+| DNS Filtering    | Blocks access to malicious domains                                          |
+| Rate Limiting    | Helps reduce DNS abuse and certain flooding attacks                         |
+| Monitoring       | Detects unusual DNS requests and suspicious traffic                         |
+
+DNSSEC vs DoH
+
+These two technologies solve different problems:
+
+- DNSSEC verifies that DNS data is authentic and has not been modified.
+- DoH encrypts DNS queries between the client and resolver.
+
+DNSSEC does not encrypt DNS traffic.
+
+## 11. Practical DNS Commands
+
+As a cybersecurity professional, you should know how to investigate DNS records using command-line tools.
+
+### A. nslookup
+
+Used to find the IP address associated with a domain.
+
+```
+nslookup google.com
+```
+
+You can also query a specific DNS record:
+
+```
+nslookup -type=MX google.com
+```
+
+### B. dig
+
+A powerful DNS investigation tool commonly available on Linux.
+
+```
+dig google.com
+```
+
+Find specific records:
+
+```
+dig google.com A
+dig google.com MX
+dig google.com NS
+dig google.com TXT
+```
+
+### C. host
+
+Another Linux command for DNS lookups.
+
+```
+host google.com
+```
+
+### D. ipconfig
+
+On Windows, you can view and manage the local DNS cache.
+
+```
+ipconfig /displaydns
+```
+
+Clear the DNS cache:
+
+```
+ipconfig /flushdns
+```
+
+### E. DNS reconnaissance
+
+During authorized penetration testing, DNS records can reveal useful information about an organization's infrastructure.
+
+Tools include:
+
+- `dig`
+- `nslookup`
+- `dnsenum`
+- `dnsrecon`
+- `amass`
+- `subfinder`
+
+These tools can help discover subdomains, DNS records and exposed infrastructure. Only perform reconnaissance against systems you are authorized to assess.
+
+## 12. DNS in Real-World Cybersecurity
+
+Consider a company hosting its application at:
+
+`app.company.com`
+
+An ethical hacker might investigate:
+
+1. Which IP address does the domain resolve to?
+2. Which DNS servers are authoritative?
+3. Are there publicly exposed subdomains?
+4. Are there misconfigured DNS records?
+5. Is DNS zone transfer improperly enabled?
+6. Are SPF, DKIM and DMARC configured correctly?
+7. Is DNSSEC enabled where appropriate?
+
+One particularly important misconfiguration is an unauthorized DNS zone transfer.
+
+A DNS zone transfer copies DNS records from one DNS server to another. If an attacker can perform an unrestricted transfer, they may obtain a list of internal or publicly exposed hostnames and infrastructure details.
+
+## 13. Important Interview Questions
+
+1. What is DNS and why is it required?
+2. Explain the complete DNS resolution process.
+3. What is the difference between a recursive resolver and an authoritative DNS server?
+4. What are root DNS servers and TLD servers?
+5. What is the difference between A and AAAA records?
+6. What is the difference between CNAME and A records?
+7. What is the purpose of MX and TXT records?
+8. What is DNS caching?
+9. What is TTL in DNS?
+10. What is the difference between recursive and iterative queries?
+11. Why does DNS use both UDP and TCP?
+12. What is DNS spoofing?
+13. What is DNS cache poisoning?
+14. What is DNS tunneling?
+15. What is DNS amplification?
+16. What is DNSSEC?
+17. What is the difference between DoH and DoT?
+18. What is a DNS zone transfer?
+19. How can you discover subdomains using DNS reconnaissance?
+20. How would you investigate a suspicious DNS request?
+
+## 14. What You Should Practically Learn
+
+For your ethical hacking and red-team journey, focus on these exercises:
+
+- Perform DNS lookups using `nslookup`.
+- Query A, AAAA, MX, NS and TXT records using `dig`.
+- Inspect your computer's DNS cache.
+- Understand how DNS TTL affects caching.
+- Perform passive subdomain enumeration using Amass or Subfinder.
+- Investigate DNS misconfigurations in an authorized lab.
+- Understand DNSSEC validation.
+- Analyze DNS traffic using Wireshark.
+- Identify suspicious DNS tunneling patterns in sample traffic.
+- Understand how DNS filtering helps detect malicious domains.
+
+My recommendation: Give special attention to DNS resolution, DNS records, caching, DNSSEC, zone transfers, subdomain enumeration and DNS tunneling. These concepts will be particularly useful when you move from networking fundamentals into practical reconnaissance and penetration testing.
