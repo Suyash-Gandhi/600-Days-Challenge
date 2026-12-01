@@ -1,0 +1,416 @@
+# 13. Event Loop in Node.js
+
+## 1. Definition
+
+The Event Loop is a mechanism in Node.js that allows JavaScript to handle multiple operations (such as API requests, database queries, file reading, and timers) without blocking the main thread.
+
+In simple words:
+
+The Event Loop continuously checks whether the main JavaScript thread is free and executes pending callbacks when their asynchronous operations are completed.
+
+It allows Node.js to handle many requests efficiently without creating a separate thread for every request.
+
+### Simple real-life example
+
+Imagine a restaurant with:
+
+- One waiter (JavaScript main thread).
+- A kitchen (background operations).
+- Customers (incoming requests).
+
+The waiter takes an order and gives it to the kitchen. Instead of waiting for the food to be prepared, the waiter serves another customer.
+
+When the food is ready, the kitchen notifies the waiter, who delivers it.
+
+Similarly:
+
+- JavaScript starts an asynchronous operation.
+- Node.js handles the waiting in the background.
+- JavaScript continues executing other code.
+- When the operation completes, its callback gets scheduled.
+- The Event Loop executes the callback when the call stack is free.
+
+## 2. Why do we need the Event Loop?
+
+JavaScript traditionally executes code on a single main thread.
+
+Consider this example:
+
+```
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Data received");
+}, 2000);
+
+console.log("End");
+```
+
+Output:
+
+```
+Start
+End
+Data received
+```
+
+Why?
+
+1. Node.js executes `console.log("Start")`.
+2. It encounters `setTimeout()`.
+3. The timer is registered, and JavaScript does not wait for two seconds.
+4. Node.js continues executing the next statement.
+5. `console.log("End")` executes.
+6. After the timer expires, its callback becomes eligible to execute.
+7. The Event Loop executes the callback when the call stack is available.
+
+Without asynchronous execution and the Event Loop, Node.js would spend time waiting for operations to finish instead of handling other work.
+
+## 3. Working of the Event Loop
+
+To understand the Event Loop, first understand these four components.
+
+Main components
+
+1. Call Stack
+
+Executes synchronous JavaScript code, one operation at a time.
+
+2. Node.js APIs / libuv
+
+Handles asynchronous operations such as timers, networking and certain file-system operations.
+
+3. Callback Queues
+
+Hold callbacks that are ready to execute, including timer and I/O callbacks. Promise callbacks use the microtask queue.
+
+4. Event Loop
+
+Coordinates execution by checking the call stack and processing callbacks according to their scheduling rules.
+
+### Step-by-step working
+
+[The Node.js Event Loop Explained](https://images.openai.com/static-rsc-4/hd2vvOB98fpFLQtoyfpCPChIRHawrKn1ecLCMrjHu8K_20PMAs6bATpj23QA1U2EYMPUOX5ePCt76cCWSFlZX8tbdKctCYLaJuehJyNiWjU-TgzrewlRaF2yytk1peuzO1Ujjm_dvqjYJnOzgUYYQPt3RClfLN2BFEq0zQznOfE?purpose=inline)
+
+[blog.suprabhat.site](https://blog.suprabhat.site/the-node-js-event-loop-explained?utm_source=chatgpt.com)
+
+Step 1: Execute synchronous code
+
+Node.js executes normal JavaScript statements using the Call Stack.
+
+```
+console.log("Hello");
+console.log("World");
+```
+
+Both statements execute immediately, one after another.
+
+Step 2: Handle asynchronous operations
+
+When Node.js encounters an asynchronous operation, it delegates the work to the appropriate mechanism.
+
+Example:
+
+```
+setTimeout(() => {
+    console.log("Timer completed");
+}, 2000);
+```
+
+The timer is registered, and JavaScript continues executing other code.
+
+Step 3: Callback becomes ready
+
+When the timer expires, its callback becomes eligible for execution.
+
+Similarly, when a file-reading or network operation completes, its callback can be scheduled.
+
+Step 4: Event Loop executes callbacks
+
+When the Call Stack is free, the Event Loop processes eligible callbacks.
+
+The callback executes on the JavaScript thread.
+
+## 4. Phases of the Node.js Event Loop
+
+The Event Loop has different phases. Each phase handles a particular type of callback.
+
+[The Node.js Event Loop Explained](https://images.openai.com/static-rsc-4/P1RLdgSBBjeyATQOQsIdY-MsWwT9SXrtS-Em1XYFSjcnuzXR-bgDJvDsgq7zfzbkmN1ZPvFk5CniEt3rZXP6W__kCFkwwoeeSoHlshiMM93-svUmmAbrdcms751EY0MWFKx5maicXUxg9_Qw1lrfuau1VcTZOQAz8DKpS6orZvs?purpose=inline)
+
+[blog.suprabhat.site](https://blog.suprabhat.site/the-node-js-event-loop-explained?utm_source=chatgpt.com)
+
+| Phase                | Purpose                                                         |
+| -------------------- | --------------------------------------------------------------- |
+| 1. Timers            | Executes eligible `setTimeout()` and `setInterval()` callbacks. |
+| 2. Pending Callbacks | Executes certain deferred I/O callbacks.                        |
+| 3. Idle / Prepare    | Internal Node.js operations.                                    |
+| 4. Poll              | Retrieves and processes I/O events and callbacks.               |
+| 5. Check             | Executes `setImmediate()` callbacks.                            |
+| 6. Close Callbacks   | Handles close events, such as socket closure.                   |
+
+Important: These phases are not six separate threads. They are stages managed by the Event Loop.
+
+### Two important concepts
+
+1. setTimeout()
+
+Executes a callback after a specified minimum delay.
+
+```
+setTimeout(() => {
+    console.log("Timeout");
+}, 1000);
+```
+
+2. setImmediate()
+
+Schedules a callback to execute in the Check phase of the Event Loop.
+
+```
+setImmediate(() => {
+    console.log("Immediate");
+});
+```
+
+Their relative execution order can depend on where they are scheduled.
+
+## 5. Microtask Queue
+
+There is another important concept: the Microtask Queue.
+
+It handles high-priority asynchronous callbacks, especially:
+
+- Promise callbacks (`.then()`, `.catch()`, `.finally()`).
+- `queueMicrotask()`.
+- `process.nextTick()` (which uses a separate next-tick queue in Node.js).
+
+Example:
+
+```
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Timer");
+}, 0);
+
+Promise.resolve().then(() => {
+    console.log("Promise");
+});
+
+process.nextTick(() => {
+    console.log("Next Tick");
+});
+
+console.log("End");
+```
+
+Output:
+
+```
+Start
+End
+Next Tick
+Promise
+Timer
+```
+
+Why?
+
+1. Synchronous code executes first.
+2. Node.js processes the `process.nextTick()` queue.
+3. Promise microtasks are processed.
+4. The Event Loop proceeds to timer callbacks.
+
+Interview point: `process.nextTick()` is not technically an Event Loop phase. It has its own queue and is generally processed before Promise microtasks in Node.js.
+
+## 6. Uses of the Event Loop
+
+The Event Loop is useful in applications that perform many I/O operations.
+
+| Use case               | How it helps                                                                |
+| ---------------------- | --------------------------------------------------------------------------- |
+| REST APIs              | Handles multiple incoming HTTP requests efficiently.                        |
+| Database operations    | Allows other requests to proceed while waiting for database responses.      |
+| File handling          | Handles asynchronous file operations without blocking JavaScript execution. |
+| Real-time applications | Supports WebSocket connections and real-time communication.                 |
+| Microservices          | Helps services handle multiple network requests concurrently.               |
+| Streaming              | Handles data streams without waiting for the entire data to arrive.         |
+
+### Practical example: Node.js API
+
+```
+const express = require("express");
+
+const app = express();
+
+app.get("/users", async (req, res) => {
+
+    const users = await getUsersFromDatabase();
+
+    res.json(users);
+
+});
+
+app.listen(3000);
+```
+
+Suppose 100 users request `/users` simultaneously.
+
+- Node.js receives the requests.
+- Database operations are initiated.
+- While waiting for database responses, Node.js can process other requests.
+- When results arrive, the corresponding async functions continue.
+- Responses are sent to the clients.
+
+This is one reason Node.js is effective for I/O-heavy applications.
+
+## 7. Significance of the Event Loop
+
+The Event Loop is important because it:
+
+1. Improves concurrency: Allows Node.js to handle multiple operations without blocking the main JavaScript thread.
+2. Improves resource efficiency: Avoids needing a separate JavaScript thread for every incoming request.
+3. Supports non-blocking I/O: Allows applications to continue processing other work while waiting for I/O operations.
+4. Improves scalability: Helps Node.js applications serve many concurrent connections efficiently.
+5. Enables asynchronous programming: Makes Promises, async/await, timers and callbacks possible.
+6. Improves application responsiveness: Prevents unnecessary waiting when operations are asynchronous.
+
+Important limitation: The Event Loop does not make CPU-intensive JavaScript execute in parallel. A long-running synchronous operation can block the main thread and delay all other callbacks.
+
+For CPU-intensive work, Node.js can use:
+
+- Worker Threads.
+- Child Processes.
+- Multiple processes.
+
+## 8. Event Loop in Full-Stack Development
+
+The Event Loop is particularly important in backend development using Node.js.
+
+| Area                 | Relevance                                                |
+| -------------------- | -------------------------------------------------------- |
+| Backend APIs         | Handles concurrent HTTP requests.                        |
+| Database integration | Manages asynchronous database queries.                   |
+| Authentication       | Handles I/O operations involved in authentication flows. |
+| WebSockets           | Supports real-time communication.                        |
+| File uploads         | Processes asynchronous file operations.                  |
+| Microservices        | Handles network communication efficiently.               |
+
+For example, in a MERN application:
+
+React Frontend
+
+Client sends HTTP request
+
+Node.js + Express Backend
+
+Event Loop manages asynchronous operations
+
+MongoDB
+
+Database query executes asynchronously
+
+Node.js sends response
+
+React displays data
+
+## 9. Cybersecurity Relevance
+
+Understanding the Event Loop also matters for backend security.
+
+- Denial of Service (DoS): CPU-intensive requests can block the Event Loop, making the server unresponsive.
+- ReDoS: Poorly designed regular expressions can consume excessive CPU time and block other requests.
+- Resource exhaustion: Too many concurrent connections or pending operations can exhaust resources.
+- Input validation: Untrusted input should be validated to prevent expensive or malicious processing.
+- Rate limiting: Helps prevent attackers from overwhelming the backend with excessive requests.
+
+## 10. Important Interview Questions
+
+Q1. What is the Event Loop in Node.js?
+
+The Event Loop is a mechanism that enables Node.js to handle asynchronous operations and execute their callbacks without blocking the main JavaScript thread.
+
+Q2. Is Node.js single-threaded?
+
+JavaScript execution generally happens on a single main thread, but Node.js uses additional mechanisms, including libuv's thread pool and the operating system, to handle certain asynchronous operations.
+
+Q3. Does the Event Loop execute multiple JavaScript operations simultaneously?
+
+No. JavaScript callbacks execute one at a time on the main thread. The Event Loop coordinates when they execute.
+
+Q4. What happens if the Event Loop gets blocked?
+
+Other callbacks cannot execute on time. This can cause high latency and make the server unresponsive.
+
+Q5. What is the difference between setTimeout() and setImmediate()?
+
+- `setTimeout()` executes after a specified minimum delay.
+- `setImmediate()` executes in the Check phase of the Event Loop.
+
+Q6. Can Node.js handle 10,000 concurrent requests?
+
+Potentially, yes. It depends on hardware, workload, database capacity, network resources and application design. The Event Loop helps manage concurrency, but it does not guarantee unlimited scalability.
+
+## 11. Quick Revision
+
+| Concept            | Meaning                                                             |
+| ------------------ | ------------------------------------------------------------------- |
+| Event Loop         | Coordinates asynchronous callback execution.                        |
+| Call Stack         | Executes JavaScript code.                                           |
+| libuv              | Provides the Event Loop and underlying asynchronous I/O mechanisms. |
+| Callback Queue     | Holds callbacks ready for execution.                                |
+| Microtask Queue    | Handles Promise callbacks and other microtasks.                     |
+| setTimeout()       | Schedules a callback after a minimum delay.                         |
+| setImmediate()     | Schedules a callback for the Check phase.                           |
+| process.nextTick() | Schedules work in Node.js's next-tick queue.                        |
+
+The most important thing to remember
+
+The Event Loop allows Node.js to start asynchronous operations, continue doing other work instead of waiting, and execute callbacks when their operations are ready.
+
+It makes Node.js efficient for I/O-heavy applications, but CPU-heavy synchronous code can block the Event Loop.
+
+## 12. Test Your Understanding
+
+Q1. What is the main purpose of the Event Loop?
+
+Execute multiple JavaScript statements simultaneously
+
+Coordinate asynchronous callback execution
+
+Create a new thread for every request
+
+Store database records
+
+Correct
+
+The Event Loop coordinates when asynchronous callbacks execute on the JavaScript thread.
+
+Q2. What happens when Node.js encounters an asynchronous database operation?
+
+The entire application waits
+
+The JavaScript thread is permanently blocked
+
+The operation is handled asynchronously, allowing other work to proceed
+
+A new JavaScript Call Stack is created
+
+Correct
+
+Node.js can continue processing other work while waiting for the database response.
+
+Q3. What happens if CPU-intensive synchronous code blocks the Event Loop?
+
+Other callbacks are delayed
+
+All callbacks execute faster
+
+Node.js automatically creates unlimited threads
+
+The Event Loop skips the code
+
+Correct
+
+The main JavaScript thread cannot process other callbacks until the blocking code finishes.
+

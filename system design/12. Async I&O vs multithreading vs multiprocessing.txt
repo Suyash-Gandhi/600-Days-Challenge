@@ -1,0 +1,974 @@
+# 12. Asynchronous I/O vs Multiprocessing vs Multithreading
+
+## 1. What Is This Topic About?
+
+When building software, a program often needs to perform multiple tasks, such as:
+- Handling thousands of incoming HTTP requests.
+- Reading and writing files.
+- Querying a database.
+- Processing images or videos.
+- Running CPU-intensive calculations.
+- Communicating with external APIs.
+
+The challenge is how to handle multiple tasks efficiently without wasting CPU time, memory, or other resources.
+
+Three important approaches are:
+
+1. Asynchronous I/O (Async I/O): Handle many I/O operations without blocking the execution flow while waiting for them to finish.
+2. Multithreading: Use multiple threads within a single process to perform tasks concurrently.
+3. Multiprocessing: Use multiple processes to execute tasks independently, potentially in parallel across CPU cores.
+
+Understanding these approaches helps you build efficient, scalable applications.
+
+---
+
+## 2. Understand the Fundamental Concepts
+
+Before comparing the three approaches, understand four key terms.
+
+### A. Process
+
+A process is a running instance of a program.
+
+For example, when you start a Python application, the operating system creates a process to execute it.
+
+A process typically has its own:
+- Memory space.
+- Resources and execution state.
+- One or more threads.
+
+Example: Running two independent instances of a backend application creates two processes.
+
+### B. Thread
+
+A thread is an execution path within a process.
+
+A process can contain multiple threads, and those threads generally share the process's memory.
+
+Example: A backend application might use one thread to handle a database operation and another to handle a different task.
+
+Because threads share memory, communication between them can be relatively easy. However, concurrent access to shared data can introduce race conditions.
+
+### C. I/O (Input/Output)
+
+I/O refers to operations where a program communicates with something outside its immediate CPU execution, such as:
+- A database.
+- A file system.
+- A remote API.
+- A network socket.
+
+During an I/O operation, a program may spend considerable time waiting for the operation to complete.
+
+For example, an API request might take 300 milliseconds, but the CPU may need only a small fraction of that time to prepare and process the request.
+
+### D. Concurrency vs. Parallelism
+
+These concepts are especially important.
+
+Concurrency means multiple tasks can make progress during overlapping periods.
+
+Parallelism means multiple tasks are actually executing at the same instant, typically on different CPU cores.
+
+Consider these examples:
+
+- Concurrency: One cashier switches between helping several customers as each customer waits for something.
+- Parallelism: Multiple cashiers serve different customers simultaneously.
+
+Async I/O and multithreading can provide concurrency. Multiprocessing can provide true parallel execution, although threads can also execute in parallel when the language runtime and workload permit it.
+
+---
+
+# 3. Asynchronous I/O (Async I/O)
+
+## What is Async I/O?
+
+Asynchronous I/O allows a program to start an I/O operation and work on other tasks while waiting for that operation to complete.
+
+Instead of blocking the execution flow until the operation finishes, the program can schedule other work.
+
+Async I/O commonly uses an event loop to coordinate tasks and resume them when their awaited operations are ready.
+
+### Example: Three API Requests
+
+Suppose your application needs data from three independent external APIs.
+
+Each request takes approximately 2 seconds.
+
+### Approach 1: Sequential Blocking I/O
+
+```python
+import requests
+
+def fetch_data():
+    result1 = requests.get("https://api.example.com/1")
+    result2 = requests.get("https://api.example.com/2")
+    result3 = requests.get("https://api.example.com/3")
+
+    return result1, result2, result3
+```
+
+The requests happen one after another.
+
+Approximate total waiting time:
+
+2 + 2 + 2 = 6 seconds
+
+This example assumes each request takes 2 seconds and excludes other overhead.
+
+### Approach 2: Asynchronous I/O
+
+```python
+import asyncio
+import aiohttp
+
+async def fetch(session, url):
+    async with session.get(url) as response:
+        return await response.json()
+
+async def main():
+    urls = [
+        "https://api.example.com/1",
+        "https://api.example.com/2",
+        "https://api.example.com/3",
+    ]
+
+    async with aiohttp.ClientSession() as session:
+        results = await asyncio.gather(
+            (fetch(session, url) for url in urls)
+        )
+
+    return results
+
+results = asyncio.run(main())
+```
+
+Here, `asyncio.gather()` schedules the three requests concurrently.
+
+While one request is waiting for a response, the event loop can allow other requests to make progress.
+
+If all three requests take approximately 2 seconds and can overlap, the total time could be close to 2 seconds, plus overhead.
+
+Actual performance depends on network conditions, API limits, connection management, and other factors.
+
+### How Async I/O Works
+
+
+
+The basic flow is:
+
+1. Start an asynchronous operation.
+2. When the operation must wait, suspend that task.
+3. Let the event loop run another ready task.
+4. When the I/O operation completes, make the suspended task eligible to resume.
+5. Continue processing until the tasks finish.
+
+### Important Python Keywords
+
+| Keyword | Purpose |
+|---|---|
+| `async def` | Defines a coroutine function. |
+| `await` | Suspends the current coroutine until an awaitable produces a result. |
+| `asyncio.run()` | Runs an asynchronous entry point and manages its event loop. |
+| `asyncio.gather()` | Runs multiple awaitables concurrently and collects their results. |
+
+Important: Async I/O is most effective when the operations involved are genuinely asynchronous. Simply adding `async` to a function does not automatically make its execution non-blocking.
+
+### Advantages
+
+- Efficiently handles many concurrent I/O operations.
+- Can support thousands of open network connections with relatively little per-task overhead.
+- Avoids creating a separate thread for every waiting operation.
+- Works particularly well for network services and I/O-heavy applications.
+
+### Disadvantages
+
+- Requires compatible asynchronous libraries for non-blocking behavior.
+- Can be harder to understand and debug.
+- Blocking operations can stall the event loop.
+- CPU-intensive work can prevent other tasks on the same event loop from making progress.
+
+### When Should You Use Async I/O?
+
+Use it when your application spends much of its time waiting for:
+- HTTP API responses.
+- Database queries through asynchronous drivers.
+- Network connections.
+- WebSocket messages.
+- Other asynchronous I/O operations.
+
+Real-world example: A chat server maintaining thousands of WebSocket connections can use asynchronous I/O to handle incoming and outgoing messages without dedicating one thread to every connection.
+
+---
+
+# 4. Multithreading
+
+## What Is Multithreading?
+
+Multithreading means running multiple threads within a single process.
+
+Threads share the process's memory and other process-level resources, but each thread has its own execution state and stack.
+
+This allows multiple tasks to make progress concurrently.
+
+### Example: Processing Multiple Tasks
+
+```python
+import threading
+import requests
+
+def fetch_data(url):
+    response = requests.get(url, timeout=10)
+    print(response.status_code)
+
+urls = [
+    "https://api.example.com/1",
+    "https://api.example.com/2",
+    "https://api.example.com/3",
+]
+
+threads = []
+
+for url in urls:
+    thread = threading.Thread(
+        target=fetch_data,
+        args=(url,)
+    )
+    thread.start()
+    threads.append(thread)
+
+for thread in threads:
+    thread.join()
+
+print("All requests completed")
+```
+
+Each thread performs an HTTP request.
+
+While one thread waits for a response, the operating system can schedule another thread to execute.
+
+This makes multithreading useful for I/O-bound work.
+
+### How Multithreading Works
+
+
+
+Imagine a backend application with three threads:
+
+- Thread 1 handles an incoming request.
+- Thread 2 performs a database query.
+- Thread 3 writes a log entry.
+
+These threads can make progress concurrently.
+
+Because they share memory, they can access common objects without needing to serialize every exchange of data between them.
+
+However, shared access must be managed carefully.
+
+### The Problem of Race Conditions
+
+Consider this Python example:
+
+```python
+import threading
+
+counter = 0
+
+def increment():
+    global counter
+
+    for _ in range(100_000):
+        counter += 1
+
+threads = [
+    threading.Thread(target=increment)
+    for _ in range(2)
+]
+
+for thread in threads:
+    thread.start()
+
+for thread in threads:
+    thread.join()
+
+print(counter)
+```
+
+The intended result is:
+
+`200000`
+
+However, concurrent updates to shared state can introduce synchronization problems. The exact behavior depends on the Python implementation and runtime; this example should not be treated as a guaranteed demonstration of an incorrect result on every version of CPython.
+
+A safer implementation protects the shared update with a lock:
+
+```python
+import threading
+
+counter = 0
+lock = threading.Lock()
+
+def increment():
+    global counter
+
+    for _ in range(100_000):
+        with lock:
+            counter += 1
+
+threads = [
+    threading.Thread(target=increment)
+    for _ in range(2)
+]
+
+for thread in threads:
+    thread.start()
+
+for thread in threads:
+    thread.join()
+
+print(counter)  # 200000
+```
+
+The lock ensures that only one thread at a time executes the protected increment.
+
+In real applications, locking must be designed carefully because excessive locking can reduce performance or introduce deadlocks.
+
+### Python's GIL: An Important Detail
+
+In standard CPython builds with the Global Interpreter Lock (GIL), only one thread at a time can execute Python bytecode while holding the GIL.
+
+This has an important consequence:
+
+- I/O-bound multithreading: Often effective because threads can release the GIL while waiting for I/O.
+- CPU-bound pure-Python multithreading: Often fails to scale across CPU cores because of the GIL.
+
+There are exceptions, including native extensions that release the GIL and free-threaded Python builds that support execution without it.
+
+Therefore, the statement that multithreading never enables parallelism in Python is incorrect. The runtime and workload matter.
+
+### Advantages
+
+- Threads are generally lighter than processes.
+- Threads share memory, making communication relatively straightforward.
+- Effective for overlapping I/O operations.
+- Useful when libraries already provide thread-based concurrency.
+
+### Disadvantages
+
+- Shared state introduces race conditions.
+- Synchronization can be difficult.
+- Threads have scheduling and memory overhead.
+- CPU-bound Python code may not scale across CPU cores in standard GIL-enabled CPython.
+
+### When Should You Use Multithreading?
+
+Use it when:
+- Performing blocking network or file operations.
+- Working with libraries that are synchronous but I/O-heavy.
+- Running background tasks that can safely share process memory.
+- Integrating concurrency into an existing synchronous application.
+
+Real-world example: A desktop application might use one thread to perform a file download while another keeps the user interface responsive.
+
+---
+
+# 5. Multiprocessing
+
+## What Is Multiprocessing?
+
+Multiprocessing means running multiple processes to execute tasks independently.
+
+Each process generally has its own memory space and Python interpreter.
+
+On a multicore machine, separate processes can execute CPU-bound tasks in parallel.
+
+This makes multiprocessing particularly useful for CPU-intensive workloads.
+
+### Example: CPU-Intensive Work
+
+Suppose an application must process a large collection of images.
+
+Each image requires substantial computation.
+
+With multiprocessing, different worker processes can process different images simultaneously.
+
+```python
+from multiprocessing import Pool
+import os
+
+def process_number(number):
+    total = 0
+
+    for i in range(1, 1_000_000):
+        total += i  number
+
+    return total
+
+if __name__ == "__main__":
+    numbers = [1, 2, 3, 4]
+
+    with Pool(processes=os.cpu_count()) as pool:
+        results = pool.map(process_number, numbers)
+
+    print(results)
+```
+
+Each task is assigned to a worker process in the pool.
+
+If the computer has several CPU cores, multiple workers can execute at the same time.
+
+Actual speedup depends on the number of cores, task size, process startup costs, data transfer, and other overhead.
+
+### How Multiprocessing Works
+
+
+
+A typical multiprocessing workflow looks like this:
+
+1. The main process creates a pool of worker processes.
+2. It distributes tasks to those workers.
+3. Each worker processes its assigned task independently.
+4. Results are returned to the main process.
+5. The application combines the results.
+
+### How Do Processes Communicate?
+
+Processes generally do not share ordinary Python objects directly.
+
+Communication may require:
+- Queues.
+- Pipes.
+- Shared memory.
+- Message passing.
+- Serialization and deserialization.
+
+For example:
+
+```python
+from multiprocessing import Process, Queue
+
+def worker(queue):
+    queue.put("Task completed")
+
+if __name__ == "__main__":
+    queue = Queue()
+
+    process = Process(target=worker, args=(queue,))
+    process.start()
+
+    result = queue.get()
+
+    process.join()
+
+    print(result)
+```
+
+The worker process sends a message through a queue, and the parent process receives it.
+
+The `if __name__ == "__main__":` guard is important for portable multiprocessing code, especially on platforms that use the `spawn` process-start method.
+
+### Advantages
+
+- Supports true parallel execution across CPU cores.
+- Particularly useful for CPU-intensive tasks.
+- Separate memory spaces provide stronger isolation between workers.
+- Avoids the standard CPython GIL limitation between independent processes.
+
+### Disadvantages
+
+- Usually consumes more memory than threads.
+- Process creation and communication introduce overhead.
+- Passing large objects between processes can be expensive.
+- Shared state and coordination require additional mechanisms.
+- Process management can be more complicated than using threads or async I/O.
+
+### When Should You Use Multiprocessing?
+
+Use it for:
+- Image and video processing.
+- Scientific computing.
+- Large numerical calculations.
+- CPU-heavy data transformations.
+- Parallel execution of independent computational tasks.
+
+Real-world example: A video-processing backend could distribute separate video segments to worker processes so that multiple CPU cores perform encoding or analysis simultaneously.
+
+---
+
+# 6. The Most Important Comparison
+
+The following table summarizes the practical differences.
+
+| Feature | Async I/O | Multithreading | Multiprocessing |
+|---|---|---|---|
+| Basic mechanism | Event loop and awaitable operations | Multiple threads | Multiple processes |
+| Best suited for | I/O-heavy workloads | I/O-heavy or mixed workloads | CPU-heavy workloads |
+| Concurrency | Yes | Yes | Yes |
+| Parallel execution | Not by a single ordinary event loop alone | Possible, depending on runtime and workload | Yes, across CPU cores |
+| Memory model | Usually one process with shared memory | Threads share process memory | Processes generally have separate memory |
+| Task-switching mechanism | Cooperative suspension at await points | OS/runtime scheduling | OS process scheduling |
+| Communication | Awaitables, queues, shared objects | Shared objects, queues, synchronization | Queues, pipes, shared memory |
+| Typical overhead | Low per asynchronous task | Thread and scheduling overhead | Higher process and communication overhead |
+| Race conditions | Possible when shared state is accessed across tasks | Possible with shared mutable state | Possible with shared memory or external shared resources |
+| Python CPU-bound pure-Python work | Usually unsuitable for parallel CPU execution in one event loop | Limited by the GIL in standard CPython builds | Often a strong option |
+| Example | Concurrent API requests | Multiple blocking HTTP requests | Parallel image processing |
+
+The key distinction: Async I/O changes how a program waits. Multithreading adds multiple execution threads. Multiprocessing adds independent processes that can execute in parallel.
+
+---
+
+# 7. Understand the Difference Through One Scenario
+
+Suppose you are building an application that must handle 1,000 tasks.
+
+Each task performs two operations:
+
+1. Calls an external API.
+2. Performs a CPU-intensive calculation on the response.
+
+How should you approach this?
+
+### Option A: Async I/O
+
+Use asynchronous requests to overlap the API calls.
+
+This is effective when the application spends much of its time waiting for the network.
+
+However, if the CPU-intensive calculation runs directly on the event-loop thread, it can block other asynchronous tasks.
+
+Verdict: Excellent for the network portion, but CPU work may need to be offloaded.
+
+### Option B: Multithreading
+
+Use a thread pool to run multiple blocking API requests concurrently.
+
+Threads work well while requests are waiting for network responses.
+
+However, standard GIL-enabled CPython may limit parallel execution of the CPU-intensive pure-Python calculations.
+
+Verdict: Useful for blocking I/O, but not necessarily the best choice for CPU-bound Python computation.
+
+### Option C: Multiprocessing
+
+Distribute CPU-intensive calculations among worker processes.
+
+Different workers can use different CPU cores.
+
+However, creating a process for every API request is usually unnecessary and may introduce excessive overhead.
+
+Verdict: Excellent for CPU-intensive calculations, but often inefficient as the only mechanism for a highly concurrent network workload.
+
+### Option D: Combine Them
+
+A common architecture is:
+
+```text
+                Incoming Request
+                       |
+                       v
+                Async I/O Layer
+                       |
+                       v
+                External API Call
+                       |
+                       v
+                 Response Data
+                       |
+                       v
+               Process Worker Pool
+                       |
+                       v
+                CPU Computation
+                       |
+                       v
+                 Final Response
+```
+
+The async layer manages network waiting, while the process pool performs CPU-intensive work.
+
+This approach can be effective when the workload justifies the additional complexity.
+
+However, the best design depends on request volume, CPU cost, memory limits, latency requirements, and the libraries being used.
+
+---
+
+# 8. Real-World Applications
+
+Here is how these approaches fit into common software systems.
+
+| Application | Recommended approach | Why? |
+|---|---|---|
+| Chat server with many WebSocket connections | Async I/O | Many connections spend time waiting for messages |
+| Backend aggregating multiple external APIs | Async I/O | Independent requests can overlap |
+| File downloader using blocking libraries | Multithreading | Threads can overlap blocking network operations |
+| Desktop application downloading files | Multithreading or async I/O | Keeps the interface responsive |
+| Image resizing service | Multiprocessing or native parallel processing | Image transformations can be CPU-intensive |
+| Video encoding pipeline | Multiprocessing or specialized worker services | CPU-intensive work can be distributed |
+| Large numerical simulation | Multiprocessing or native parallel computing | Independent computations can execute in parallel |
+| Database-heavy application | Async I/O or multithreading | Depends on driver behavior and connection management |
+| Large-scale web backend | Often a combination | Different workloads have different bottlenecks |
+
+These are starting points rather than absolute rules. For example, numerical libraries may already parallelize operations internally, so adding multiprocessing could make performance worse rather than better.
+
+---
+
+# 9. System Design Relevance
+
+In system design interviews, this topic is about selecting the right execution model for a workload.
+
+### A. Designing a High-Concurrency API Server
+
+Scenario: Your server receives 50,000 concurrent requests, and most requests wait for a database or external API.
+
+Consider asynchronous I/O when the database drivers, HTTP clients, and framework support it.
+
+Benefits include:
+- Efficient handling of waiting operations.
+- Reduced need for large numbers of threads.
+- Better utilization of resources under suitable workloads.
+
+However, the number of concurrent requests is not the same as the number of requests the server can process per second. Database capacity, connection pools, CPU, memory, and rate limits still determine system performance.
+
+### B. Designing a CPU-Intensive Service
+
+Scenario: Your application generates thumbnails for millions of images.
+
+Consider a bounded pool of worker processes or dedicated processing workers.
+
+A typical architecture is:
+
+```text
+Client
+  |
+  v
+API Server
+  |
+  v
+Task Queue
+  |
+  v
+Worker Processes
+  |
+  v
+Object Storage
+```
+
+Benefits include:
+- Parallel processing across CPU cores.
+- Independent scaling of workers.
+- Separation between request handling and expensive processing.
+- Better isolation between individual worker processes.
+
+For a large production system, the workers might run as separate services rather than as a process pool inside the API server.
+
+### C. Designing a Mixed Workload
+
+Scenario: An endpoint fetches data from several APIs and then performs expensive calculations.
+
+A suitable design might be:
+
+1. Use asynchronous I/O to fetch the external data concurrently.
+2. Send CPU-intensive work to a bounded process pool or task queue.
+3. Collect the results.
+4. Return the response.
+
+System design principle: Choose the execution model based on the bottleneck, not simply because one approach is considered more modern.
+
+---
+
+# 10. Full-Stack Development Relevance
+
+These concepts appear across frontend and backend development.
+
+## A. Frontend
+
+JavaScript in a browser typically executes application code on the main thread.
+
+If expensive synchronous computation blocks that thread, the user interface may freeze.
+
+For example:
+
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+  console.log("Timer callback");
+}, 0);
+
+console.log("End");
+```
+
+The output is:
+
+```text
+Start
+End
+Timer callback
+```
+
+The timer callback runs after the current synchronous code completes.
+
+This illustrates event-loop scheduling, although a timer is not itself an example of asynchronous I/O.
+
+For CPU-heavy browser work, a Web Worker can run JavaScript on a separate thread, helping keep the main interface responsive.
+
+## B. Backend
+
+In Node.js, asynchronous I/O is a major part of the runtime's design.
+
+For example:
+
+```javascript
+import { readFile } from "node:fs/promises";
+
+async function readData() {
+  const data = await readFile("data.json", "utf8");
+  return JSON.parse(data);
+}
+```
+
+The asynchronous file read allows the JavaScript execution flow to continue while the file operation is pending.
+
+However, `JSON.parse()` is synchronous. Parsing a very large file can still block the event loop.
+
+For CPU-intensive tasks, Node.js applications can use worker threads or separate worker processes.
+
+## C. Database Operations
+
+Suppose a backend endpoint needs three independent database queries.
+
+If the database driver supports asynchronous I/O, the application may overlap the waiting periods.
+
+However, launching many queries concurrently does not guarantee better performance. The database may become the bottleneck, and connection pools limit how many operations can execute simultaneously.
+
+## D. Microservices
+
+Consider a service that calls three downstream services:
+
+```text
+                  API Gateway
+                       |
+                       v
+                Aggregator Service
+                 /      |      \
+                v       v       v
+             Service A Service B Service C
+                 \      |      /
+                  \     |     /
+                       v
+                  Final Response
+```
+
+An aggregator can issue independent downstream requests concurrently rather than waiting for each one sequentially.
+
+For I/O-heavy workloads, asynchronous I/O is often a good fit.
+
+For CPU-intensive work, worker threads, multiprocessing, or dedicated processing services may be more suitable.
+
+---
+
+# 11. Cybersecurity Relevance
+
+Concurrency and execution models affect both performance and security.
+
+### A. Denial-of-Service (DoS)
+
+A server can become unavailable if attackers cause it to consume excessive resources.
+
+Examples include:
+- Opening many connections that remain idle.
+- Sending requests that trigger expensive calculations.
+- Exhausting database connections.
+- Creating excessive worker processes or threads.
+
+Mitigation:
+- Apply connection and request limits.
+- Use timeouts.
+- Limit concurrent tasks.
+- Rate-limit abusive traffic.
+- Bound process and thread pools.
+- Monitor memory, CPU, and queue depth.
+
+Async I/O can make it cheaper to maintain many connections, but it does not automatically protect a server from resource exhaustion.
+
+### B. Race Conditions
+
+Multiple threads or processes may access shared resources concurrently.
+
+For example, two requests might attempt to withdraw money from the same account at nearly the same time.
+
+If the application does not enforce appropriate transaction isolation or synchronization, the resulting balance may be incorrect.
+
+Mitigation:
+- Use database transactions.
+- Apply appropriate locking or atomic operations.
+- Enforce consistency constraints in the database.
+- Design idempotent operations where appropriate.
+
+A lock inside one process is not sufficient to coordinate independent application instances. Distributed coordination often requires database guarantees or another shared coordination mechanism.
+
+### C. Resource Exhaustion
+
+Unbounded concurrency can consume:
+- Memory.
+- File descriptors.
+- Database connections.
+- CPU time.
+- Network sockets.
+
+Mitigation:
+- Use bounded queues and worker pools.
+- Apply backpressure.
+- Set resource limits.
+- Reject or defer excess work gracefully.
+
+### D. Process Isolation
+
+Multiprocessing provides separate address spaces by default, which can improve isolation between workers.
+
+However, it is not a complete security boundary. Processes may still share files, credentials, network access, or other operating-system resources.
+
+Security principle: Concurrency improves how a system uses resources; safe limits, synchronization, validation, and isolation help prevent it from becoming a vulnerability.
+
+---
+
+# 12. Common Mistakes to Avoid
+
+### Mistake 1: Assuming Async I/O Is Always Faster
+
+It is not.
+
+Async I/O is most helpful when many operations spend time waiting and can make progress independently.
+
+For a single small task, asynchronous code may offer no meaningful speed advantage.
+
+### Mistake 2: Using Multiprocessing for Every Task
+
+Creating processes introduces overhead.
+
+For lightweight tasks, process creation and communication can cost more than the work itself.
+
+Prefer a bounded worker pool when multiprocessing is justified.
+
+### Mistake 3: Assuming Threads Always Run in Parallel
+
+Threads can run concurrently without necessarily executing simultaneously.
+
+In standard GIL-enabled CPython, CPU-bound pure-Python threads generally cannot execute Python bytecode in parallel across multiple cores.
+
+### Mistake 4: Blocking an Event Loop
+
+Consider:
+
+```python
+import asyncio
+import time
+
+async def task():
+    time.sleep(2)
+```
+
+Despite the `async def` declaration, `time.sleep(2)` blocks the thread running the event loop.
+
+A non-blocking alternative is:
+
+```python
+import asyncio
+
+async def task():
+    await asyncio.sleep(2)
+```
+
+The second example suspends the coroutine, allowing other asynchronous tasks to run.
+
+### Mistake 5: Creating Too Much Concurrency
+
+Starting thousands of tasks simultaneously may overload an external API, exhaust a connection pool, or consume too much memory.
+
+Use semaphores, bounded queues, connection pools, and concurrency limits when appropriate.
+
+### Mistake 6: Ignoring Data Transfer Costs
+
+Multiprocessing can speed up computation, but transferring large objects between processes can be expensive.
+
+Measure the full workload, including serialization, communication, startup, and result collection.
+
+---
+
+# 13. Interview Questions and Answers
+
+### Q1. What is the difference between concurrency and parallelism?
+
+Answer: Concurrency means multiple tasks can make progress during overlapping periods. Parallelism means multiple tasks execute at the same instant.
+
+### Q2. When would you choose Async I/O over multithreading?
+
+Answer: I would consider Async I/O when the application handles many concurrent I/O operations and its libraries support non-blocking behavior. It can reduce the overhead associated with managing many threads.
+
+### Q3. Why is multiprocessing useful for CPU-bound Python tasks?
+
+Answer: Separate processes can execute Python code on multiple CPU cores simultaneously, avoiding the limitation imposed by the standard GIL-enabled CPython runtime on parallel execution of Python bytecode across threads.
+
+### Q4. Does multithreading improve CPU-bound performance in Python?
+
+Answer: Not necessarily. In standard GIL-enabled CPython, CPU-bound pure-Python threads generally do not scale across CPU cores. Threads can still help when native extensions release the GIL or when the workload is I/O-bound.
+
+### Q5. What is the GIL?
+
+Answer: The Global Interpreter Lock is a mechanism in standard GIL-enabled CPython that permits only one thread at a time to execute Python bytecode while holding the lock. It affects parallel execution of Python code but does not mean that only one thread can exist or make progress.
+
+### Q6. Can Async I/O execute CPU-intensive tasks in parallel?
+
+Answer: A single ordinary asyncio event loop does not automatically execute CPU-bound coroutine code in parallel. CPU-intensive work can be offloaded to a process pool, a suitable thread pool, or another execution system.
+
+### Q7. Can we combine all three approaches?
+
+Answer: Yes. For example, a backend can use asynchronous I/O to fetch external data, a thread pool to integrate with blocking libraries, and a process pool to perform expensive computations. Whether this is worthwhile depends on the workload and operational complexity.
+
+### Q8. Which approach is best for a high-concurrency web server?
+
+Answer: There is no universally best approach. Async I/O is often a strong choice for I/O-heavy workloads. Multithreading can work well with blocking libraries, while multiprocessing or separate worker services can handle CPU-intensive tasks.
+
+### Q9. Why can multiprocessing be slower than a single process?
+
+Answer: Process startup, serialization, inter-process communication, synchronization, and memory usage can outweigh the benefits of parallelism, particularly for small tasks.
+
+### Q10. How would you handle a backend that performs both network requests and heavy computation?
+
+Answer: I would measure the workload, overlap independent network requests using asynchronous I/O where appropriate, and offload CPU-heavy work to a bounded worker pool. I would also consider backpressure, timeouts, and resource limits.
+
+---
+
+# 14. Quick Revision Notes
+
+Remember these core principles:
+
+| If your main problem is... | Consider... |
+|---|---|
+| Waiting for network responses | Async I/O |
+| Handling many blocking I/O operations | Multithreading |
+| Performing CPU-intensive pure-Python calculations | Multiprocessing |
+| Keeping a browser UI responsive during heavy computation | Web Workers |
+| Combining network concurrency with expensive computation | Async I/O + worker pool |
+| Running background jobs independently of HTTP requests | Task queue + worker service |
+| Preventing excessive resource consumption | Bounded concurrency + backpressure |
+
+### The Three Rules to Remember
+
+Rule 1: Async I/O is about waiting efficiently.
+
+Rule 2: Multithreading is about coordinating multiple threads within a process.
+
+Rule 3: Multiprocessing is about executing independent work in separate processes, potentially in parallel across CPU cores.
+
+These are useful rules of thumb, not strict boundaries: threads can execute in parallel in suitable runtimes, and asynchronous systems can delegate work to other execution models.
+
+## Final Takeaway
+
+When designing an application, first identify its bottleneck:
+
+- If the application mostly waits for external resources, consider Async I/O.
+- If the application uses blocking I/O libraries, consider Multithreading.
+- If the application performs CPU-intensive computations, consider Multiprocessing.
+- If the application has several kinds of workloads, combine approaches selectively.
+
+The most important system design skill is not memorizing these three techniques. It is understanding the workload, selecting the right execution model, measuring its performance, and managing its resource limits.
