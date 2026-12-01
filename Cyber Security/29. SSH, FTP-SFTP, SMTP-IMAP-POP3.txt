@@ -1,0 +1,441 @@
+# 29. SSH, FTP/SFTP, SMTP/IMAP/POP3
+
+These are important network protocols used for remote server access, file transfer, and email communication. Understanding them is useful in cybersecurity because attackers and security professionals frequently interact with these protocols during penetration testing, server administration, and network analysis.
+
+## 1. SSH (Secure Shell)
+
+SSH (Secure Shell) is a network protocol that allows users to securely access and control another computer over a network.
+
+For example, suppose you have a Linux server hosted on AWS. You can use SSH from your personal computer to access its terminal and execute commands remotely.
+
+### How SSH works
+
+1. The client sends a connection request to the remote server.
+2. The server and client establish an encrypted connection.
+3. They authenticate the user using a password or SSH key.
+4. Once authenticated, the user can execute commands on the remote machine.
+
+[Secure Shell: 2024 Complete step-by-step Process](https://images.openai.com/static-rsc-4/dvILA5iai55cACyl9jXX37JWa1s_fy4T7olTk8UPpUBknjUdrankFWYZteT4VLnJLZGw0FWxzTSBcIKLkvUjCeKyH_Po68PloPQhgy-3YrhAoYfnbIeIXTP_iRbOv3WOB9S2Qj8th_Dip-xhnXXfMlZYfbroBlted-M0wYZandE?purpose=inline)
+
+[nestnepal.com](https://nestnepal.com/blog/secure-shell-the-command-line-of-your-server/?utm_source=chatgpt.com)
+
+### SSH Authentication Methods
+
+There are two common authentication methods:
+
+1. Password Authentication
+
+- The user provides a username and password.
+- The server verifies the credentials.
+- If correct, access is granted.
+- Weak passwords can be vulnerable to brute-force attacks.
+
+2. SSH Key Authentication
+
+- Uses a pair of cryptographic keys.
+- The private key stays with the client.
+- The public key is stored on the server.
+- The server verifies that the client possesses the corresponding private key.
+
+SSH key authentication is generally preferred over password authentication.
+
+### SSH Default Port
+
+| Protocol | Port |
+| -------- | ---- |
+| SSH      | 22   |
+
+### Useful SSH Commands
+
+Connect to a remote server:
+
+```
+ssh username@192.168.1.10
+```
+
+Connect using a specific private key:
+
+```
+ssh -i private_key.pem username@server-ip
+```
+
+Generate an SSH key pair:
+
+```
+ssh-keygen -t ed25519
+```
+
+Copy a file to a remote server:
+
+```
+scp file.txt username@server-ip:/home/username/
+```
+
+### SSH in Cybersecurity
+
+SSH is commonly used by:
+
+- System administrators to manage Linux servers.
+- Penetration testers to access authorized remote systems.
+- Developers to deploy applications.
+- Security professionals to investigate compromised servers.
+
+Security risks:
+
+- Brute-force login attempts.
+- Stolen SSH private keys.
+- Weak passwords.
+- Misconfigured SSH permissions.
+- Unauthorized access through exposed SSH services.
+
+Security best practices include disabling root login, using SSH keys, restricting access to trusted IP addresses, and keeping SSH software updated.
+
+## 2. FTP (File Transfer Protocol)
+
+FTP (File Transfer Protocol) is a network protocol used to transfer files between computers over a network.
+
+For example, suppose you want to upload your website files from your computer to a hosting server. FTP allows you to transfer those files.
+
+[The Application Layer: Internet’s Postal Service | by Kavyansh Gandhi | Medium](https://images.openai.com/static-rsc-4/Epo4o14hvUUp6iL87n2hUlMMWxUPt-i2CktYSkQrAn91tAM1iTCtn_9mEhbaJSxKwsWQs8Ypfo9vGiJf18xYxyAXLJv8sqtpdPqOZjZ95fRnqiiCcYMqju91WQ7ScvGJz-tIhbbwEhBDvt_QUPQAa7CwD7SRfW8ikCo5GNPEgrY?purpose=inline)
+
+[medium.com](https://medium.com/%40kavyanshgandhi/the-application-layer-internets-postal-service-bdbc7dcd1173?utm_source=chatgpt.com)
+
+### How FTP Works
+
+FTP generally uses two connections:
+
+1. Control Connection: Used to send commands such as login, upload, download, and delete.
+2. Data Connection: Used to transfer actual files.
+
+FTP supports two modes:
+
+- Active Mode: The server initiates the data connection to the client.
+- Passive Mode: The client initiates the data connection to the server. This is commonly used when clients are behind firewalls or NAT.
+
+### FTP Default Ports
+
+| Port | Purpose                        |
+| ---- | ------------------------------ |
+| 21   | Control connection             |
+| 20   | Data connection in active mode |
+
+In passive mode, the server uses a negotiated data port.
+
+### Important FTP Commands
+
+| Command | Purpose                  |
+| ------- | ------------------------ |
+| USER    | Provides username        |
+| PASS    | Provides password        |
+| LIST    | Lists directory contents |
+| RETR    | Downloads a file         |
+| STOR    | Uploads a file           |
+| DELE    | Deletes a file           |
+
+### Security Problems with FTP
+
+Traditional FTP does not encrypt its communication.
+
+This means:
+
+- Usernames and passwords can travel in plaintext.
+- Files can be intercepted.
+- Attackers on the network may capture sensitive information.
+- Data can potentially be modified during transmission.
+
+For example, if someone logs into an FTP server over an unsecured public Wi-Fi network, an attacker monitoring the traffic may capture their credentials.
+
+## 3. SFTP (SSH File Transfer Protocol)
+
+SFTP (SSH File Transfer Protocol) is a secure file transfer protocol that operates over SSH.
+
+It allows users to upload, download, rename, delete, and manage files on remote servers.
+
+Unlike traditional FTP, SFTP encrypts both authentication information and file transfers.
+
+[What Is SFTP? How To Transfer Files Over The Network Safely](https://images.openai.com/static-rsc-4/Fr3NOLEZs9MFO5VEZ4d2ypmiHRwMpZ0ZwomafVXGUIYgAb6_6aMWRJjbQuAC2PwtYL6aAZPsTF6sJIdma13UWbsTMzqvMt6ZhQsIWGfj-VijvDr1Y3EcocgaKCToT1L5iD9mTkPdEs8rJDFB1MXJ2VnSRUbHkrYKq8LI80Iaal0?purpose=inline)
+
+[g2.com](https://www.g2.com/articles/what-is-sftp?utm_source=chatgpt.com)
+
+### How SFTP Works
+
+1. The client establishes an SSH connection with the server.
+2. The connection is encrypted.
+3. The user authenticates using a password or SSH key.
+4. Files are transferred through the encrypted connection.
+
+### SFTP Default Port
+
+| Protocol | Port |
+| -------- | ---- |
+| SFTP     | 22   |
+
+### Useful SFTP Commands
+
+Connect to an SFTP server:
+
+```
+sftp username@server-ip
+```
+
+Upload a file:
+
+```
+put file.txt
+```
+
+Download a file:
+
+```
+get file.txt
+```
+
+List remote files:
+
+```
+ls
+```
+
+Exit the connection:
+
+```
+exit
+```
+
+### FTP vs SFTP
+
+| Feature        | FTP                                   | SFTP                       |
+| -------------- | ------------------------------------- | -------------------------- |
+| Full form      | File Transfer Protocol                | SSH File Transfer Protocol |
+| Encryption     | No, by default                        | Yes                        |
+| Default port   | 21                                    | 22                         |
+| Authentication | Usually username/password             | Password or SSH keys       |
+| Security       | Less secure                           | More secure                |
+| Connection     | Separate control and data connections | SSH connection             |
+
+Important: SFTP and FTPS are different protocols. FTPS is FTP secured using TLS encryption, whereas SFTP operates over SSH.
+
+## 4. SMTP (Simple Mail Transfer Protocol)
+
+SMTP (Simple Mail Transfer Protocol) is used to send emails from one email client or server to another email server.
+
+For example, when you send an email through Gmail, SMTP is involved in delivering your message to the recipient's mail server.
+
+[SMTP vs IMAP: What's the Difference? (2026 Guide)](https://images.openai.com/static-rsc-4/2ZjksRiqundoKJ3EKvgPBKpKGwfu3CkpvUnFE9u5txG7whHJTRHf85T8dpKDEjkvk6ugdvqn2pIYjnlz3z7YUIsje8XQhKRXSOwDZ0NCSgvnbFkTy8O73xXS9ks-OKn9hUopiAdOjg_AcPAOOEE36UhAJFW5cE1hiEAZnDzLCYo?purpose=inline)
+
+[prospeo.io](https://prospeo.io/s/smtp-vs-imap?utm_source=chatgpt.com)
+
+### How SMTP Works
+
+Suppose Alice sends an email to Bob.
+
+1. Alice writes an email in her email application.
+2. Her email client submits the message to an SMTP server.
+3. The SMTP server identifies the recipient's mail server using DNS MX records.
+4. The sender's server transfers the email to the recipient's mail server.
+5. The recipient's server stores the email until Bob retrieves it.
+
+SMTP is primarily a sending and transferring protocol, not an email retrieval protocol.
+
+### SMTP Default Ports
+
+| Port | Purpose                                      |
+| ---- | -------------------------------------------- |
+| 25   | Server-to-server email transfer              |
+| 465  | SMTP over implicit TLS                       |
+| 587  | Email submission with STARTTLS commonly used |
+
+### Common SMTP Commands
+
+| Command   | Purpose                                               |
+| --------- | ----------------------------------------------------- |
+| HELO      | Introduces the client to the server                   |
+| EHLO      | Introduces the client with extended SMTP capabilities |
+| MAIL FROM | Specifies sender address                              |
+| RCPT TO   | Specifies recipient address                           |
+| DATA      | Starts the email message content                      |
+| QUIT      | Ends the SMTP session                                 |
+
+### Security Risks of SMTP
+
+- Email spoofing: Attackers forge the sender address.
+- Open relay: A misconfigured server allows unauthorized users to send emails through it.
+- Spam distribution: Attackers abuse SMTP servers to send unwanted emails.
+- Credential theft: Login credentials may be exposed if encryption is not used.
+
+Security mechanisms include SPF, DKIM, DMARC, and TLS.
+
+## 5. IMAP (Internet Message Access Protocol)
+
+IMAP is an email retrieval protocol that allows users to access and manage emails stored on a mail server.
+
+For example, when you open Gmail on your laptop and read an email, IMAP-like synchronization functionality allows email clients to access messages stored on the server.
+
+### How IMAP Works
+
+1. The email client connects to the mail server.
+2. The server provides access to stored emails.
+3. The user reads, deletes, organizes, or marks emails as read.
+4. Changes are synchronized with the server and other connected devices.
+
+[How Does IMAP Work? IMAP vs POP3 Explained (2026) · EmailSendX](https://images.openai.com/static-rsc-4/6EIp9pdOO_yo6gSxtPzidA_ntrPh8x4zH0zp23ettuF7EYvD-VXOgVPqkPm75Bek4Bxk11p8S4gFyOexSNS-LAROaD9VEOAh2zdKzDgmXGFdpeQeotzJ6aBr_HecyBWbY_hRBMv1HLHYz-2PwAhmgMn4gooEcVm1EL5cGCtyeh0?purpose=inline)
+
+[emailsendx.com](https://emailsendx.com/blog/how-imap-works?utm_source=chatgpt.com)
+
+### IMAP Default Ports
+
+| Port | Purpose                |
+| ---- | ---------------------- |
+| 143  | Standard IMAP          |
+| 993  | IMAP over implicit TLS |
+
+### Important Features
+
+- Emails remain stored on the server.
+- Multiple devices can access the same mailbox.
+- Read/unread status can synchronize across devices.
+- Folders and email organization are synchronized.
+- Users can search and manage server-side messages.
+
+Example: If you read an email on your phone, it can also appear as read when you open your laptop.
+
+## 6. POP3 (Post Office Protocol Version 3)
+
+POP3 is an email retrieval protocol that allows users to download emails from a mail server to their local device.
+
+Unlike IMAP, POP3 is designed primarily for downloading messages rather than continuously synchronizing mailbox activity across multiple devices.
+
+### How POP3 Works
+
+1. The email client connects to the POP3 server.
+2. The client authenticates the user.
+3. The server provides available emails.
+4. The client downloads the emails.
+5. Depending on configuration, downloaded emails may be deleted from the server or retained there.
+
+[Common Email Protocols for Every Marketer to Know](https://images.openai.com/static-rsc-4/VnnSfDHmNcAmXJacZ-OOIr3-DgwSJIvMMllXIxIiCrXKuu5wvufN5krXTJyGjkmfnlCH9Xx6w-XTLkWhbrnimL9wbNzj_kBYnbhGHNzcazm9veUQIn2TT4Ab3AvBIdCiatjVL5Gl4bFHfL17QixN0Fy5R9PVxAlre3vBVymnUn8?purpose=inline)
+
+[mailmodo.com](https://www.mailmodo.com/guides/email-protocol/?utm_source=chatgpt.com)
+
+### POP3 Default Ports
+
+| Port | Purpose                |
+| ---- | ---------------------- |
+| 110  | Standard POP3          |
+| 995  | POP3 over implicit TLS |
+
+### Important Features
+
+- Downloads emails to the local device.
+- Can allow offline email access.
+- Usually provides limited synchronization between devices.
+- Can be configured to delete downloaded messages from the server.
+
+## 7. IMAP vs POP3
+
+Both protocols are used to retrieve emails, but they handle email storage differently.
+
+| Feature          | IMAP                             | POP3                                |
+| ---------------- | -------------------------------- | ----------------------------------- |
+| Full form        | Internet Message Access Protocol | Post Office Protocol 3              |
+| Main purpose     | Access and synchronize emails    | Download emails                     |
+| Storage          | Primarily server-side            | Primarily local after download      |
+| Multiple devices | Excellent support                | Limited synchronization             |
+| Synchronization  | Yes                              | No full mailbox synchronization     |
+| Offline access   | Depends on local caching         | Downloaded emails available offline |
+| Default port     | 143                              | 110                                 |
+| Secure port      | 993                              | 995                                 |
+
+Simple example:
+
+Imagine you use the same email account on your phone, laptop, and tablet.
+
+- With IMAP, all devices can synchronize the same mailbox.
+- With POP3, emails are generally downloaded separately, and changes made on one device may not be reflected on others.
+
+## 8. Complete Protocol Comparison
+
+This table is particularly important for cybersecurity interviews and networking fundamentals.
+
+| Protocol | Primary Purpose                     | Default Port | Secure Port       |
+| -------- | ----------------------------------- | ------------ | ----------------- |
+| SSH      | Remote server access                | 22           | 22                |
+| FTP      | File transfer                       | 21           | No secure default |
+| SFTP     | Secure file transfer                | 22           | 22                |
+| SMTP     | Sending emails                      | 25           | 465 / 587         |
+| IMAP     | Retrieving and synchronizing emails | 143          | 993               |
+| POP3     | Downloading emails                  | 110          | 995               |
+
+Note: SMTP 587 is the commonly used submission port with STARTTLS; 465 uses implicit TLS. The secure ports shown for IMAP and POP3 also use implicit TLS.
+
+## 9. Cybersecurity Importance
+
+Understanding these protocols helps cybersecurity professionals identify exposed services, analyze network traffic, and investigate attacks.
+
+| Protocol | Common Attack / Security Concern                   |
+| -------- | -------------------------------------------------- |
+| SSH      | Brute-force attacks, stolen private keys           |
+| FTP      | Credential sniffing, unencrypted file interception |
+| SFTP     | Weak SSH credentials, compromised private keys     |
+| SMTP     | Email spoofing, phishing, open relay abuse         |
+| IMAP     | Unauthorized mailbox access, credential theft      |
+| POP3     | Email interception, unauthorized downloads         |
+
+### Practical Tools for Security Testing
+
+Some commonly used tools include:
+
+- Nmap: Identifies open ports and services.
+- Wireshark: Captures and analyzes network traffic.
+- Hydra: Performs authorized password auditing against supported services.
+- OpenSSH: Provides SSH client and server functionality.
+- Netcat: Helps establish network connections and test services.
+
+Example: Identify whether SSH, FTP, SMTP, IMAP, and POP3 ports are exposed on an authorized machine.
+
+```
+nmap -sV -p 21,22,25,110,143,993,995,587,465 <target-ip>
+```
+
+Here:
+
+- `-sV` attempts to identify service versions.
+- `-p` specifies the ports to scan.
+- `<target-ip>` represents the authorized target.
+
+## 10. Important Points to Remember
+
+1. SSH provides encrypted remote access to computers and servers.
+2. FTP transfers files but does not encrypt them by default.
+3. SFTP transfers files securely over SSH.
+4. SMTP is responsible for sending and transferring emails.
+5. IMAP allows users to access and synchronize emails stored on a server.
+6. POP3 primarily downloads emails to a local device.
+7. SSH and SFTP commonly use port 22.
+8. SMTP commonly uses ports 25, 465 and 587.
+9. IMAP uses ports 143 and 993.
+10. POP3 uses ports 110 and 995.
+11. FTP and SFTP are different protocols.
+12. FTPS and SFTP are also different protocols.
+
+## 11. Interview Practice Questions
+
+Test your understanding with these questions:
+
+1. What is SSH, and why is it considered secure?
+2. What is the difference between password-based and key-based SSH authentication?
+3. What is the difference between FTP, SFTP, and FTPS?
+4. Why is traditional FTP considered insecure?
+5. What are the control and data connections in FTP?
+6. What is the difference between active and passive FTP?
+7. What is SMTP, and what role does it play in email communication?
+8. What are the differences between ports 25, 465, and 587?
+9. What are DNS MX records, and why does SMTP use them?
+10. What is the difference between IMAP and POP3?
+11. Why is IMAP preferred when accessing emails from multiple devices?
+12. What is email spoofing, and how can SPF, DKIM, and DMARC help prevent it?
+13. What happens when an SMTP server is configured as an open relay?
+14. How can an attacker exploit an exposed FTP service?
+15. How would you use Nmap to identify these services on a target machine?
+
+Cybersecurity learning tip: For this topic, try connecting to a Linux virtual machine using SSH, transferring files using SFTP, and analyzing the traffic in Wireshark. This will help you understand the protocols beyond theoretical knowledge.
