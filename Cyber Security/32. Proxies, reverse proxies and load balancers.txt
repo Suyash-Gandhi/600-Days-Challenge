@@ -1,0 +1,204 @@
+32. Proxies, Reverse Proxies and Load Balancers
+
+The main difference between a forward proxy (usually just called a proxy) and a reverse proxy is who they protect and represent: a proxy sits in front of clients (users) to access the internet, while a reverse proxy sits in front of servers (websites or apps) to handle incoming user requests.
+Both act as middlemen passing traffic back and forth, just on opposite sides of the connection.
+
+Quick Comparison
+
+
+Feature	Forward Proxy (Proxy)	Reverse Proxy
+Sits in front of	Clients (your phone, laptop, or office network)	Servers (web servers, app servers, or APIs)
+Who knows about it	Clients are often configured to use it; websites may not see the real client	Clients usually don't know which backend server actually answers
+Main job	Filter, hide, or cache traffic going out to the internet	Route, balance, cache, or protect traffic coming in to servers
+Common tools	Squid, corporate web gateways, VPN/proxy clients	Nginx, HAProxy, Envoy, Cloudflare
+
+
+Real-World Examples
+
+• Forward Proxy: Think of a personal shopper who goes to different stores for you so the stores don't know who you are—or a school/office filter that blocks certain websites before your browser loads them.
+• Reverse Proxy: Think of a restaurant host or reception desk where guests walk in, and the host quietly sends them to the right table or kitchen without guests seeing how the back of the house is organized.
+
+What Each Is Used For
+
+• Proxy (for users/networks): Hiding your IP address, bypassing basic network restrictions, filtering blocked sites in offices/schools, or caching popular downloads for a local group.
+• Reverse Proxy (for websites/apps): Spreading heavy traffic across multiple servers (load balancing), handling HTTPS/SSL security in one place, hiding backend server details, and speeding up pages with caching.
+
+
+Other types of Proxies
+
+1. Transparent Proxy
+
+A transparent proxy intercepts network traffic without requiring users to manually configure proxy settings.
+
+Example: An organization may use it to filter website traffic automatically.
+
+2. Anonymous Proxy
+
+An anonymous proxy hides the client's original IP address from the destination server, although the destination may still identify that a proxy is being used.
+
+3. SOCKS Proxy
+
+SOCKS proxies can forward different types of network traffic, not just HTTP or HTTPS.
+
+They can support applications such as browsers, file-transfer clients and other network programs.
+
+
+
+What is a Load Balancer?
+
+A load balancer distributes incoming network traffic across multiple backend servers.
+
+Its main purpose is to prevent one server from becoming overloaded while other servers remain idle.
+
+### Example
+
+Imagine an application receives 30,000 requests per minute.
+
+If all requests go to a single server, it might become overloaded and slow down or crash.
+
+Instead, you can use three backend servers and a load balancer.
+
+30,000 Requests / Minute
+
+Load Balancer
+
+Distributes incoming requests
+
+Server 1
+
+10,000
+
+Requests/min
+
+Server 2
+
+10,000
+
+Requests/min
+
+Server 3
+
+10,000
+
+Requests/min
+
+In this simplified example, each server receives 10,000 requests per minute.
+
+This distribution improves performance and helps prevent server overload.
+
+### How does a Load Balancer work?
+
+1. Users send requests to the application.
+2. Requests reach the load balancer.
+3. The load balancer selects an appropriate backend server.
+4. The selected server processes the request.
+5. The response is returned to the user through the load balancer.
+
+### Common Load Balancing Algorithms
+
+1. Round Robin
+
+Requests are distributed sequentially across servers.
+
+Example:
+
+- Request 1 → Server A
+- Request 2 → Server B
+- Request 3 → Server C
+- Request 4 → Server A
+
+2. Weighted Round Robin
+
+Servers receive traffic according to their assigned weights.
+
+For example:
+
+| Server   | Weight |
+| -------- | ------ |
+| Server A | 5      |
+| Server B | 3      |
+| Server C | 2      |
+
+Server A receives a larger share of requests because it has a higher weight.
+
+3. Least Connections
+
+The load balancer sends a new request to the server currently handling the fewest active connections.
+
+This is useful when requests take different amounts of time to complete.
+
+4. IP Hash
+
+The load balancer uses the client's IP address to determine which backend server receives the request.
+
+This can help the same client reach the same server repeatedly, although it does not guarantee application session persistence in every configuration.
+
+### Health Checks
+
+Load balancers can periodically check whether backend servers are working.
+
+For example:
+
+- Server A: Healthy
+- Server B: Unhealthy
+- Server C: Healthy
+
+If Server B fails its health checks, the load balancer can stop sending new traffic to it until it becomes healthy again.
+
+This improves application availability.
+
+### Types of Load Balancers
+
+| Type        | Explanation                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------ |
+| Layer 4     | Distributes traffic using information such as IP addresses and TCP/UDP ports.                    |
+| Layer 7     | Distributes traffic using application-level information such as HTTP paths, headers and cookies. |
+| Hardware    | Uses dedicated physical devices.                                                                 |
+| Software    | Uses software such as HAProxy or NGINX.                                                          |
+| Cloud-based | Uses managed services such as AWS Elastic Load Balancing.                                        |
+
+Security Importance in Cybersecurity
+
+These technologies are important in ethical hacking, penetration testing and network security.
+
+### Common Security Risks
+
+| Risk                           | Explanation                                                                                                                 |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| Open Proxy                     | An improperly configured proxy allows unauthorized people to use it.                                                        |
+| IP Spoofing / Header Trust     | Attackers manipulate headers such as `X-Forwarded-For` if applications trust untrusted sources.                             |
+| SSRF                           | Attackers exploit server-side requests to access internal resources through vulnerable proxy or application configurations. |
+| Reverse Proxy Misconfiguration | Internal services or sensitive information may become publicly accessible.                                                  |
+| HTTP Request Smuggling         | Differences in how proxies and backend servers interpret HTTP requests can allow request manipulation.                      |
+| DDoS Attacks                   | Attackers overwhelm public-facing infrastructure with traffic.                                                              |
+| Improper Access Control        | A reverse proxy may route requests without sufficient authorization controls in the backend.                                |
+
+### Important Security Concepts
+
+1. X-Forwarded-For (XFF)
+
+This is an HTTP header commonly used by proxies to communicate the original client's IP address to backend servers.
+
+Example:
+
+```
+GET /api/users HTTP/1.1
+Host: example.com
+X-Forwarded-For: 192.168.1.10
+```
+
+However, this header can be spoofed if the application blindly trusts values supplied by clients.
+
+Backend applications should trust forwarding headers only from known, trusted proxies.
+
+2. HTTP Request Smuggling
+
+This vulnerability occurs when a reverse proxy and backend server disagree about where an HTTP request ends.
+
+An attacker may exploit this difference to interfere with other users' requests or bypass certain security controls.
+
+3. SSRF (Server-Side Request Forgery)
+
+An attacker tricks a vulnerable server into making requests to unintended destinations.
+
+For example, an application might be tricked into accessing an internal service that is not publicly accessible.

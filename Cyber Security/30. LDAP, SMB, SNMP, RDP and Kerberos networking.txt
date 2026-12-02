@@ -1,0 +1,83 @@
+LDAP (Lightweight Directory Access Protocol) is a standard language that computers use to look up information in a central digital phonebook.
+Instead of every app or computer keeping its own separate list of employees, passwords, and shared printers, a company stores everything in one central directory. LDAP is the messenger that lets apps ask that directory questions.
+
+A Real-World Example
+
+Think of a hotel front desk:
+• The Directory: The hotel's master list of guests, room numbers, and VIP access levels.
+• The App: The elevator that only goes to the penthouse if you are a VIP.
+• LDAP: The quick phone call the elevator makes to the front desk asking, "Is Sarah allowed on the top floor?"
+
+What Companies Use It For
+
+• One login for everything: Letting you use the same username and password for your work email, Wi-Fi, and company apps.
+• Setting permissions: Checking if you are in the "Finance" or "Manager" group before letting you open a secret folder.
+• Finding people and devices: Looking up a coworker's email address or finding the nearest office printer.
+
+
+SMB (Server Message Block) is a network language that lets computers share files, folders, and printers over a local network as if they were plugged directly into your own machine.
+Instead of emailing files back and forth or carrying a USB drive from desk to desk, SMB allows multiple computers to open, edit, and save files stored on one central computer or server.
+
+A Real-World Example
+
+Think of a shared filing cabinet in an office:
+• The Server: The central filing cabinet holding all the company's folders.
+• Your Computer: An employee walking up to the cabinet to read or update a document.
+• SMB: The office rules that let you open the drawer, make changes to a file, and lock the drawer while you're working so two people don't overwrite each other's work at the same time.
+
+What People Use It For
+
+• Shared network drives: Accessing a company "S: Drive" or shared folder on Windows or Mac to collaborate on documents.
+• Home media and backups: Streaming movies from a home storage box (NAS) to your TV or backing up photos over Wi-Fi.
+• Printing over Wi-Fi: Sending a document from your laptop to a shared office printer connected to another computer.
+
+
+SNMP (Simple Network Management Protocol) is a network language that lets a central monitoring system check on and manage network devices like routers, switches, servers, and printers.
+Instead of an IT person walking around or logging into dozens of machines one by one to see if they are working properly, SNMP lets one system automatically gather health and status updates from all of them.
+
+A Real-World Example
+
+Think of a car dashboard:
+• The Devices: The engine, tires, fuel tank, and battery (your routers, servers, and printers).
+• The Monitoring System: The dashboard screen in front of the driver.
+• SNMP: The sensors and wires that send quick status updates—like speed, fuel level, or a "check engine" warning—to the dashboard.
+
+What People Use It For
+
+• Monitoring device health: Checking if a router is overheating, a server's CPU is maxed out, or a printer is out of toner.
+• Getting early alerts: Receiving a warning when network traffic spikes or a device suddenly goes offline.
+• Changing basic settings: Remotely updating certain device configurations from a central management tool.
+
+
+RDP (Remote Desktop Protocol) is a network language—created by Microsoft—that lets you control another computer over a network or the internet as if you were sitting right in front of its screen.
+Instead of being physically next to a computer, RDP sends what is on that computer's screen to your device and sends your mouse clicks and keyboard typing back to it.
+
+A Real-World Example
+
+Think of driving a car using a live video feed and remote controls:
+• The Remote Computer: The car parked somewhere else with its engine running.
+• Your Device: The control station showing you what the car "sees" and letting you steer.
+• RDP: The live video stream coming to you and the steering/pedal signals going back to the car.
+
+What People Use It For
+
+• Working from home: Connecting to your office desktop computer from a laptop at home to use its programs and files.
+• IT support and server management: Helping a coworker fix a computer issue or managing cloud servers without walking into a server room.
+• Using more powerful hardware: Running heavy software on a stronger remote machine while using a lightweight laptop.
+
+
+Kerberos is a network authentication protocol that lets users and computers prove who they are over a network without ever sending passwords across the wire.
+Instead of typing your password into every single service or sending it over the network where someone could spy on it, Kerberos uses trusted "digital passes" (called tickets) to prove your identity safely.
+
+A Real-World Example
+
+Think of an amusement park with a ticket booth and ride attendants:
+• The Ticket Booth (Authentication Server): Checks your ID once at the entrance and gives you a special wristband/pass.
+• The Ride Attendant (Server or App): Doesn't check your ID from scratch—just checks that your pass is valid and hasn't expired before letting you on the ride.
+• Kerberos: The system of passes and secret stamps that stops people from faking tickets or stealing your identity.
+
+What People Use It For
+
+• Logging into office networks: Letting you sign in once to your Windows or Linux computer and automatically access internal apps, email, and shared folders without retyping your password.
+• Protecting passwords on busy networks: Preventing attackers from stealing passwords even if they capture network traffic.
+• Securing servers and services: Making sure only verified users and machines talk to critical company databases and file servers.

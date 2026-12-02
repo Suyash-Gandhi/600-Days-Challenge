@@ -1,0 +1,335 @@
+# 31. LAN, WAN and DMZ
+
+LAN, WAN, and DMZ are three important networking concepts used in computer networks and cybersecurity. They describe how networks are organized, connected, and protected.
+
+Understanding them is important because organizations use these network structures to control communication between internal systems, external users, and the internet.
+
+## 1. LAN (Local Area Network)
+
+A LAN (Local Area Network) is a network that connects computers and other devices within a small geographical area, such as a home, office, school, or college.
+
+Devices connected to a LAN can communicate and share resources with each other.
+
+Example:
+
+Imagine an office with:
+
+- 20 employee computers.
+- 2 network printers.
+- 1 file server.
+- 1 network switch.
+- 1 router.
+
+All these devices can be connected through a LAN.
+
+[Pengenalan Jaringan Komputer: Definisi, Manfaat, Jenis, Topologi, dan Perangkat](https://images.openai.com/static-rsc-4/Q5djvSJnsKCJqYgJZw9bCmfYPk9MXDtBDm2Mp2uQG1oyUBYfvH-j7hq7NWjjagTzh_xqN-tDv7bo3EU4q82PMobl4BOVhRs4XpfXRWjhnswii7M3jg5-C7R8EAGcKYJOIf0UW7jl_qnkI-C2OAOkpiGdudXI8xnD9Fbnt6kP5EY?purpose=inline)
+
+[bisaioti.com](https://bisaioti.com/pengenalan-jaringan-komputer/?utm_source=chatgpt.com)
+
+### How LAN works
+
+1. Computers connect to a network switch using Ethernet cables or connect through Wi-Fi.
+2. Each device receives an IP address.
+3. The switch forwards data between devices using their MAC addresses.
+4. Devices can communicate and share files, printers, and other resources.
+5. A router connects the LAN to external networks, such as the internet.
+
+### Characteristics of LAN
+
+- Covers a small geographical area.
+- Usually provides high-speed communication.
+- Generally managed by one organization or individual.
+- Supports resource sharing.
+- Can use wired Ethernet or wireless Wi-Fi.
+- Usually has lower latency than WAN connections.
+
+### Types of LAN
+
+1. Wired LAN
+
+Devices connect using Ethernet cables and network switches.
+
+2. Wireless LAN (WLAN)
+
+Devices connect using Wi-Fi instead of physical network cables.
+
+### LAN in cybersecurity
+
+LAN security is important because attackers who gain access to an internal network may attempt to:
+
+- Access sensitive files.
+- Perform network scanning.
+- Capture network traffic.
+- Steal credentials.
+- Move between connected systems (lateral movement).
+
+Security measures include:
+
+- Network segmentation.
+- Strong Wi-Fi passwords.
+- WPA2/WPA3 encryption.
+- Firewalls.
+- Network Access Control (NAC).
+- Monitoring network traffic.
+
+## 2. WAN (Wide Area Network)
+
+A WAN (Wide Area Network) is a network that connects multiple smaller networks across large geographical areas.
+
+Unlike a LAN, which covers a limited area, a WAN can connect networks across cities, countries, or even continents.
+
+Example:
+
+Imagine a multinational company with offices in:
+
+- Delhi, India.
+- London, UK.
+- New York, USA.
+- Tokyo, Japan.
+
+Each office has its own LAN. A WAN connects these LANs so employees can communicate and access shared company resources.
+
+[Difference Between LAN MAN and WAN - Pediaa.Com](https://images.openai.com/static-rsc-4/puJA5-ynBq33fnTOnnikkZqDWLhIXqkKPAZWp5Ahw6YuhEG35GkOw1TJnebAC04AUHOCA7u4iiXZsMQkHFN-cFzliitIYi0b5J9rzOcmff2i7dF2t3MLptqpLwdvFQ-hx6ly0umG-COV9og_kspCIYaO9Uy0m323KbvFCTIa7bw?purpose=inline)
+
+[pediaa.com](https://pediaa.com/difference-between-lan-man-and-wan/?utm_source=chatgpt.com)
+
+### How WAN works
+
+1. Each office maintains its own LAN.
+2. Routers connect these LANs to WAN infrastructure.
+3. Data travels through service provider networks or the internet.
+4. Routing protocols help determine the path data should follow.
+5. Data reaches the destination network and is delivered to the correct device.
+
+### Technologies used in WAN
+
+1. Leased Lines
+
+Dedicated communication links rented from telecommunications providers.
+
+2. MPLS (Multiprotocol Label Switching)
+
+A technology used by organizations to forward network traffic efficiently across service provider networks.
+
+3. VPN (Virtual Private Network)
+
+Creates an encrypted connection over an existing network, such as the internet, allowing remote users or offices to communicate securely.
+
+4. SD-WAN (Software-Defined WAN)
+
+Uses software-based management to control network traffic across multiple WAN connections.
+
+### Characteristics of WAN
+
+- Covers large geographical areas.
+- Connects multiple LANs.
+- Often depends on telecommunications providers.
+- Usually has higher latency than LAN.
+- Can be more expensive to maintain.
+- Requires additional security because traffic may travel through external networks.
+
+### WAN in cybersecurity
+
+WAN networks introduce several security risks:
+
+- Attackers intercepting unencrypted traffic.
+- Unauthorized access to company networks.
+- DDoS attacks.
+- Man-in-the-Middle (MITM) attacks.
+- Compromised remote connections.
+
+Security measures include:
+
+- Site-to-site VPNs.
+- Firewalls.
+- Encryption.
+- Intrusion Detection Systems (IDS).
+- Intrusion Prevention Systems (IPS).
+- Secure routing configurations.
+
+## 3. DMZ (Demilitarized Zone)
+
+A DMZ (Demilitarized Zone) is a separate network segment that sits between an organization's trusted internal network and an untrusted external network, usually the internet.
+
+Its primary purpose is to provide access to public-facing services without directly exposing the internal network.
+
+Think of a DMZ as a security buffer between the internet and an organization's private network.
+
+### Why do we need a DMZ?
+
+Imagine a company hosts a public website.
+
+The website must be accessible to anyone on the internet. However, the company's internal network contains sensitive information such as:
+
+- Employee records.
+- Financial information.
+- Customer databases.
+- Internal application servers.
+- Company documents.
+
+If the public website is hosted directly inside the internal network, an attacker who compromises the website might gain access to internal systems.
+
+A DMZ reduces this risk by placing public-facing servers in a separate network.
+
+### DMZ architecture
+
+[방화벽 (Firewall)이란? 기본 구성, 배치 방법](https://images.openai.com/static-rsc-4/yy_p2eUeAIyl6Ld1clizWSHVb8QbeWlClmnBuDa7RhoCyRzJEA1TmKRvjZ4LV6FlqIpSHwjRgftx2PiyJCzNGX70S0cjqR13rEUKpVOfw_83G7Ths7LOxluPjKDU2uqwOIleCmwJVXCcueQrxtrVV46Qjd55tcjkZJ4TfPG-J5g?purpose=inline)
+
+[cloudinfosec.tistory.com](https://cloudinfosec.tistory.com/38?utm_source=chatgpt.com)
+
+A typical DMZ architecture contains three zones:
+
+1. External Network: The internet, which is considered untrusted.
+2. DMZ Network: Contains publicly accessible servers.
+3. Internal Network: Contains private company systems and sensitive information.
+
+### How DMZ works
+
+Consider a company hosting a website and an internal database.
+
+1. A user accesses the company's website through the internet.
+2. The external firewall allows permitted HTTP/HTTPS traffic to reach the web server in the DMZ.
+3. The web server processes the request.
+4. If necessary, it communicates with an internal database through specifically permitted firewall rules.
+5. The internal firewall blocks unauthorized connections from the DMZ to the private LAN.
+6. The website sends the response back to the user.
+
+The important point is that the internet cannot directly access the internal network.
+
+### What is placed inside a DMZ?
+
+Common examples include:
+
+| Server / Service | Purpose                                           |
+| ---------------- | ------------------------------------------------- |
+| Web Server       | Hosts public websites                             |
+| Mail Gateway     | Handles incoming and outgoing email               |
+| DNS Server       | Provides public DNS services                      |
+| Reverse Proxy    | Forwards requests to internal application servers |
+| FTP/SFTP Server  | Provides controlled file transfer                 |
+| VPN Gateway      | Provides secure remote access                     |
+
+### Types of DMZ architecture
+
+1. Single Firewall DMZ
+
+Uses one firewall with multiple network interfaces to separate the internet, DMZ, and internal network.
+
+2. Dual Firewall DMZ
+
+Uses two separate firewalls:
+
+- External firewall: Controls traffic between the internet and DMZ.
+- Internal firewall: Controls traffic between the DMZ and internal network.
+
+[Architecture Technique | AppSec HiTeMa](https://images.openai.com/static-rsc-4/X_I5ZFtQT-NSoKxx-716Kdup5WnzlH7dzYMcrEUv8hmNHZCJfEBnN-8sSbOkWDvqpIspotdlr7lt_J6F6ozcPmwnvU6kiar8uWevky8gyQiOI0clhEZqZYsdtUaDj6Mg1feZCBglpJzUwhqdMlZI0MJE85l1Ozn9H9K5ctsknJM?purpose=inline)
+
+[cotonne.github.io](https://cotonne.github.io/appsec-hitema/appsec_archi_technical.html?utm_source=chatgpt.com)
+
+Dual-firewall architecture provides an additional security boundary.
+
+### DMZ security rules
+
+A properly configured DMZ follows strict access rules:
+
+- Internet users can access only permitted public services.
+- DMZ servers cannot freely access the internal network.
+- Internal systems should not accept unnecessary connections from DMZ servers.
+- Only required ports should be opened.
+- All important network traffic should be monitored and logged.
+
+### DMZ in cybersecurity
+
+DMZs help protect organizations against:
+
+- Public-facing server compromise.
+- Unauthorized access to internal systems.
+- Network-based attacks.
+- Lateral movement.
+- Exposure of sensitive company resources.
+
+However, a DMZ does not guarantee complete security. If firewall rules are poorly configured or an attacker compromises another trusted system, the internal network may still be at risk.
+
+## 4. LAN vs WAN vs DMZ
+
+| Feature      | LAN                       | WAN                      | DMZ                            |
+| ------------ | ------------------------- | ------------------------ | ------------------------------ |
+| Full form    | Local Area Network        | Wide Area Network        | Demilitarized Zone             |
+| Purpose      | Connect local devices     | Connect distant networks | Isolate public-facing services |
+| Coverage     | Small area                | Large geographical area  | Network security segment       |
+| Access       | Usually restricted        | Depends on configuration | Controlled public access       |
+| Speed        | Generally high            | Depends on connection    | Depends on infrastructure      |
+| Main concern | Internal network security | Secure communication     | Protecting internal systems    |
+
+Important: LAN and WAN describe network coverage and connectivity, whereas DMZ describes a network security architecture. A DMZ is not simply another geographical network type.
+
+## 5. Real-world example: A bank's network
+
+Consider a bank that provides online banking services.
+
+[DMZ IP Calculator - RouterHax](https://images.openai.com/static-rsc-4/7ErUKVFCGWYeY-K2J2eZy-VsrMChHEQnNukEpvG6_nXUjZQB4u0P2wzjZtIhrkAjsLR5XLOsnlh1Lkb96suxEwFPl1rW_XDhXRPhQDXxHHdtPoz56wJfbDw3vYzgkSYLKG7mtMRh-jyr9dAKVzjqs7qhaass9WGnRPd4F_jKh80?purpose=inline)
+
+[routerhax.com](https://routerhax.com/tools/dmz-ip-calculator/?utm_source=chatgpt.com)
+
+The bank might organize its network like this:
+
+WAN:
+
+- Connects different bank branches.
+- Allows employees in different cities to access centralized services.
+- Supports secure communication between branches.
+
+LAN:
+
+- Connects computers, printers, employee workstations, and internal servers within each branch.
+- Allows employees to access authorized internal resources.
+
+DMZ:
+
+- Hosts public-facing banking web servers.
+- Handles incoming customer requests.
+- Separates internet-facing services from internal banking systems.
+
+For example, when a customer logs into online banking:
+
+1. The customer sends an HTTPS request.
+2. The request reaches the bank's public-facing infrastructure.
+3. The DMZ web server processes the request.
+4. Authorized requests are forwarded to internal application services.
+5. Internal services communicate with banking databases.
+6. The result is returned to the customer.
+
+This architecture helps prevent direct exposure of sensitive banking databases to the internet.
+
+## 6. Important points for cybersecurity professionals
+
+When working in ethical hacking, penetration testing, or network security, you should understand:
+
+1. Network Discovery: Identify LAN devices, IP addresses, and connected services.
+2. Network Segmentation: Understand how organizations separate different network zones.
+3. Firewall Rules: Identify which ports and services are allowed between network segments.
+4. DMZ Testing: Check whether public-facing servers can access restricted internal resources.
+5. Lateral Movement: Understand how attackers move from one compromised machine to another.
+6. Network Exposure: Identify services accidentally exposed to the public internet.
+
+For example, during an authorized penetration test, you might discover that a web server in the DMZ can connect directly to an internal database on an unnecessarily exposed port. This could indicate a network segmentation weakness.
+
+## 7. Quick revision
+
+| Term                 | Remember it as                                        |
+| -------------------- | ----------------------------------------------------- |
+| LAN                  | Connects devices in a small area                      |
+| WAN                  | Connects networks across large distances              |
+| DMZ                  | Separates public-facing servers from private networks |
+| WLAN                 | Wireless Local Area Network                           |
+| VPN                  | Creates an encrypted connection over another network  |
+| Network Segmentation | Divides a network into smaller isolated sections      |
+| Lateral Movement     | Moving between systems after gaining initial access   |
+
+The easiest way to remember:
+
+- LAN = Inside a building or office.
+- WAN = Connecting offices across cities or countries.
+- DMZ = A security buffer between the internet and the internal network.
+
+Cybersecurity learning tip: After understanding these concepts, practise identifying LAN, WAN, and DMZ boundaries in a virtual network using tools such as Cisco Packet Tracer or GNS3.
