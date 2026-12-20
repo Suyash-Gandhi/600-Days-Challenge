@@ -1,0 +1,408 @@
+# 33. VPNs, Firewalls and WAFs
+
+These three technologies are important parts of network security. They help protect systems, secure communication, and prevent unauthorized access.
+
+Let's understand each one in simple language with practical examples.
+
+## 1. VPN (Virtual Private Network)
+
+A VPN is a technology that creates an encrypted connection between your device and a VPN server over the internet.
+
+It protects your internet traffic from being easily intercepted and can hide your original IP address from websites you visit.
+
+### How does a VPN work?
+
+Imagine you are using public Wi-Fi at a coffee shop. Someone on the same network might try to monitor your internet traffic.
+
+A VPN creates an encrypted tunnel between your device and the VPN server.
+
+[How (and why) to set up a VPN today | Camden Civil Rights Project](https://images.openai.com/static-rsc-4/n8zxYaukv0fqNIOrwScFY7kgQ2MNNucmQjpbr7RO8A9loeI6lYxfpJfIvuuUBdiGJdrO-TPfzXx8TVeWyaMOU0xO5nxj9YhsiLZCiHzPWUulORCEYCCPy0yg7w8rbDU34z7M96aQvoTSQB7pf97IgAm3-KfUbqts42M9ivTqi7I?purpose=inline)
+
+[camdencivilrightsproject.com](https://camdencivilrightsproject.com/2016/01/07/how-and-why-to-set-up-a-vpn-today/?utm_source=chatgpt.com)
+
+The process:
+
+1. You install and connect to a VPN application.
+2. Your device establishes an encrypted connection with a VPN server.
+3. Your internet traffic travels through this encrypted tunnel.
+4. The VPN server forwards your traffic to the destination website.
+5. The website sees the VPN server's public IP address instead of your original public IP.
+
+### Important VPN concepts
+
+1. Encryption
+
+VPNs encrypt network traffic so that someone intercepting the connection cannot easily read its contents.
+
+2. Tunneling
+
+Tunneling means encapsulating network traffic inside another protocol so it can travel securely through an existing network.
+
+3. VPN Server
+
+A VPN server receives encrypted traffic from clients and forwards it to the destination.
+
+4. IP Masking
+
+Websites generally see the VPN server's IP address rather than your original public IP address.
+
+### Types of VPNs
+
+[How to Connect Remote Staff to Your Office Network Securely | Telanova](https://images.openai.com/static-rsc-4/ntHSDN72brqer-qdASWVuvlwF5a5L6xO47kfu0MVqR3hASOxL5zo5n-Ukjn4Rfd_siNGYiiMzbaJBbjRWff-yfA0e_S0I_ALWALBBCBHFpsdrBRBb9VXWFeIoYsTBAlXNUzlymxNa2uxIrSb_RqalrpiafK8spsBIXgRAM6_G5k?purpose=inline)
+
+1. Remote Access VPN
+
+Allows an individual user to securely connect to an organization's private network from another location.
+
+Example: An employee working from home connects to the company's internal network.
+
+[6 Types of VPN: What They Are and How to Choose](https://images.openai.com/static-rsc-4/itXsqZxj5cGgNV-BUVUTkhVUkpSIaq0MNsNu7178H9-oEohvvEcla5qcML1lGPSqR0cnSoOGOrYFk6W_eY17e24O76zJGi5yDBYSrmI4NtjOn3IF4HA--P-og_qbedOCWrzM3fXgfkQR8Hku5jdU8WK2lHgZDjuT8FBq28c0F90?purpose=inline)
+
+2. Site-to-Site VPN
+
+Connects two or more separate networks through encrypted tunnels.
+
+Example: A company connects its Delhi office network with its Mumbai office network.
+
+[VPN Vs. Firewall (Explained For Beginners)](https://images.openai.com/static-rsc-4/DfXOU2Tw_dc3VqXkOo_ITZEwGoRy4FTVRcYhmC0nzhwN_3Z1W5wPpJMm8LntxBWaLSdkO6rXxdSop75C_hAfoc5AQPnGtXRTdVDJIxohnjuEWfWHVXj_oV1O5NsZW0ADrIMEYUEgOhGfVT7r4-DeHcfgJp1-Nt79sZu_r8A_lFY?purpose=inline)
+
+3. Personal VPN
+
+Used by individuals to improve privacy, protect traffic on public Wi-Fi, and change their apparent public IP location.
+
+Example: Using Proton VPN or Mullvad.
+
+### Common VPN protocols
+
+| Protocol  | Explanation                                                        |
+| --------- | ------------------------------------------------------------------ |
+| OpenVPN   | Open-source VPN protocol known for flexibility and security.       |
+| WireGuard | Modern, lightweight VPN protocol with good performance.            |
+| IPsec     | A collection of protocols used to secure IP communication.         |
+| IKEv2     | Commonly used with IPsec to establish secure VPN connections.      |
+| L2TP      | Older tunneling protocol, commonly paired with IPsec for security. |
+
+### Popular VPN software
+
+- OpenVPN – Open-source VPN solution.
+- WireGuard – Modern VPN technology.
+- Proton VPN – Consumer VPN service.
+- Mullvad VPN – Privacy-focused VPN service.
+
+### VPN limitations
+
+A VPN does not make you completely anonymous or automatically protect you from every cyberattack.
+
+- It does not prevent phishing attacks.
+- It does not automatically protect against malware.
+- The VPN provider may be able to see certain connection metadata.
+- It cannot guarantee protection if your device is already compromised.
+
+## 2. Firewalls
+
+A firewall is a network security system that monitors and controls incoming and outgoing network traffic based on predefined security rules.
+
+Think of a firewall as a security guard standing at the entrance of a building.
+
+It checks who is allowed to enter and who should be denied access.
+
+[How to Change the RDP Port in Windows - Vagon](https://images.openai.com/static-rsc-4/dlrFhb98U0hDf7DJ_hl2i-V0LTkIiQSg4FhiKvPf3U2smT_mtlAxvKwhJVG3NQ13z-90tXIxWe1uMimtc-WFZfkqr2AKjB2BS056yR952RPQx3rxB0ol7Q_I4BLIvWqPQJnEjCaV9nogiNxmdVFNpZU02k5dIlLakYb84tEaYnM?purpose=inline)
+
+[vagon.io](https://vagon.io/blog/how-to-change-the-rdp-port-in-windows?utm_source=chatgpt.com)
+
+### How does a firewall work?
+
+Suppose your computer receives network traffic from different sources.
+
+A firewall checks the traffic against its configured rules.
+
+For example:
+
+| Traffic                                   | Firewall action |
+| ----------------------------------------- | --------------- |
+| Allow HTTPS traffic on port 443           | Allow           |
+| Allow SSH from authorized IPs             | Allow           |
+| Block unauthorized connections on port 22 | Block           |
+| Block traffic from a known malicious IP   | Block           |
+
+The firewall decides whether to allow, reject, or drop network packets.
+
+### Types of firewalls
+
+1. Packet Filtering Firewall
+
+[What Are the Top Firewall Features? | Traditional & NGFWs - Palo Alto Networks](https://images.openai.com/static-rsc-4/y_lr3Voc7-BlUegMIGagHNXQkUAIH9J0-ul2DCwHxD5vRfMX7GNmy34jvAC7cvpdC39Bqp8riOuJTnVhr22plDL7umKTMIh72iqjGFhNv3UuwDvSF5uVwLTTC7vllXwYDn-bz6NbRM3zNHK5r-6Q5BfJb0phy-efRDZ553oT1E4?purpose=inline)
+
+[paloaltonetworks.co.uk](https://www.paloaltonetworks.co.uk/cyberpedia/top-firewall-features?utm_source=chatgpt.com)
+
+- Checks packet information such as source IP, destination IP, port, and protocol.
+- Allows or blocks traffic based on predefined rules.
+- Does not deeply inspect application content.
+
+Example: Blocking all incoming traffic on port 23 (Telnet).
+
+2. Stateful Inspection Firewall
+
+- Tracks active network connections.
+- Understands whether a packet belongs to an established connection.
+- Makes decisions using connection state along with filtering rules.
+
+Example: If your computer establishes a permitted connection to a website, the firewall can allow the corresponding response traffic.
+
+3. Proxy Firewall
+
+[What is a Firewall? Types, Functions, & 2026 Market Trends](https://images.openai.com/static-rsc-4/d0w9OOZEfINT_9ro013jS-_MZIZwNzcLpukcSHNjcl5K1_3K6GPyvGpSv_flxvuULnXCgipVpEPnHo04XmLJ5Vtd6ATA2mcm_prFCd4miwyWA2waTawfhAqfIxjAaq3PsGmdBqvCBue60Cns1CLITI_DhIWExWD6wdUceqqkRbQ?purpose=inline)
+
+[wallarm.com](https://www.wallarm.com/what/the-concept-of-a-firewall?utm_source=chatgpt.com)
+
+- Acts as an intermediary between a client and a destination server.
+- Receives requests and forwards them after applying security checks.
+- Can inspect application-level traffic.
+
+Example: An organization uses a proxy firewall to inspect employees' web requests.
+
+4. Next-Generation Firewall (NGFW)
+
+[Traditional Firewall vs Next-Gen Firewall (NGFW) | by Sonia | Jan, 2026 | Medium](https://images.openai.com/static-rsc-4/sJJsccBOkZQt7qx_GTXYYRIFOftnLRWglvzVs_--ydvKTWhlSZfpQ7bac195LAAyokMq7gX8sVluaotHIQx86KfgboPeCQhLcDwDGbuRNnok1MMl8s_En66V1r0EHTaM03CzGYe7PpLyQvfV_fYdrZ47xYOjSSeIloflffGfT5Q?purpose=inline)
+
+[medium.com](https://medium.com/%40sonia_n_y/traditional-firewall-vs-next-gen-firewall-ngfw-9c4ee9b104db?utm_source=chatgpt.com)
+
+An advanced firewall that combines traditional firewall capabilities with additional security features.
+
+Common capabilities include:
+
+- Deep Packet Inspection (DPI).
+- Intrusion Prevention System (IPS).
+- Application awareness and control.
+- Malware detection.
+- URL filtering.
+
+### Hardware vs Software Firewalls
+
+| Hardware Firewall                       | Software Firewall                   |
+| --------------------------------------- | ----------------------------------- |
+| Protects an entire network.             | Protects an individual device.      |
+| Usually deployed at network boundaries. | Installed on computers or servers.  |
+| Example: Enterprise firewall appliance. | Example: Windows Defender Firewall. |
+
+### Important firewall concepts
+
+- Ingress filtering: Controls incoming network traffic.
+- Egress filtering: Controls outgoing network traffic.
+- Allowlist: Specifies traffic that is permitted.
+- Denylist: Specifies traffic that is blocked.
+- Default deny: Blocks traffic unless explicitly permitted.
+- Deep Packet Inspection: Examines packet contents beyond basic headers.
+
+### Popular firewall technologies
+
+- pfSense – Open-source firewall and routing platform.
+- OPNsense – Open-source firewall platform.
+- Fortinet FortiGate – Enterprise network security platform.
+- Palo Alto Networks – Enterprise cybersecurity and firewall solutions.
+- Windows Defender Firewall – Built-in Windows firewall.
+
+## 3. WAF (Web Application Firewall)
+
+A Web Application Firewall (WAF) protects web applications by monitoring and filtering HTTP and HTTPS traffic.
+
+Unlike a traditional network firewall, which primarily focuses on network traffic, a WAF focuses on requests and responses at the web application layer.
+
+It helps protect websites and APIs against common web-based attacks.
+
+[Top 10 Best WAF Solutions | open-appsec](https://images.openai.com/static-rsc-4/6k29kCp-ggfLDZFmhKXJtIcHX6kILpOdxcN_sT_nUe2djxsXm6tL-i5hl53GL50b7JTJkBi9rVD7gYVPmKpqnLMJVqsp0qr7-7pIub3kFrccCJemJsHg6-ru24oH5kvnCulcwX-N93ZIv6MTiReyeJkFtjeu5RXQeEqIDyU45C0?purpose=inline)
+
+[openappsec.io](https://www.openappsec.io/post/best-waf-solutions?utm_source=chatgpt.com)
+
+### How does a WAF work?
+
+Imagine you have developed an online shopping website.
+
+An attacker sends a malicious request to your website containing SQL injection.
+
+For example:
+
+```
+' OR '1'='1' --
+```
+
+A WAF can inspect incoming HTTP requests and identify patterns associated with SQL injection.
+
+If the request matches a blocking rule, the WAF can block it before it reaches your application.
+
+The process:
+
+1. A user sends an HTTP/HTTPS request.
+2. The request reaches the WAF.
+3. The WAF examines the request.
+4. It checks the request against security rules.
+5. If the request is legitimate, it forwards it to the web server.
+6. If the request is malicious, it blocks or rejects it.
+
+### What attacks can a WAF help prevent?
+
+1. SQL Injection (SQLi)
+
+Attackers insert malicious SQL commands into application inputs to manipulate database queries.
+
+Example:
+
+```
+' OR 1=1 --
+```
+
+A WAF can detect and block suspicious SQL injection patterns.
+
+2. Cross-Site Scripting (XSS)
+
+Attackers inject malicious JavaScript into web pages that may execute in other users' browsers.
+
+Example:
+
+```
+<script>alert('Hacked')</script>
+```
+
+A WAF can identify and block suspicious script injection attempts.
+
+3. Cross-Site Request Forgery (CSRF)
+
+Attackers trick authenticated users into performing unwanted actions on a website.
+
+A WAF may detect some suspicious requests, but proper CSRF tokens and server-side protections are still necessary.
+
+4. Path Traversal
+
+Attackers try to access files outside the intended directory.
+
+Example:
+
+```
+../../../../etc/passwd
+```
+
+A WAF can identify suspicious directory traversal patterns.
+
+5. Malicious Bot Traffic
+
+WAFs can help identify and limit automated traffic, including certain scraping attempts and malicious bot requests.
+
+6. HTTP Flood Attacks
+
+Some WAFs provide rate limiting and traffic filtering to reduce application-layer denial-of-service attacks.
+
+### Types of WAF deployment
+
+[Bảo mật Web Server - FortiWeb](https://images.openai.com/static-rsc-4/VbC_MJgBkdDkieXxpQpIMeapG5bhZ1werzT5ngf1dR4Z-Q37-_twitw2EqsELfl4migUZdIeu7LCc5qZqsT_a1KEfKbZucm7ilIdy2bqqOMbjFEpprUQlrxpHv6rDAxn2R6QP5p3RO5GzKb1W4LsHOaHeXqboI8NLy_1KtJNzps?purpose=inline)
+
+1. Network-Based WAF
+
+Deployed as a hardware appliance within the network, often near the application servers.
+
+Suitable for organizations managing their own infrastructure.
+
+[ホスト型WAF(SiteGuard Server Edition) | WebセキュリティのEGセキュアソリューションズ](https://images.openai.com/static-rsc-4/WRlKreexl7GiCYE0bX-hmIE9VlI3dlXFqXWqRriZkb8fO0xpj4WU_J7D0EvMI4h2AxZj00urRZTHxTnjq9Li3RA73CiZ--0ywZ3MrgYrz4aYQMYwz_hjdTXxD65jrkcKVcOebYjNgiz5mctaW8nix3yf7S9AMhM4kVMW1NbtHlg?purpose=inline)
+
+2. Host-Based WAF
+
+Installed as software or integrated into the web server or application environment.
+
+Offers more control but requires maintenance and server resources.
+
+[Azure WAF vs. CloudFlare | open-appsec](https://images.openai.com/static-rsc-4/iPWsOmeTe4JMSXo1gsPG9MYwQQYrYH2GnlBcMF_MxzTcJD71DYYuE4eo72oEhAYAtLwLvex_XgDzVzEoff8L9Ru3Wusb_vWWAX9cumWgKCPJNXcAY6GW8OgN9gOHh3wM5whEPmB9pyxBWLYtvgLe3vFUbGAvjEw_NWgig3qRJBE?purpose=inline)
+
+3. Cloud-Based WAF
+
+Provided as a cloud service, usually operating as a reverse proxy.
+
+Example: Cloudflare WAF and AWS WAF.
+
+### Popular WAF solutions
+
+- Cloudflare WAF – Cloud-based web application protection.
+- AWS WAF – WAF service for applications running on AWS and supported resources.
+- ModSecurity – Open-source WAF engine.
+- Azure Web Application Firewall – Microsoft's cloud WAF service.
+
+## 4. Difference Between VPN, Firewall and WAF
+
+Although all three are security technologies, they solve different problems.
+
+[WAF管理サービス / サービス・製品 / 情報セキュリティのNRIセキュア](https://images.openai.com/static-rsc-4/zP60CkO599xUrSp9Lr9Y3w1EaLxra6JSX7q9OnLlSSaezzJ2he3llvnVqdZ8oeDh-N53760sxxfHqQ8M-F6bq_vBXiQG3nPvBHtd-QmazKXVYdhkiYOSTKLnH-mXHdFQiEFvgNSfBPh3C-me1N-71YuTYwMsyollJSg05rShu5Q?purpose=inline)
+
+[nri-secure.co.jp](https://www.nri-secure.co.jp/service/mss/wafmanage?utm_source=chatgpt.com)
+
+| Feature          | VPN                                          | Firewall                                 | WAF                             |
+| ---------------- | -------------------------------------------- | ---------------------------------------- | ------------------------------- |
+| Main purpose     | Secure communication                         | Control network traffic                  | Protect web applications        |
+| Primary focus    | Encrypted connections                        | Network access                           | HTTP/HTTPS requests             |
+| Works at         | Multiple layers, depending on implementation | Network and sometimes application layers | Application layer (Layer 7)     |
+| Protects against | Traffic interception                         | Unauthorized network access              | SQLi, XSS and other web attacks |
+| Common use       | Remote access                                | Network security                         | Website/API security            |
+
+### Real-world example: Securing an online shopping company
+
+Imagine a company has an online shopping platform with employees working from different locations.
+
+It uses all three technologies:
+
+[Scalable Enterprise NGFW Ensures Business Continuity and Security for Teleworkers - Lanner Electronics | Network Appliance | uCPE SD-WAN| MEC Server | Intelligent Edge Appliance](https://images.openai.com/static-rsc-4/bTNjAw9pH2zCJ56NtaLZ5n6mG5IzgUM_Owq1Mgzz-ue7KCgbWAOIN3XtUwKf_vpWSYWzvGQ3Bx5zBh7v-FbAhlZPnaLe9TQ5ZZRT1cqyzEhPUrLqEqd4RgfflkrA8x14x5OAPo3jY-q5WeR8WDQ1byOdXq5mk8XmikNYHd4Al_E?purpose=inline)
+
+[lannerinc.com](https://lannerinc.com/applications/network-computing/scalable-enterprise-ngfw-ensures-business-continuity-and-security-for-teleworkers?utm_source=chatgpt.com)
+
+1. VPN: Employees securely connect to the company's internal network while working remotely.
+2. Firewall: Controls which systems and ports can communicate with the company's internal network.
+3. WAF: Protects the shopping website and APIs from malicious HTTP requests, such as SQL injection and XSS.
+
+All three work together, but each protects a different part of the infrastructure.
+
+## 5. Practical Cybersecurity Examples
+
+If you want to work in ethical hacking or red teaming, you should understand how these technologies behave in real environments.
+
+| Technology | What you should learn to test                                                                    |
+| ---------- | ------------------------------------------------------------------------------------------------ |
+| VPN        | VPN configuration weaknesses, exposed services, authentication security                          |
+| Firewall   | Misconfigured rules, unnecessary open ports, weak network segmentation                           |
+| WAF        | SQL injection detection, XSS filtering, false positives, bypass resistance in authorized testing |
+
+Useful tools to explore:
+
+- Nmap – Discover hosts and exposed network services.
+- Wireshark – Analyze network traffic.
+- Burp Suite – Inspect and test HTTP requests.
+- OWASP ZAP – Web application security testing.
+- pfSense – Build and experiment with firewall configurations.
+- ModSecurity – Experiment with WAF rules.
+
+Only test systems and configurations you own or have explicit permission to assess.
+
+## 6. Important Interview Questions
+
+1. What is a VPN, and why is it used?
+2. What is the difference between Remote Access VPN and Site-to-Site VPN?
+3. What is VPN tunneling?
+4. What is the difference between OpenVPN and WireGuard?
+5. What is a firewall?
+6. What is the difference between stateful and stateless firewalls?
+7. What is a Next-Generation Firewall?
+8. What is ingress and egress filtering?
+9. What is Deep Packet Inspection?
+10. What is a Web Application Firewall?
+11. How does a WAF prevent SQL injection and XSS?
+12. What is the difference between a WAF and a traditional firewall?
+13. What is the difference between a hardware and software firewall?
+14. Can a VPN protect you from malware?
+15. Can a WAF completely prevent SQL injection?
+
+## 7. Key Takeaways
+
+- VPN: Creates an encrypted connection to protect network communication.
+- Firewall: Controls incoming and outgoing network traffic using security rules.
+- WAF: Protects web applications by inspecting HTTP/HTTPS traffic.
+- VPNs are useful for secure remote access.
+- Firewalls help enforce network security policies.
+- WAFs help defend websites and APIs against common application-layer attacks.
+- None of these technologies provides complete security on its own.
+
+My recommendation: For your ethical hacking and red-team roadmap, understand firewall rules, VPN configurations, network segmentation, and WAF behavior practically. These concepts will become especially useful when you start studying network penetration testing and web application penetration testing.
