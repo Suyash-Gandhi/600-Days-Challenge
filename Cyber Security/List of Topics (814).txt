@@ -1,0 +1,1070 @@
+PART 1 — Computer & OS Foundations
+
+1. CPU architecture and instruction execution (registers, ALU, instruction cycle, pipelining)
+2. RAM, memory hierarchy and virtual memory (paging, segmentation, TLB)
+3. Storage, disks and I/O (HDD/SSD, filesystems I/O path, DMA)
+4. Processes and threads (scheduling, context switching, concurrency primitives)
+5. Kernel, user space and system calls
+6. Filesystems (inodes, journaling, NTFS vs ext4 vs APFS)
+7. Memory management (heap, stack, allocators, garbage collection basics)
+8. Boot process, BIOS/UEFI and Secure Boot
+9. Virtualization and hypervisors (Type 1 vs Type 2, VT-x/AMD-V)
+10. Linux architecture and filesystem hierarchy standard
+11. Linux CLI, Bash, pipes and redirection
+12. Linux permissions, ownership, users and groups
+13. Linux processes, services, systemd and cron
+14. Linux networking and SSH
+15. Linux logs and core troubleshooting utilities (journalctl, strace, lsof)
+16. Linux package management and hardening (apt/yum, CIS benchmarks)
+17. Windows architecture and filesystem
+18. Windows processes, services and scheduled tasks
+19. Windows Registry, users, groups and permissions
+20. Windows authentication and security model (SIDs, tokens, LSASS)
+21. Windows internals deep dive: handles, access tokens, object manager
+22. PowerShell fundamentals
+23. Windows Event Logs, Event Viewer and Defender
+
+Lab: Build a home lab in VirtualBox/VMware/Proxmox with a Windows 10/11 VM, Ubuntu VM, and Kali VM on an isolated host-only network before anything else — this lab underpins almost every section below.
+
+---
+
+PART 2 — Networking
+
+24. OSI and TCP/IP models
+25. MAC, IP, IPv4, IPv6, subnetting and CIDR
+26. Ports, sockets and network communication
+27. TCP, UDP, ARP and ICMP
+28. DHCP, NAT and routing
+29. Switching and VLANs
+30. HTTP/HTTPS networking
+31. DNS
+32. SSH, FTP/SFTP, SMTP/IMAP/POP3
+33. LDAP, SMB, SNMP, RDP and Kerberos networking
+34. LAN, WAN and DMZ
+35. Proxies, reverse proxies and load balancers
+36. VPNs, firewalls and WAFs
+37. IDS/IPS and network segmentation
+38. Zero Trust networking
+39. Network tunneling fundamentals (GRE, SSH tunnels, ICMP/DNS tunneling overview)
+40. Wireshark and tcpdump
+41. Nmap, Netcat and curl
+42. Scapy and packet crafting
+
+Lab: TryHackMe “Network Fundamentals” and “Wireshark” rooms; practice packet capture/analysis on your own lab traffic with Wireshark + tcpdump.
+
+---
+
+PART 3 — Programming & Security Scripting
+
+43. Python programming fundamentals
+44. Python automation, file handling, JSON and APIs
+45. Python networking and sockets
+46. Log parsing and regular expressions
+47. Bash scripting and automation
+48. PowerShell scripting, objects, pipelines and administration
+49. JavaScript execution, DOM, cookies and browser storage
+50. Fetch, CORS and browser security
+51. Node.js and Express security
+52. Prototype pollution, JavaScript injection and unsafe rendering
+53. Client-side trust and validation
+54. C fundamentals
+55. C++ fundamentals
+56. Assembly fundamentals (x86/x64)
+57. Go fundamentals for security tooling
+
+Lab: Automate a log parser in Python against sample auth.log/Windows Event Log exports; write a Bash script to batch-run Nmap scans.
+
+---
+
+PART 4 — Web & Application Foundations
+
+58. HTTP fundamentals: methods, requests, responses, headers and status codes
+59. HTTP/1.1, HTTP/2 and HTTP/3
+60. Cookies and sessions
+61. Same-Origin Policy and CORS
+62. CSP and browser security headers
+63. SameSite, Secure and HttpOnly cookies
+64. Browser storage security (localStorage, sessionStorage, IndexedDB)
+65. WebSockets fundamentals and security
+66. Frontend, backend and web application architecture (incl. microservices)
+67. APIs and API architecture
+68. Databases in web applications
+69. Reverse proxies, CDNs and load balancing
+70. Authentication and authorization
+71. REST and JSON
+72. GraphQL basics
+73. API authentication and authorization
+74. Rate limiting and API gateways
+
+---
+
+PART 5 — Database Security
+
+75. SQL fundamentals
+76. PostgreSQL and MySQL
+77. NoSQL and MongoDB
+78. CRUD, joins and indexes
+79. Database transactions
+80. Database permissions and connection security
+81. Database encryption
+82. SQL injection
+83. NoSQL injection
+
+---
+
+PART 6 — Cryptography
+
+84. Cryptography fundamentals
+85. Symmetric encryption and AES
+86. Asymmetric encryption, RSA and ECC
+87. Cryptographic hashing and SHA-256
+88. Salts and password hashing
+89. HMAC
+90. Digital signatures
+91. Public/private keys and key exchange (Diffie-Hellman)
+92. Certificates and PKI
+93. TLS and HTTPS security
+94. Cryptographic attack types (known-plaintext, chosen-ciphertext, padding oracle)
+95. Post-quantum cryptography overview
+
+---
+
+PART 7 — Core Cybersecurity Concepts
+
+96. CIA Triad — confidentiality, integrity, availability, plus non-repudiation and authenticity (Parkerian Hexad, AAA model)
+97. Threats, vulnerabilities, exploits and risk — threat vs vulnerability vs risk vs impact/likelihood; CVE, CWE, CVSS scoring, EPSS
+98. Attack surface and attack vectors — external/internal/human surfaces, attack surface reduction
+99. Threat actors — nation-state, cybercriminal, hacktivist, insider threat, script kiddie; APT groups overview
+100. Security controls — preventive/detective/corrective/compensating; technical/administrative/physical
+101. Defense in depth and least privilege
+102. Zero Trust
+103. Security by design — secure defaults, fail securely, shift-left
+104. Attack chains
+105. Threat modeling — STRIDE, DREAD, PASTA, attack trees
+106. Security architecture and security posture
+107. Indicators of Compromise (IOCs)
+108. Tactics, Techniques and Procedures (TTPs)
+109. MITRE ATT&CK — matrix structure, tactics/techniques/sub-techniques/procedures, ATT&CK Navigator
+110. Cyber Kill Chain — Lockheed Martin model vs Unified Kill Chain
+111. Diamond Model of Intrusion Analysis
+112. Quantitative risk basics (ALE, SLE, ARO) and security economics
+
+---
+
+PART 8 — Governance, Risk & Compliance (GRC)
+
+113. Information security governance
+114. Risk management frameworks
+115. Security policies and procedures
+116. ISO 27001 and ISO 27002
+117. NIST Cybersecurity Framework
+118. NIST SP 800-53
+119. SOC 2 compliance
+120. GDPR and data protection
+121. PCI DSS
+122. HIPAA security requirements
+123. FedRAMP, CMMC, DORA and NIS2 (overview)
+124. Security audits
+125. Risk assessments
+126. Vendor and third-party risk management
+127. Business continuity planning
+128. Disaster recovery planning
+129. Business impact analysis
+130. Compliance monitoring
+131. Security awareness and training
+132. Data Loss Prevention (DLP) and insider risk programs
+
+Lab: Draft a mini ISO 27001 Statement of Applicability for a fictional company; map NIST CSF functions to a sample org’s controls.
+
+PART 9 — Security Monitoring
+
+133. Security monitoring and telemetry
+134. Log collection, normalization and correlation
+135. Event analysis
+136. Network, endpoint, authentication and DNS telemetry
+137. Windows Event Logs and Event IDs
+138. Sysmon and PowerShell logging
+139. Windows process, service, Registry and Scheduled Task monitoring
+140. Windows authentication and account activity
+141. Windows Defender telemetry
+142. Linux authentication logs, Syslog and Journald
+143. Linux process, file, SSH, user, permission, cron and service monitoring
+144. osquery for endpoint telemetry
+145. auditd deep dive (Linux audit framework rules)
+146. User and Entity Behavior Analytics (UEBA)
+
+Lab: Deploy Sysmon with the SwiftOnSecurity config on your lab Windows VM; forward logs to a local Elastic/Wazuh stack and confirm events arrive.
+
+---
+
+PART 10 — SIEM & EDR
+
+147. SIEM architecture and log ingestion
+148. Parsing, normalization and correlation
+149. SIEM search, dashboards and alerting
+150. Detection rules and incident creation
+151. Wazuh, Elastic and Splunk
+152. Microsoft Sentinel
+153. SPL and KQL
+154. EDR architecture and endpoint telemetry
+155. Process trees and command-line monitoring
+156. File activity and network connections
+157. Behavioral detection and endpoint isolation
+158. EDR threat investigation
+159. CrowdStrike Falcon, SentinelOne and Carbon Black (concepts/console workflow)
+
+Lab: DetectionLab (GitHub: clong/DetectionLab) to stand up a full Sysmon+Splunk/Elastic+AD telemetry environment; Splunk “Boss of the SOC” (BOTS) datasets for investigation practice.
+
+---
+
+PART 11 — Network Defense & Infrastructure Security
+
+160. Firewall security
+161. IDS/IPS security
+162. Suricata and Snort rule writing
+163. Zeek network security monitoring
+164. WAF security
+165. VPN security
+166. Network segmentation
+167. DNS security and DNS sinkholing
+168. Network monitoring and packet analysis
+169. Proxy and firewall logs
+170. Network anomaly detection
+171. Wireless security
+172. Wi-Fi authentication and encryption
+173. WPA2 and WPA3
+174. Network Access Control (NAC)
+175. Email security
+176. SPF, DKIM and DMARC
+177. Phishing detection
+178. Secure DNS architecture
+179. DDoS protection
+180. Infrastructure vulnerability management
+181. Patch management
+182. Endpoint hardening
+183. Configuration management
+184. Microsoft Intune and endpoint management
+
+Lab: Write and trigger a custom Suricata rule against sample malicious traffic (pcap from malware-traffic-analysis.net); build Zeek logs for the same pcap and compare detections.
+
+---
+
+PART 12 — Threat Intelligence
+
+185. Threat intelligence fundamentals
+186. The intelligence cycle (collection → processing → analysis → dissemination)
+187. IOC types: IPs, domains and hashes
+188. Malware indicators
+189. TTP intelligence
+190. Threat feeds and threat reports
+191. IOC enrichment
+192. MITRE ATT&CK intelligence mapping
+193. Pyramid of Pain
+194. MISP (Malware Information Sharing Platform)
+195. OpenCTI
+196. STIX and TAXII standards
+197. ISACs and intel-sharing communities
+198. Attribution challenges and limitations
+
+Lab: Stand up a local MISP instance and import a public OSINT feed; tag IOCs and export a Sigma rule from one event.
+
+---
+
+PART 13 — Detection Engineering
+
+199. Detection logic and rules
+200. Signature, behavioral and anomaly detection
+201. Sigma
+202. YARA
+203. SPL and KQL detections
+204. Detection tuning
+205. False positives and false negatives
+206. Detection coverage
+207. MITRE ATT&CK mapping
+208. Correlation rules
+209. Detection-as-code
+210. Detection testing
+211. Detection engineering lifecycle (hypothesis → draft → test → deploy → tune → retire)
+212. Mapping detections to Atomic Red Team tests
+
+Lab: Write a Sigma rule for a specific ATT&CK technique (e.g., T1003 credential dumping), convert it to your SIEM’s query language with sigma-cli/pySigma, and validate it fires against an Atomic Red Team test.
+
+---
+
+PART 14 — Incident Response
+
+213. Incident identification and triage
+214. Investigation
+215. Containment
+216. Eradication and recovery
+217. Lessons learned
+218. Incident documentation and timelines
+219. Evidence preservation and chain of custody
+220. Incident response playbooks
+221. IR frameworks: NIST SP 800-61 and SANS PICERL
+222. Tabletop exercises
+223. Crisis communication and legal/regulatory breach notification requirements
+
+Lab: Run a tabletop exercise using a free scenario template (e.g., ransomware scenario) with yourself playing IR lead, documenting a timeline as you go.
+
+---
+
+PART 15 — Threat Hunting & Digital Forensics
+
+224. Hypothesis-driven threat hunting
+225. IOC, TTP and behavioral hunting
+226. Query-based hunting
+227. MITRE ATT&CK hunting
+228. EDR, SIEM and network hunting
+229. Disk forensics
+230. Memory forensics
+231. File analysis
+232. Windows and browser forensic artifacts
+233. Event log and Registry forensics
+234. Registry hive deep dive (SAM, SYSTEM, SECURITY, NTUSER.DAT)
+235. Prefetch, Amcache and Shimcache analysis
+236. $MFT and NTFS artifact analysis
+237. Timeline analysis
+238. Timeline tooling: plaso / log2timeline and KAPE
+239. Network evidence
+240. Mobile forensics overview (Cellebrite/Magnet AXIOM concepts)
+241. Autopsy, Volatility3 and Velociraptor
+
+Lab: TryHackMe “DFIR” module + Volatility3 against a public memory image (e.g., from the Volatility Foundation sample images) to extract process lists, network connections and injected code.
+
+PART 16 — Malware Analysis & Reverse Engineering
+
+242. Malware fundamentals and classifications
+243. Static malware analysis
+244. Dynamic malware analysis
+245. PE file format
+246. ELF file format
+247. Windows API internals
+248. DLLs and executable loading
+249. Debugging fundamentals
+250. x86 and x64 assembly for RE
+251. Ghidra
+252. IDA Free
+253. x64dbg
+254. Sandbox analysis (Cuckoo / CAPE Sandbox)
+255. Malware behavior analysis
+256. Anti-debugging techniques
+257. Anti-VM and anti-sandbox evasion techniques
+258. Packers and obfuscation
+259. Unpacking techniques
+260. Fileless malware
+261. Macro malware (malicious VBA)
+262. Living-off-the-land binaries as an analysis topic (LOLBAS)
+263. Basic ransomware analysis
+264. YARA rule writing (deep dive)
+265. Malware detection engineering
+266. Malware family case studies (Emotet, TrickBot, Qakbot as teaching examples)
+
+Lab: MalwareBazaar + a sandboxed REMnux/FlareVM VM pair to safely detonate and statically analyze a sample; write a YARA rule that matches it.
+
+---
+
+PART 17 — Reconnaissance
+
+267. Passive reconnaissance
+268. Active reconnaissance
+269. OSINT
+270. DNS and subdomain enumeration
+271. WHOIS and technology identification
+272. Attack surface discovery
+273. Archived URL discovery (Wayback Machine)
+274. Parameter discovery
+275. JavaScript reconnaissance
+276. Target profiling
+277. Shodan and Censys for internet-wide recon
+278. Google dorking
+279. GitHub recon and secrets-leak hunting
+280. Social media OSINT
+281. Maltego and SpiderFoot
+282. Amass, Subfinder, WhatWeb and theHarvester
+
+Lab: Full passive recon pass on a domain you’re authorized to test (your own lab site or a bug-bounty-in-scope target) using Amass + Subfinder + Shodan, then diagram the discovered attack surface.
+
+---
+
+PART 18 — Scanning & Enumeration
+
+283. Port scanning
+284. Masscan and RustScan for fast large-scale scanning
+285. Service and version enumeration
+286. Banner grabbing
+287. OS detection
+288. Vulnerability scanning
+289. SMB enumeration
+290. LDAP enumeration
+291. DNS enumeration
+292. SNMP enumeration
+293. Nmap and Netcat for enumeration
+294. enum4linux-ng
+295. CrackMapExec / NetExec for enumeration
+296. Nikto
+297. Nessus/OpenVAS
+
+---
+
+PART 19 — Web Application Security
+
+298. XSS: stored, reflected and DOM
+299. CSP weaknesses and XSS filter bypass
+300. SQL injection: authentication bypass, UNION, blind and time-based
+301. NoSQL injection
+302. Command injection and unsafe shell execution
+303. Node.js child_process risks
+304. Password reset and authentication flaws
+305. Session fixation and session hijacking
+306. Broken MFA and authentication bypass
+307. Brute-force logic flaws
+308. IDOR/BOLA and broken access control
+309. Horizontal and vertical privilege escalation
+310. CSRF and SameSite weaknesses
+311. SSRF and cloud metadata abuse
+312. Internal network/localhost attacks via SSRF
+313. File upload vulnerabilities and bypasses
+314. Web shells and image polyglots
+315. Clickjacking and open redirects
+316. CORS misconfiguration
+317. Race conditions
+318. Business logic vulnerabilities
+319. Security misconfiguration
+320. Path traversal and file inclusion (LFI/RFI)
+321. XXE
+322. Cryptographic failures in web applications
+323. HTTP request smuggling
+324. HTTP parameter pollution
+325. Web cache poisoning
+326. Server-Side Template Injection (SSTI)
+327. Insecure deserialization
+328. GraphQL injection and introspection abuse
+329. WebSocket vulnerabilities
+330. Subdomain takeover
+331. Burp Suite extensions, macros and Intruder workflows
+
+Lab: PortSwigger Web Security Academy — work through every topic’s free labs in order (this single platform covers almost all of Part XIX hands-on); also deploy OWASP Juice Shop and DVWA locally for repeat practice.
+
+---
+
+PART 20 — Mobile Application Security
+
+332. Android architecture and security model
+333. Android application components
+334. APK structure and analysis
+335. Android permissions
+336. Android application storage security
+337. Android Keystore
+338. Android reverse engineering
+339. Frida
+340. Objection (certificate pinning bypass automation)
+341. JADX
+342. MobSF
+343. Root detection and bypass
+344. Magisk and root-hiding techniques
+345. SSL pinning and bypass
+346. iOS architecture and security model
+347. iOS Keychain
+348. iOS application security
+349. Corellium for iOS research
+350. Mobile API security
+351. OWASP Mobile Application Security Testing Guide (MASTG)
+352. OWASP Mobile Top 10
+
+Lab: MobSF against a deliberately vulnerable APK (e.g., InsecureBankv2 or DIVA Android); use Frida + Objection to bypass root detection and SSL pinning on the same app.
+
+---
+
+PART 21 — API Security
+
+353. REST API security
+354. API authentication flaws
+355. Broken API authorization and BOLA/IDOR
+356. Rate limiting flaws
+357. Mass assignment
+358. API business logic flaws
+359. API injection
+360. Token attacks
+361. JWT attacks: weak secrets, algorithm weaknesses (alg:none), tampering, leakage and refresh-token issues
+362. OAuth implementation flaws and redirect URI issues
+363. OAuth token handling
+364. gRPC security basics
+365. OWASP API Security Top 10 mapping
+366. Burp Suite API testing
+367. Postman, Browser DevTools and curl for API testing
+368. Client-side restrictions and validation bypass
+369. Server-side validation
+370. Trust boundaries
+
+Lab: crAPI (Completely Ridiculous API) — a purpose-built vulnerable API — to practice BOLA, mass assignment and JWT attacks end-to-end.
+
+PART 22 — Credentials & Password Attacks
+
+371. Brute force and dictionary attacks
+372. Password spraying
+373. Kerbrute for spraying/enumeration
+374. Credential stuffing
+375. Hash cracking
+376. Rainbow tables
+377. Hashcat rule-based attacks
+378. Credential dumping
+379. Pass-the-Hash
+380. Pass-the-Ticket
+381. Pass-the-Cookie (session/cloud token theft)
+382. Kerberoasting
+383. AS-REP Roasting
+384. LLMNR/NBT-NS/mDNS poisoning with Responder
+385. NTLM relay attacks (overview; full chain in Part XXVI)
+386. Hashcat and John the Ripper
+387. Mimikatz
+
+Lab: TryHackMe “Attacktive Directory”; practice Responder + ntlmrelayx.py in your own AD lab to capture and relay a hash end-to-end.
+
+---
+
+PART 23 — Privilege Escalation
+
+388. Linux SUID/SGID
+389. Linux capabilities
+390. Weak Linux permissions
+391. Cron job abuse
+392. Sudo misconfiguration
+393. Kernel vulnerabilities
+394. PATH manipulation
+395. Linux service exploitation
+396. Linux credential discovery
+397. linPEAS and GTFOBins
+398. Docker breakout / container escalation (cross-ref Part XXXIII)
+399. Windows service exploitation
+400. Windows Registry and Scheduled Task abuse
+401. Weak Windows permissions
+402. Token privileges (SeImpersonate, SeDebug, etc.)
+403. DLL hijacking
+404. Windows credential discovery
+405. UAC and UAC bypass techniques
+406. PowerShell abuse
+407. Windows internals for escalation
+408. winPEAS and LOLBAS
+409. Juicy Potato / PrintSpoofer / RoguePotato (token impersonation exploits)
+410. Unquoted service paths and AlwaysInstallElevated
+
+Lab: TryHackMe “Linux PrivEsc” and “Windows PrivEsc” rooms; run linPEAS/winPEAS against deliberately misconfigured VMs you build yourself.
+
+---
+
+PART 24 — Binary Exploitation & Exploit Development (NEW — fills the exploit-dev gap)
+
+411. Memory corruption fundamentals (stack vs heap layout)
+412. Stack-based buffer overflow
+413. Shellcoding basics
+414. Return address overwrite
+415. NOP sleds
+416. Format string vulnerabilities
+417. Integer overflow/underflow in native code
+418. Stack canaries and bypass techniques
+419. ASLR and bypass techniques (information leaks)
+420. DEP/NX and bypass
+421. Return-Oriented Programming (ROP) chains
+422. Heap exploitation fundamentals (use-after-free, double-free)
+423. Heap spraying
+424. GOT/PLT overwrite
+425. SEH-based overflow exploitation (Windows)
+426. Egghunters
+427. Kernel exploitation basics
+428. Fuzzing fundamentals
+429. AFL++, libFuzzer and honggfuzz
+430. Exploit development workflow: crash → control → weaponize
+431. Writing a Metasploit exploit module
+432. pwntools for exploit scripting
+433. GDB with GEF/PEDA/pwndbg
+434. CTF-style pwn challenges
+
+Lab: Exploit Education “Protostar” and “Fusion” VMs (stack/heap/format-string progression), then pwn.college modules and Root-Me “App-System” challenges for guided binary exploitation practice.
+
+---
+
+PART 25 — Active Directory Security (Expanded)
+
+435. AD domains and Domain Controllers
+436. AD users, groups and OUs
+437. Group Policy
+438. LDAP in AD
+439. Kerberos in AD
+440. NTLM
+441. SPNs
+442. Trusts (parent/child, forest, external)
+443. Trust abuse (cross-forest/cross-domain)
+444. Delegation (unconstrained, constrained)
+445. Resource-Based Constrained Delegation (RBCD) abuse
+446. Domain Admin
+447. BloodHound and SharpHound (deep usage)
+448. PowerView
+449. AD enumeration
+450. Kerberoasting and AS-REP Roasting (AD-specific scenarios)
+451. Pass-the-Hash and Pass-the-Ticket (AD-specific scenarios)
+452. AD Certificate Services (AD CS) fundamentals
+453. ESC1–ESC8 AD CS abuse techniques
+454. Certipy (AD CS attack tooling)
+455. DCSync attack
+456. DCShadow attack
+457. Golden Ticket attacks
+458. Silver Ticket attacks
+459. Diamond Ticket attacks
+460. Skeleton Key attacks
+461. GPO abuse and exploitation
+462. ACL/ACE abuse in AD (GenericAll, WriteDACL, ForceChangePassword, etc.)
+463. AdminSDHolder abuse
+464. Shadow Credentials attack
+465. Azure AD Connect / hybrid identity abuse
+466. Rubeus (Kerberos attack tooling)
+467. Mimikatz advanced modules
+468. PingCastle for AD security assessment
+
+Lab: Deploy GOAD (Game of Active Directory — a free vulnerable multi-DC AD lab) or TryHackMe’s AD module, run BloodHound to map attack paths, then chase a full path from low-priv user to Domain Admin including at least one AD CS (ESC) and one Kerberoasting step.
+
+---
+
+PART 26 — Network Attacks & Pivoting (NEW — fills the network-offense gap)
+
+469. ARP spoofing/poisoning
+470. Man-in-the-middle (MITM) attack techniques
+471. DNS spoofing/poisoning
+472. SSL stripping
+473. NTLM relay attack chains (Responder + ntlmrelayx end to end)
+474. VLAN hopping
+475. Network pivoting fundamentals
+476. SSH tunneling (local, remote and dynamic port forwarding)
+477. SOCKS proxies and proxychains
+478. Chisel and Ligolo-ng for pivoting
+479. Port forwarding techniques
+480. ICMP and DNS tunneling for exfiltration
+481. Rogue DHCP servers and rogue access points
+482. Wireless attacks: deauthentication, evil twin, WPA handshake capture/cracking, WPS attacks
+483. Bluetooth security basics
+484. RFID/NFC attack basics
+485. Metasploit pivoting modules (autoroute, socks proxy)
+
+Lab: HackTheBox/TryHackMe multi-hop network pivoting rooms; build a 3-tier lab network (attacker → DMZ host → internal host) and practice pivoting with Chisel/Ligolo-ng from scratch.
+
+PART 27 — Lateral Movement
+
+486. SMB lateral movement
+487. WinRM and Evil-WinRM
+488. RDP (incl. pass-the-hash over RDP)
+489. PsExec and alternatives (SCShell, paexec)
+490. Impacket toolkit (wmiexec, smbexec, psexec.py)
+491. WMI
+492. DCOM lateral movement
+493. Remote services
+494. Pass-the-Hash and Pass-the-Ticket (lateral movement scenarios)
+495. Credential reuse
+
+Lab: In your GOAD/AD lab, move laterally between two member servers using Impacket’s wmiexec.py and Evil-WinRM with a stolen hash, documenting each command.
+
+---
+
+PART 28 — Defense Evasion (NEW — fills the evasion gap)
+
+496. AV/EDR evasion fundamentals
+497. Living-off-the-land binaries (LOLBAS) for evasion
+498. AMSI bypass techniques
+499. PowerShell obfuscation and evasion
+500. Process injection techniques (DLL injection, process hollowing, reflective loading)
+501. Process masquerading
+502. Direct syscalls and EDR unhooking
+503. Shellcode encoding and encryption
+504. Donut and other shellcode loaders
+505. Code signing abuse
+506. Timestomping
+507. Log clearing and anti-forensics
+508. Sandbox/VM detection evasion (red-team context; cross-ref Part XVI)
+
+Lab: Atomic Red Team tests for defense-evasion techniques (T1055 process injection, T1070 indicator removal) run against your DetectionLab stack — confirm what your EDR/Sigma rules catch and what slips through, then tune.
+
+---
+
+PART 29 — Persistence & Command and Control
+
+509. Scheduled Task persistence
+510. Service persistence
+511. Registry persistence
+512. Startup mechanisms
+513. Account persistence
+514. SSH key persistence
+515. Web shell persistence
+516. WMI event subscription persistence
+517. COM hijacking
+518. Cloud persistence (backdoor IAM roles/service principals)
+519. Persistence techniques (general)
+520. C2 fundamentals
+521. Beaconing
+522. HTTP C2
+523. DNS C2
+524. Reverse shells and bind shells
+525. C2 infrastructure
+526. Payloads and communication channels
+527. Malleable C2 profiles
+528. Domain fronting
+529. C2 over legitimate services (Slack/Discord/Teams abuse)
+530. Sliver, Havoc and Mythic C2 frameworks
+531. Cobalt Strike concepts (overview)
+
+Lab: Stand up Sliver or Havoc C2 in your lab, generate an implant, establish beaconing to a listener, and capture the resulting telemetry in your SIEM to write a detection for it.
+
+---
+
+PART 30 — Adversary Simulation / Red Team Operations
+
+532. MITRE ATT&CK-driven adversary simulation
+533. Attack scenarios and attack chains
+534. TTP simulation
+535. Red Team operations
+536. Adversary emulation
+537. Atomic testing (Atomic Red Team)
+538. MITRE CALDERA for automated adversary emulation
+539. Controlled exploitation
+540. Rules of engagement
+541. Red team engagement lifecycle (planning → execution → reporting → debrief)
+542. Assumed-breach engagements
+543. Attack documentation
+
+Lab: Run a full CALDERA adversary profile against your DetectionLab environment and produce an ATT&CK coverage heat-map of what was detected vs missed.
+
+---
+
+PART 31 — Secure Coding & AppSec
+
+544. Secure SDLC
+545. Security requirements
+546. Threat modeling for applications (OWASP Threat Dragon)
+547. OWASP ASVS (Application Security Verification Standard)
+548. OWASP SAMM (maturity model)
+549. Security champions programs
+550. Input validation and output encoding
+551. Secure error handling
+552. Secure session handling
+553. Password hashing (implementation)
+554. Secure JWT handling
+555. File upload validation
+556. Rate limiting (implementation)
+557. Helmet.js and security middleware
+558. Environment variable and secrets security
+559. Secure API design
+560. Secure authentication and authorization (implementation)
+561. Dependency security and supply-chain security
+562. Code review (security-focused)
+563. SAST, DAST and SCA
+564. MERN/Node security
+565. Exposed MongoDB IDs
+566. Trusting frontend roles
+567. Insecure JWT storage
+568. Insecure CORS
+569. Leaking stack traces
+570. Weak middleware ordering
+
+PART 32 — Cloud & DevSecOps Security (Expanded with Offense)
+
+571. Docker fundamentals and container security
+572. Dockerfiles and image vulnerabilities
+573. Container permissions and secrets
+574. Container escape techniques (deep dive)
+575. Kubernetes fundamentals and architecture
+576. Kubernetes RBAC and secrets
+577. Kubernetes network policies
+578. Kubernetes attack techniques (privileged pods, hostPath abuse, kubelet API abuse)
+579. kube-hunter and kube-bench
+580. AWS fundamentals and shared responsibility
+581. AWS IAM
+582. EC2
+583. S3
+584. VPC
+585. Security Groups and NACLs
+586. CloudTrail and CloudWatch
+587. KMS and Secrets Manager
+588. AWS privilege escalation techniques (IAM misconfiguration paths)
+589. AWS metadata service (IMDSv1/v2) abuse
+590. S3 bucket takeover and enumeration attacks
+591. Pacu (AWS exploitation framework)
+592. ScoutSuite and Prowler (cloud security auditing)
+593. Cloud logging and monitoring
+594. GitHub Actions and CI/CD security
+595. Secret leaks and insecure pipelines
+596. Pipeline security
+597. npm and malicious-package attacks
+598. Dependency confusion and lockfiles
+599. .env/API-key/Git exposure
+600. HashiCorp Vault
+601. IaC security
+602. Container scanning
+603. Secret scanning
+604. Secure DevSecOps lifecycle
+605. AWS security architecture
+606. Azure security fundamentals
+607. Azure/Entra ID attack paths (illicit consent grants, token theft, Golden SAML)
+608. GCP security fundamentals
+609. GCP privilege escalation paths
+610. Cloud IAM misconfigurations
+611. Cloud Security Posture Management (CSPM)
+612. Cloud Workload Protection Platform (CWPP)
+613. Cloud-Native Application Protection Platform (CNAPP)
+614. Kubernetes pod security
+615. Kubernetes admission controllers
+616. Kubernetes network security
+617. Kubernetes runtime security
+618. Service mesh security
+619. Serverless security
+620. Cloud incident response
+621. Cloud forensics
+622. Container runtime security
+623. Supply-chain security and Software Bill of Materials (SBOM)
+624. Software signing and artifact integrity
+625. Supply-chain attack case studies (SolarWinds-style, malicious CI/CD)
+
+Lab: CloudGoat, AWSGoat, Azure Goat or flAWS/flAWS2 for hands-on cloud attack-path practice; run ScoutSuite/Prowler against your own sandbox AWS account and remediate every finding you caused yourself.
+
+---
+
+PART 33 — SOC Operations, SOAR & Deception (NEW — fills the SOC-tooling gap)
+
+626. SOC tiering and analyst workflow (Tier 1/2/3)
+627. Alert triage methodology
+628. SOAR fundamentals (Splunk SOAR, Cortex XSOAR, Tines)
+629. Playbook automation
+630. Case management systems (TheHive)
+631. MISP integration with SOAR
+632. Honeypots (low- and high-interaction)
+633. Honeytokens and canary tokens
+634. Deception platforms and strategy
+635. SOC metrics (MTTD, MTTR, alert volume, analyst workload)
+636. Shift handover and documentation practices
+
+Lab: LetsDefend or CyberDefenders SOC-analyst scenarios for realistic alert-triage practice; deploy TheHive + Cortex locally and run one incident end-to-end as a case.
+
+---
+
+PART 34 — OT/ICS & IoT Security (NEW — fills the OT/IoT gap)
+
+637. ICS/SCADA architecture and the Purdue model
+638. Modbus and DNP3 protocols
+639. PLC security
+640. IoT device architecture
+641. IoT firmware analysis
+642. IoT attack surface
+643. Shodan for ICS/IoT discovery
+644. OT-specific threat case studies (Stuxnet as a teaching example)
+
+PART 35 — Purple Team Core
+
+645. Purple Team methodology
+646. Attack → telemetry → detection workflow
+647. Attack simulation and adversary emulation
+648. Atomic testing
+649. Telemetry collection
+650. Detection validation
+651. Detection gaps and visibility gaps
+652. Alert quality
+653. False-positive/false-negative analysis
+654. Detection tuning
+655. Security control validation
+656. ATT&CK tactic, technique and sub-technique mapping
+657. Telemetry mapping
+658. Detection mapping
+659. ATT&CK coverage matrix
+660. Detection coverage measurement
+661. EDR validation
+662. SIEM validation
+663. Firewall/IDS/IPS/WAF validation
+664. IAM, endpoint, network and cloud control validation
+665. Hunt-to-detection conversion
+666. Detection-to-hunt validation
+
+---
+
+PART 36 — Purple Team Detection Engineering & Automation
+
+667. Sigma and YARA (automation context)
+668. KQL and SPL (automation context)
+669. SIEM and EDR detection rules (automation context)
+670. Behavioral and correlation detection
+671. Detection-as-code
+672. Detection testing (automation)
+673. Detection automation
+674. Python security automation
+675. PowerShell and Bash automation
+676. REST, SIEM and EDR APIs
+677. MITRE ATT&CK data (programmatic use)
+678. Automated attack simulation
+679. Automated telemetry collection
+680. Automated reporting
+681. Security dashboards
+682. Docker-based security labs
+683. Terraform-based lab deployment
+684. Detection-as-code CI/CD pipelines
+685. Purple team reporting automation
+
+Lab: Build a Terraform script that spins up a throwaway DetectionLab-style environment on demand, then wire a CI pipeline that runs Atomic Red Team tests and fails the build if a known detection stops firing.
+
+---
+
+PART 37 — AI / LLM Security (NEW — fills the AI-security gap)
+
+686. LLM security fundamentals
+687. Prompt injection (direct and indirect)
+688. Jailbreaking techniques and defenses
+689. Data poisoning of training data
+690. Model extraction and theft
+691. Adversarial examples against ML models
+692. AI supply-chain security (model provenance)
+693. RAG (retrieval-augmented generation) security risks
+694. AI agent security (tool-use abuse, excessive agency)
+695. OWASP Top 10 for LLM Applications
+696. Securing AI/ML pipelines (MLSecOps)
+697. AI red teaming
+
+Lab: OWASP’s “Gandalf” or similar prompt-injection CTF; build a tiny RAG app yourself and try to leak its system prompt or poison its retrieved context.
+
+---
+
+PART 38 — Blockchain/Web3 Security
+
+698. Blockchain architecture
+699. Smart contracts and Solidity
+700. EVM
+701. Wallets, transactions and gas
+702. Reentrancy
+703. Integer overflow/underflow (smart contracts)
+704. Smart contract access control
+705. Oracle manipulation
+706. Flash-loan attacks
+707. Signature vulnerabilities
+708. Upgradeable-contract risks
+709. Gas-related attacks
+710. DeFi business logic
+711. Wallet drainers
+712. RPC/API abuse
+713. Web3 phishing and malicious approvals
+714. Web3 frontend vulnerabilities
+715. Private-key security
+716. Smart contract threat modeling
+717. Slither
+718. Foundry and Hardhat
+719. Manual smart contract auditing
+720. Audit reporting
+
+Lab: Damn Vulnerable DeFi and Ethernaut (OpenZeppelin) challenge sets, end to end.
+
+---
+
+PART 39 — Security Reporting
+
+721. Vulnerability reports
+722. Penetration testing reports
+723. Incident reports
+724. Attack simulation reports
+725. ATT&CK mapping and detection-gap reports
+726. Remediation recommendations
+727. Retesting
+728. Executive summaries
+729. Technical findings
+730. Evidence documentation
+
+PART 40 — Practical Labs & Portfolio
+
+731. Vulnerable MERN application lab
+732. Authentication/RBAC/API security lab
+733. Exploit, patch and document application vulnerabilities
+734. Blue Team Windows/Linux monitoring lab
+735. Sysmon + Wazuh/Elastic lab
+736. Detection engineering and alert investigation lab
+737. Active Directory lab (build GOAD from scratch)
+738. Kerberos/LDAP and Group Policy lab
+739. AD CS attack lab (ESC1–ESC8 against your own CA)
+740. AD attack simulation and detection lab
+741. Purple team attack-to-detection lab
+742. SIEM/EDR integration lab
+743. ATT&CK mapping and detection validation lab
+744. Threat hunting and detection-gap lab
+745. Binary exploitation lab (Protostar → custom CTF pwn chain)
+746. Network pivoting lab (3-tier network, Chisel/Ligolo-ng)
+747. Defense evasion and EDR-bypass lab
+748. Cloud security lab
+749. AWS IAM/VPC/S3/CloudTrail lab
+750. Cloud attack-path lab (CloudGoat/AWSGoat/Azure Goat)
+751. Cloud misconfiguration testing and detection
+752. GRC risk assessment and ISO 27001 implementation lab
+753. Security audit and compliance evidence lab
+754. Android application penetration testing lab
+755. Mobile application reverse engineering lab
+756. Malware static and dynamic analysis lab
+757. Malware detection and YARA rule development lab
+758. Enterprise IAM and Entra ID security lab
+759. Kubernetes security and misconfiguration lab
+760. Cloud incident response and forensic investigation lab
+761. Wireless and network security assessment lab
+762. Email security and phishing detection lab
+763. Endpoint hardening and configuration audit lab
+764. SOC alert-triage and SOAR playbook lab
+765. Deception/honeypot deployment and detection lab
+766. AI/LLM prompt-injection red-team lab
+767. Smart contract audit lab (Ethernaut/DVDeFi)
+768. Full end-to-end purple team engagement: red team (CALDERA/Atomic) → blue team detection (Sigma/SIEM) → report
+
+---
+
+PART 41 — Practical Platforms & Bug Bounty
+
+769. PortSwigger Web Security Academy
+770. TryHackMe
+771. Hack The Box (+ HTB Academy)
+772. CTFs (general)
+773. Blue Team Labs Online
+774. LetsDefend
+775. CyberDefenders
+776. Detection engineering labs (DetectionLab)
+777. pwn.college
+778. Exploit Education (Protostar/Fusion)
+779. Root-Me
+780. CryptoHack
+781. flAWS and flAWS2 (cloud)
+782. CloudGoat / AWSGoat / Azure Goat / GCP Goat
+783. GOAD — Game of Active Directory
+784. Splunk “Boss of the SOC” (BOTS) datasets
+785. Authorized bug bounty programs
+786. Bug bounty methodology
+787. Recon methodology (bug bounty context)
+788. Vulnerability chaining
+789. Authentication bypass hunting
+790. Business logic testing
+791. API testing (bug bounty context)
+792. Vulnerability reporting (bug bounty context)
+793. Responsible disclosure
+
+---
+
+PART 42 — Advanced Specializations
+
+794. Cloud Security (advanced)
+795. Advanced Application Security
+796. DevSecOps (advanced)
+797. Advanced Threat Hunting
+798. Advanced Digital Forensics
+799. Advanced Malware Analysis
+800. Reverse Engineering (advanced)
+801. Exploit Development (advanced)
+802. Security Research
+803. Advanced Active Directory
+804. Kernel Security
+805. Advanced Assembly
+806. Advanced Cryptography
+807. Security Architecture (advanced)
+808. Advanced Mobile Application Security
+809. Advanced Identity Security
+810. Advanced Kubernetes Security
+811. Advanced GRC and Security Governance
+812. AI/LLM Security (advanced — AI red teaming at scale)
+813. OT/ICS Security (advanced)
+814. IoT and Embedded Security (advanced)
+
+---
+

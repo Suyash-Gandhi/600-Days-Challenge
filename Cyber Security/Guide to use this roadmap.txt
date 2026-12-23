@@ -1,0 +1,52 @@
+How to Use This Roadmap
+
+This roadmap is organized by technology/skill domain, not by job title — think of it as a layered skill tree rather than a role-specific syllabus. That’s deliberate: most real cybersecurity jobs pull from several parts at once.
+
+The structure, in plain terms:
+
+- Parts 1–8 (Foundations → Core Concepts/GRC) = things everyone needs regardless of specialty. This is “can you function as a technical security person at all.”
+- Parts 9–15 (Monitoring, SIEM/EDR, Network Defense, Threat Intel, Detection Engineering, IR, Threat Hunting/Forensics) = the Blue Team / SOC Analyst / Detection Engineer / DFIR track.
+- Parts 16–30 (Malware/RE, Recon, Scanning, Web/Mobile/API Security, Credentials, PrivEsc, Binary Exploitation, AD Attacks, Network Pivoting, Lateral Movement, Evasion, C2, Adversary Sim) = the Red Team / Penetration Tester / Offensive Security track.
+- Part 31 (Secure Coding & AppSec) = the AppSec Engineer / Secure Developer track.
+- Parts 32–34 (Cloud/DevSecOps, SOC Ops/SOAR/Deception, OT/IoT) = specialty tracks bolted onto either side depending on environment (cloud security engineer, SOC lead, ICS security).
+- Parts 35–36 (Purple Team Core + Automation) = where red and blue literally merge — this is the roadmap’s actual title and purpose, so it assumes you’ve touched both sides above it.
+- Part 37 (AI/LLM Security) and Part 38 (Blockchain/Web3) = emerging niche specialties, optional unless that’s your target.
+- Part 39 (Reporting), 40–41 (Labs & Platforms), 42 (Advanced Specializations) = cross-cutting — these apply no matter which track you’re on.
+
+Practically, for job targeting:
+
+Direct, strong fit (the roadmap was basically built for these):
+
+Purple Team Engineer / Analyst — the explicit target; needs both halves plus Parts 35–36.
+SOC Analyst (Tier 1–3) — Parts 1–15, 33.
+Detection Engineer — Parts 9–16, 33, 36.
+Penetration Tester / Red Teamer — Parts 17–30.
+Threat Hunter — Parts 12, 15, 16.
+Digital Forensics & Incident Response (DFIR) Analyst — Parts 14–16.
+Malware Analyst / Reverse Engineer — Parts 16, 24.
+
+Strong fit with a narrower slice:
+
+Application Security (AppSec) Engineer — Parts 4, 5, 19, 21, 31.
+Cloud Security Engineer — Part 32 (heavily expanded), plus 8, 11, 33.
+DevSecOps Engineer — Part 31, 32.
+Identity & Access Management (IAM) Engineer — Part 7 (IAM subset), 25.
+Active Directory / Identity Security Specialist — Part 25 is deep enough for this on its own.
+Network Security Engineer — Parts 2, 11, 26.
+Exploit Developer / Vulnerability Researcher — Part 24, plus 16.
+Mobile Application Security Tester — Part 20.
+API Security Tester — Part 21.
+
+Reasonable fit, but you'd supplement elsewhere:
+
+GRC Analyst / IT Auditor / Compliance Specialist — Part 8 covers the concepts, but you'd want more audit-practice and regulation-specific material than this roadmap gives.
+Security Architect — Parts 1–8 plus breadth across everything, since architects need to reason about every domain without going as deep as a specialist in each.
+CISO / Security Manager (early career groundwork) — Parts 7–8 plus general breadth; management/leadership skills aren't covered here at all.
+SOC Manager / Security Operations Lead — Part 33 plus general SOC content in 9–11.
+Bug Bounty Hunter — Parts 17–22, 41.
+Smart Contract / Web3 Security Auditor — Part 38 alone.
+AI/LLM Security Researcher (emerging role) — Part 37; this field is new enough that the roadmap is a starting point, not a complete path.
+
+Not really covered by this roadmap:
+
+Privacy Engineer, Physical Security, Security Sales Engineer, Security Product Manager — these need domain knowledge this roadmap gives you, but also skills (writing, product sense, legal nuance, people management) that no technical roadmap will teach.
