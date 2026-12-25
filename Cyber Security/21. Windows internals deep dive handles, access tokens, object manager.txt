@@ -1,0 +1,196 @@
+# 21. Windows Internals: Handles, Access Tokens and Object Manager
+
+Windows uses several internal mechanisms to manage processes, files, memory, users and permissions. Three important concepts are Handles, Access Tokens and the Object Manager.
+
+Understanding these concepts helps you understand how Windows controls access to system resources and protects itself from unauthorized activity.
+
+## 1. Handles
+
+A handle is a reference that a program uses to access a Windows resource.
+
+Think of it like a ticket or an access card. Instead of directly accessing a file, process or other resource, a program gets a handle and uses it to interact with that resource.
+
+### Example
+
+Suppose a program wants to open a file:
+
+1. The program calls the Windows API `CreateFile()`.
+2. Windows checks whether the program has permission to access the file.
+3. Windows creates or opens the file object.
+4. Windows returns a handle to the program.
+5. The program uses that handle to read or write the file.
+
+```c
+HANDLE hFile = CreateFileA(
+    "data.txt",
+    GENERIC_READ,
+    0,
+    NULL,
+    OPEN_EXISTING,
+    FILE_ATTRIBUTE_NORMAL,
+    NULL
+);
+```
+
+Here, `hFile` contains the handle returned by Windows.
+
+### Important points
+
+- Handles are used to access files, processes, threads, registry keys and other objects.
+- A handle is not the actual resource; it is a reference to it.
+- Windows maintains handle tables to track which process owns which handles.
+- Handles have associated access rights.
+- Programs should close handles when they are no longer needed using `CloseHandle()` where applicable.
+
+Cybersecurity example: Malware may obtain a handle to another process and attempt to read its memory or manipulate it. Windows access checks help prevent unauthorized operations.
+
+## 2. Access Tokens
+
+An access token is a security object that represents the security identity and privileges of a user or process.
+
+In simple words, it tells Windows:
+
+- Who is running this process?
+- Which groups does the user belong to?
+- What privileges does the process have?
+- What security restrictions apply?
+
+Whenever a user logs into Windows, Windows creates a security context represented by an access token.
+
+### What's inside an access token?
+
+| Component       | Purpose                               |
+| --------------- | ------------------------------------- |
+| User SID        | Identifies the user                   |
+| Group SIDs      | Identifies groups the user belongs to |
+| Privileges      | Special system permissions            |
+| Integrity level | Defines the process's trust level     |
+| Restricted SIDs | Applies additional restrictions       |
+| Token type      | Primary or impersonation token        |
+
+### Example: Administrator vs Standard User
+
+Imagine two users:
+
+- User A: Standard user
+- User B: Administrator
+
+User B may have privileges that allow administrative operations, while User A has fewer permissions.
+
+When either user starts a process, Windows associates that process with a primary access token.
+
+Windows checks this token when the process attempts to access protected resources.
+
+### Integrity Levels
+
+Windows uses Mandatory Integrity Control (MIC) to restrict interactions between processes based on their integrity levels.
+
+Common integrity levels:
+
+| Level  | Meaning                          |
+| ------ | -------------------------------- |
+| Low    | Restricted processes             |
+| Medium | Normal applications              |
+| High   | Elevated administrator processes |
+| System | Windows system processes         |
+
+For example, a normal application running at Medium integrity generally cannot modify a High-integrity process.
+
+Important: Being an administrator does not mean every process automatically runs with full administrative privileges. User Account Control (UAC) commonly starts applications with a filtered token until elevation is approved.
+
+## 3. Windows Object Manager
+
+The Object Manager is a Windows kernel component responsible for managing objects used by the operating system.
+
+Windows represents many resources as objects.
+
+Examples include:
+
+- Processes
+- Threads
+- Files
+- Events
+- Mutexes
+- Semaphores
+- Tokens
+
+The Object Manager helps create, organize, reference and manage these objects.
+
+### How does it work?
+
+Consider an application opening a file.
+
+1. The application requests access to a file.
+2. Windows processes the request through its I/O mechanisms.
+3. The Object Manager participates in locating and managing the relevant file object.
+4. Security checks determine whether access is permitted.
+5. A handle is returned to the application.
+
+### Object Namespace
+
+The Object Manager maintains a namespace that organizes objects.
+
+Some important object directories include:
+
+| Directory           | Purpose                       |
+| ------------------- | ----------------------------- |
+| `\Device`           | Device objects                |
+| `\Driver`           | Driver objects                |
+| `\BaseNamedObjects` | Named synchronization objects |
+| `\Sessions`         | Session-related objects       |
+| `\??`               | DOS device namespace          |
+
+You can explore parts of the Object Manager namespace using WinObj, a Sysinternals utility.
+
+[WinObj - Sysinternals | Microsoft Learn](https://images.openai.com/static-rsc-4/US6PVKh5q1LSk3msWCAu3vjeI5KpNZ-aQaajkdcD7ykP1I67TdeTxXLAyp9yavrtO6sYbmVoRf5pp9q--JpK-KLXJRTSpNXU6ZD9m-p7XzyqQn8SV4Uos0gJO87xi3F5vMVKS1UJjxqYlcs9fN7GQ5LrBeITDd1KIVBxRzLFius?purpose=inline)
+
+[learn.microsoft.com](https://learn.microsoft.com/pt-br/sysinternals/downloads/winobj?utm_source=chatgpt.com)
+
+## 4. How These Three Concepts Work Together
+
+Consider a user opening a protected file.
+
+User logs into Windows
+
+Windows creates a security context
+
+Access Token
+
+Identifies the user, groups and privileges
+
+Object Manager and Security Checks
+
+Object management and access validation
+
+Access granted
+
+A handle is returned with permitted rights.
+
+Access denied
+
+The application cannot obtain the requested access.
+
+Remember the distinction:
+
+- Handle: Reference used to access an object.
+- Access Token: Represents the security identity and privileges of a process or user.
+- Object Manager: Manages Windows kernel objects and their namespace.
+
+## 5. Practical Cybersecurity Relevance
+
+- Full-stack development: Helps understand how Windows processes, applications and system resources interact.
+- Cybersecurity: Important for detecting process injection, privilege escalation and unauthorized process access.
+- System design: Explains resource management, permissions and isolation at the operating-system level.
+- Malware analysis: Helps investigate suspicious handles, process access rights and token manipulation.
+
+## 6. Tools to Explore These Concepts
+
+| Tool                           | What to investigate                     |
+| ------------------------------ | --------------------------------------- |
+| Process Explorer               | Process handles and security context    |
+| WinObj                         | Windows Object Manager namespace        |
+| AccessChk                      | Effective permissions and access rights |
+| Process Hacker/System Informer | Process tokens and handles              |
+| Sysinternals Handle            | Handles opened by processes             |
+
+One thing to remember: Handles control how a process references resources, access tokens define its security context, and the Object Manager manages kernel objects. Together, they form an important part of Windows security architecture.

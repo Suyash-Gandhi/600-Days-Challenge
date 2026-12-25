@@ -1,0 +1,243 @@
+# 08. Boot Process, BIOS, UEFI and Secure Boot
+
+## 1. What is the Boot Process?
+
+The boot process is the sequence of steps a computer follows when you turn it on, until the operating system (Windows, Linux, etc.) becomes ready to use.
+
+In simple terms:
+
+When you press the power button, your computer needs to:
+
+1. Check whether its hardware is working.
+2. Find a bootable storage device (SSD/HDD).
+3. Load the operating system into memory (RAM).
+4. Start the operating system.
+
+### Boot process step-by-step
+
+[Pc Boot Process Diagram Vista Boot Process Explained](https://images.openai.com/static-rsc-4/urmKfSX3FIqxs1ijOfl7JjNbqItYAYmvZmOeKtfPSPFcGWTbvCJWVi2W-Yk9ldhF0Mb05Bll7qpIe3Vmi1wdCBy87VxNF0hHXMsdhUjrU51VDEUI5VWbTkrSOzdLrRBosPdylB1Ldh1u3KiRKSf-fLNmtaOJy4rfwfi8eR5Kxa0?purpose=inline)
+
+[diagramtrrannguo.z14.web.core.windows.net](https://diagramtrrannguo.z14.web.core.windows.net/pc-boot-process-diagram.html?utm_source=chatgpt.com)
+
+Step 1: Power On
+
+- You press the power button.
+- The CPU receives power and starts executing firmware instructions.
+- The firmware is stored on the motherboard.
+
+Step 2: POST (Power-On Self-Test)
+
+- The computer checks essential hardware.
+- It checks RAM, CPU, keyboard and other hardware components.
+- If something is wrong, you might hear beep codes or see an error.
+
+Step 3: BIOS/UEFI Initialization
+
+- Firmware initializes hardware components.
+- It identifies connected storage devices.
+- It determines which device should be used to boot.
+
+Step 4: Bootloader Execution
+
+- The firmware loads a bootloader from the selected boot device.
+- The bootloader is responsible for loading the operating system kernel.
+
+Examples:
+
+- Windows Boot Manager
+- GRUB (Linux)
+
+Step 5: Kernel Loading
+
+- The bootloader loads the OS kernel into RAM.
+- The kernel initializes memory management, drivers and processes.
+
+Step 6: Operating System Starts
+
+- Windows starts its system services and login screen.
+- Linux starts its services and login manager.
+
+The computer is now ready to use.
+
+## 2. What is BIOS?
+
+[DOS Days - Award BIOS](https://images.openai.com/static-rsc-4/pbyFHy38VdHaIj1Kww5fjXMT5AmSiVfVFO_jPIoNyNolyC3eHlrMQXi7FGpeqsoay4dIbVdqBTL3tO08nHnFDkbFizEqBHjkcrHHe6ra4WbIxqEH1UWSfjRmfg4aEbBcIpc51v4gLlCSWe-XwWa5SK4cD7nEqeX1V_W8X9-Zmyk?purpose=inline)
+
+BIOS (Basic Input/Output System)
+
+BIOS is firmware stored on the motherboard that initializes hardware and starts the boot process.
+
+It acts as a bridge between the hardware and the operating system during startup.
+
+### Important characteristics
+
+- Uses traditional 16-bit execution modes during its initial startup.
+- Uses the MBR partitioning scheme in traditional boot configurations.
+- Supports a maximum of approximately 2 TB per boot disk with standard MBR addressing.
+- Has a relatively limited pre-boot environment.
+- Does not provide the modern Secure Boot mechanism.
+
+### Example
+
+Suppose you install Windows on your computer.
+
+When you turn it on:
+
+1. BIOS checks the hardware.
+2. It searches for a bootable device.
+3. It reads the boot information from the disk's MBR.
+4. It starts the bootloader.
+5. Windows begins loading.
+
+## 3. What is UEFI?
+
+[UEFI超入門 ～操作方法から基本設定まで～ - AKIBA PC Hotline!](https://images.openai.com/static-rsc-4/3he-hbygaudoTU7kqu7hsScsDpcQvQ4zj18z4Sw89vu4B6IR7uhd48zOR1m3GQuJVEzuWeccBexjPJmCmjMnjRltN-OVyfGf1k2fc3fcHk9L_v25DokJBWD8OnMkLHwBE4QL6BtOzUrmcyBmqRjGPsXFhF2JyZ7xoOlsSK5j5WE?purpose=inline)
+
+UEFI (Unified Extensible Firmware Interface)
+
+UEFI is the modern firmware interface that replaces traditional BIOS functionality.
+
+It performs the same basic job as BIOS but provides more advanced capabilities.
+
+### Important characteristics
+
+- Supports GPT partitioning.
+- Supports disks larger than 2 TB.
+- Provides a more flexible pre-boot environment.
+- Supports Secure Boot.
+- Can support graphical interfaces and mouse input.
+- Can load bootloaders directly from an EFI System Partition (ESP).
+
+### What is GPT?
+
+GPT (GUID Partition Table) is a modern disk partitioning scheme.
+
+Unlike traditional MBR, GPT supports:
+
+- Very large storage devices.
+- More partitions (Windows commonly supports 128 partitions).
+- Redundant partition tables for better recovery.
+
+### What is EFI System Partition (ESP)?
+
+It is a special partition on a GPT disk that stores UEFI boot files.
+
+For example, a Windows installation may contain:
+
+```plaintext
+EFI System Partition
+    |
+    |-- EFI
+         |
+         |-- Microsoft
+              |
+              |-- Boot
+                   |
+                   |-- bootmgfw.efi
+                   |-- BCD
+```
+
+Here:
+
+- `bootmgfw.efi` = Windows Boot Manager.
+- `BCD` = Boot Configuration Data, which contains boot configuration information.
+
+## 4. BIOS vs UEFI
+
+| Feature          | BIOS                          | UEFI                      |
+| ---------------- | ----------------------------- | ------------------------- |
+| Technology       | Legacy firmware               | Modern firmware           |
+| Partitioning     | MBR                           | GPT commonly              |
+| Disk support     | Typically up to 2 TB with MBR | Supports very large disks |
+| Boot files       | MBR boot code                 | EFI System Partition      |
+| Secure Boot      | No                            | Yes                       |
+| Interface        | Usually text-based            | Can be graphical          |
+| Boot environment | Limited                       | More flexible             |
+
+Important: UEFI and BIOS are firmware interfaces, while MBR and GPT are disk partitioning schemes. They are related but are not the same thing.
+
+## 5. What is Secure Boot?
+
+[Windows Secure Boot Certificates Expire in 2026](https://images.openai.com/static-rsc-4/bSXh4LquVB96mY67f3-B4ASRSDz65wIxdslrmtORgfeiQtIsWPVeG0FI93JMQ_t-FSrqOaUqVW5xCsIIuj9dEG5_NMWl0CukwHawreAvDttixPTbMeRj6lPoVEooNZ7WQNA3_gNVeF8R_TWqrTM2EtRKoyl_kLmYyr1Z9s1gkk8?purpose=inline)
+
+[price2.click](https://price2.click/windows-secure-boot-certificates-expiring-2026/?utm_source=chatgpt.com)
+
+Secure Boot is a security feature provided by UEFI.
+
+Its purpose is to prevent unauthorized or untrusted bootloaders and early boot components from executing during startup.
+
+### How does Secure Boot work?
+
+Imagine someone modifies your Windows bootloader and adds malicious code.
+
+Without Secure Boot, that modified bootloader might execute before Windows security software starts.
+
+With Secure Boot:
+
+1. UEFI firmware contains trusted cryptographic keys and certificates.
+2. It checks the digital signature of the bootloader.
+3. It verifies whether the bootloader is trusted according to its security databases and revocation list.
+4. If verification succeeds, execution is allowed.
+5. If verification fails, execution is blocked.
+
+### Important Secure Boot components
+
+| Component              | Purpose                                      |
+| ---------------------- | -------------------------------------------- |
+| PK (Platform Key)      | Establishes platform ownership               |
+| KEK (Key Exchange Key) | Authorizes updates to signature databases    |
+| db                     | Contains trusted signatures and certificates |
+| dbx                    | Contains revoked or blocked signatures       |
+
+### What attacks does Secure Boot help prevent?
+
+- Bootkits
+- Certain types of bootloader malware
+- Unauthorized modifications to the boot process
+- Some pre-OS rootkit attacks
+
+Limitation: Secure Boot does not guarantee that the entire operating system is malware-free. Malware that executes after the trusted boot process can still infect the system.
+
+## 6. What is the difference between Secure Boot and TPM?
+
+These two technologies are often used together, but they serve different purposes.
+
+| Secure Boot                                          | TPM                                                         |
+| ---------------------------------------------------- | ----------------------------------------------------------- |
+| Verifies trusted boot components                     | Stores cryptographic keys and security-related measurements |
+| Prevents unauthorized boot components from executing | Provides hardware-backed security capabilities              |
+| Part of UEFI                                         | Separate hardware or firmware security module               |
+| Helps protect the boot process                       | Helps protect encryption keys and system integrity          |
+
+Example: BitLocker
+
+Windows can use TPM to protect disk encryption keys. Secure Boot helps ensure that trusted boot components are loaded.
+
+## 7. Practical Example: Checking Your Windows Boot Mode
+
+You can check whether your Windows computer uses BIOS or UEFI.
+
+1. Press `Win + R`.
+2. Type `msinfo32`.
+3. Press Enter.
+4. Find BIOS Mode.
+
+You may see:
+
+- Legacy = Traditional BIOS boot mode.
+- UEFI = UEFI boot mode.
+
+You can also find Secure Boot State in the same window.
+
+## 8. Why is this important?
+
+- Full-stack development: Helps understand how operating systems start before application services become available.
+- Cybersecurity: Important for understanding bootkits, rootkits, firmware attacks and boot-level persistence.
+- System design: Helps understand trusted computing, hardware security and secure infrastructure configuration.
+- System administration: Useful when installing operating systems, configuring disks, troubleshooting boot failures and enabling BitLocker.
+
+Remember this sequence:
+
+`Power On → POST → BIOS/UEFI → Bootloader → Kernel → Operating System`
+
+The most important distinction: BIOS/UEFI starts the boot process, the bootloader loads the OS kernel, and Secure Boot verifies the trustworthiness of boot components.

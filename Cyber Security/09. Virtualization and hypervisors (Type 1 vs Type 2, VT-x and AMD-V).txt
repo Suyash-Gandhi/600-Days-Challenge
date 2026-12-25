@@ -1,0 +1,243 @@
+# 09. Virtualization and Hypervisors
+
+## 1. What is Virtualization?
+
+Virtualization is the process of creating virtual versions of physical computer resources, such as computers, operating systems, storage and networks.
+
+Instead of running only one operating system on a physical computer, virtualization allows you to run multiple operating systems on the same machine.
+
+Example:
+
+Suppose you have a laptop with:
+
+- 16 GB RAM
+- 512 GB SSD
+- Intel processor
+- Windows 11
+
+Using virtualization, you can run:
+
+- Windows 11 (your main OS)
+- Ubuntu Linux
+- Kali Linux
+
+All three can operate on the same physical laptop.
+
+[Jason Eckert's Website and Blog](https://images.openai.com/static-rsc-4/_FF3W7MCEeA9--d-x79Rv5c5CcJ2-R1iuPsOLTfYCuTghq6jUDLTJWmy7nx07uajm_BwkKVM43_4pmNJJGdFaJZnLRXy7lCRisFmydilRiRIROUnkOlnkya3XMVKZkDBWP9mKBQP03ppaeZTtLX07IBZnS1w60TEh4XyzffAkrg?purpose=inline)
+
+[jasoneckert.github.io](https://jasoneckert.github.io/myblog/wsl2/?utm_source=chatgpt.com)
+
+Each virtual machine (VM) behaves like an independent computer with its own:
+
+- Operating system
+- Virtual CPU
+- Virtual RAM
+- Virtual storage
+- Network interface
+
+## 2. What is a Hypervisor?
+
+A hypervisor is software or firmware that creates and manages virtual machines.
+
+It distributes physical hardware resources among different virtual machines.
+
+For example:
+
+- Your laptop has 16 GB RAM.
+- VM 1 gets 4 GB RAM.
+- VM 2 gets 6 GB RAM.
+- The remaining memory is available for the host OS and other processes.
+
+The hypervisor manages these allocations and keeps VMs isolated from each other.
+
+There are two main types of hypervisors.
+
+## 3. Type 1 vs Type 2 Hypervisors
+
+[Containers and Orchestration](https://images.openai.com/static-rsc-4/4C2WvvgcEBaS0M906TVBb3KZcpaI_QwLV9073hFnQ0qZvuxa2_Wj6to2IjuLSpJolf3TSuSoOJsp5HfnN2kTJcjfu-93Lndy2z0dwCsA2NMWbyaXqoZd74G3B-arEXyHSDGQ3doQImBpiQ22Xxn6mEE4v1PBPcR-Bq5C2U9KrjA?purpose=inline)
+
+Type 1 – Bare Metal Hypervisor
+
+Runs directly on physical hardware without requiring a general-purpose host operating system.
+
+Examples:
+
+- VMware ESXi
+- Microsoft Hyper-V (bare-metal deployment)
+- Xen
+
+Commonly used in data centers and enterprise environments.
+
+[Hypervisors in Cloud Computing | by Afzal Badshah, PhD | Medium](https://images.openai.com/static-rsc-4/fHT5ilXnyd6_EU9623Axdpph8VGirFkfZTj9Igwk7yPSl-SbTs8XCKd_V99MEcsEO-Khytlk6S-wT5_8hPiURVZbGdT0vS34K_P2e1rMDohkmYYpRN49HPUGmq_I94xudDqbsMFK2MccdI8LA0OhOZGAEx5femtApQBJe1yNQXs?purpose=inline)
+
+Type 2 – Hosted Hypervisor
+
+Runs as an application on top of an existing operating system.
+
+Examples:
+
+- Oracle VirtualBox
+- VMware Workstation
+- VMware Fusion
+
+Commonly used by developers, students and security researchers.
+
+### Key differences
+
+| Feature            | Type 1                | Type 2                    |
+| ------------------ | --------------------- | ------------------------- |
+| Runs on            | Physical hardware     | Host OS                   |
+| Performance        | Generally higher      | Has extra overhead        |
+| Security isolation | Stronger architecture | Depends partly on host OS |
+| Usage              | Servers, cloud        | Personal computers, labs  |
+| Example            | ESXi                  | VirtualBox                |
+
+Practical example:
+
+If you want to install Kali Linux on your Windows laptop to practise penetration testing, you can use VirtualBox (Type 2).
+
+If a company wants to run hundreds of virtual servers on enterprise hardware, it might use VMware ESXi (Type 1).
+
+## 4. What are Intel VT-x and AMD-V?
+
+These are hardware virtualization technologies built into modern processors.
+
+They help hypervisors run virtual machines efficiently and safely.
+
+### Intel VT-x
+
+Intel VT-x (Intel Virtualization Technology) allows a processor to execute virtual machine workloads using dedicated virtualization support.
+
+It helps:
+
+- Run multiple operating systems.
+- Manage virtual machine execution.
+- Isolate virtual machine operations.
+- Reduce the overhead of virtualization.
+
+### AMD-V
+
+AMD-V is AMD's equivalent virtualization technology.
+
+It provides hardware-level support for running virtual machines.
+
+Both technologies serve essentially the same purpose.
+
+[\[主机板\] 如何通过 BIOS 设置启用和安装虚拟机 | 官方支持 | ASUS 中国](https://images.openai.com/static-rsc-4/Y8YcTSVCaGJq4WNq-Nk8eEnb7kWxxB1ZMlZ9cgWSn6twmHh3hpxih60KcaMH483eBTlUuX_6v1WP3X2t1ytgcGAgelSYSnXEr3WIL1E0W26ei21Go3stT24ldwRcxOZwGgVcFHXVZEYkXl6qdqJMqO9PBixYTXcewzlGw6JxWL4?purpose=inline)
+
+[asus.com.cn](https://www.asus.com.cn/support/faq/1045141/?utm_source=chatgpt.com)
+
+### Why are they important?
+
+Without hardware virtualization support, some hypervisors may need slower software-based techniques or may not support certain VM configurations.
+
+With VT-x or AMD-V enabled, virtualization becomes more efficient.
+
+How to check on Windows:
+
+1. Open Task Manager.
+2. Go to Performance.
+3. Select CPU.
+4. Look for Virtualization.
+
+It should show Enabled.
+
+You can also enable it through BIOS/UEFI if it is disabled and your processor supports it.
+
+## 5. Virtualization in Cybersecurity
+
+Virtualization is particularly useful for cybersecurity training and testing.
+
+For example, you can create an isolated virtual lab:
+
+[New Project: Virtual Pentesting Lab | securityfox](https://images.openai.com/static-rsc-4/f6b9chQ5jV9hnhVfFghODagbdBOjNYpOLgzugWDQByloWWGjptC5LfiHLK7O0U8v8v-xAKWkZzZf9fegHmzvAM7vxGTS55LxuilfYOeBw0vBvjFm_VPJBuu6PyrsCImdKrDJLFQCb0AxS1fFQGnBCBnsYdPXgzRLZnkbGd54UQA?purpose=inline)
+
+[codingfox86.github.io](https://codingfox86.github.io/posts/project-home-lab/?utm_source=chatgpt.com)
+
+| Virtual machine | Purpose                  |
+| --------------- | ------------------------ |
+| Kali Linux      | Penetration testing      |
+| Windows 11      | Windows security testing |
+| Ubuntu Server   | Linux server security    |
+| Metasploitable  | Vulnerability testing    |
+
+You can practise:
+
+- Network scanning using Nmap.
+- Traffic analysis using Wireshark.
+- Vulnerability assessment.
+- Active Directory security testing.
+- Malware behaviour analysis in a properly isolated lab.
+
+Important: Virtual machines provide isolation, but they are not perfect security boundaries. Avoid connecting malware-analysis VMs to your personal network or sharing sensitive folders with them.
+
+## 6. Virtualization vs Containers
+
+These two concepts are related but different.
+
+| Virtual Machines       | Containers               |
+| ---------------------- | ------------------------ |
+| Virtualize hardware    | Isolate applications     |
+| Each VM has its own OS | Share the host OS kernel |
+| Generally heavier      | Generally lightweight    |
+| More isolation         | Process-level isolation  |
+| VMware, VirtualBox     | Docker, Podman           |
+
+Example:
+
+- VirtualBox: Run an entire Ubuntu operating system inside Windows.
+- Docker: Run a Node.js application in an isolated container without creating an entire virtual machine.
+
+## 7. Relevance to your development and cybersecurity work
+
+- Full-stack development: Run Linux, databases and backend services locally without changing your main OS.
+- Cybersecurity: Build isolated labs for penetration testing, vulnerability assessment and malware analysis.
+- System design: Understand how cloud providers divide physical hardware into virtual servers.
+- Infrastructure security: Learn VM isolation, hypervisor vulnerabilities, VM escape and resource allocation.
+
+## Quick knowledge check
+
+Test your understanding
+
+4/4 answered
+
+1. Which hypervisor runs directly on physical hardware?
+
+Type 1
+
+Type 2
+
+Docker
+
+Correct — Type 1 runs directly on physical hardware.
+
+2. Which is an example of a Type 2 hypervisor?
+
+VMware ESXi
+
+VirtualBox
+
+Xen
+
+Correct — VirtualBox runs as an application on a host operating system.
+
+3. What is Intel VT-x used for?
+
+Encrypting files
+
+Hardware virtualization support
+
+Managing DNS
+
+Correct — VT-x provides processor-level support for virtualization.
+
+4. What does a VM escape vulnerability allow?
+
+A VM to access the host or cross its isolation boundary
+
+A VM to increase its RAM automatically
+
+A VM to change its IP address
+
+Correct — VM escape involves breaking out of the VM's isolation boundary.
+
