@@ -1,0 +1,175 @@
+🟢 1. Core Python Foundations
+
+1.  Python syntax & indentation
+2.  Variables, data types & type casting
+3.  Truthy vs falsy values
+4.  Operators (arithmetic, comparison, logical, bitwise basics)
+5.  Strings & string methods
+6.  Lists, tuples, sets (differences + use-cases)
+7.  Dictionaries & methods
+8.  Control flow (if, loops, break/continue)
+9.  Functions (arguments, return values)
+10.  *args and **kwargs
+11.  Scope & LEGB
+
+Projects:
+• Password strength checker (rules-based: length, char classes, common-password blocklist via a set)
+• CLI Caesar/ROT13 cipher tool (encode/decode, brute-force all 26 shifts)
+• Simple CLI calculator with a basic unit-conversion mode (bytes ↔ KB/MB, for later log-size intuition)
+
+🟡 2. Intermediate Python
+
+12.  List, dict, set comprehensions
+13.  Lambda functions
+14.  map, filter, reduce (know conceptually)
+15.  Iterators vs Iterables
+16.  Generators & yield (great for streaming huge logs without filling RAM)
+17.  Decorators
+18.  Closures
+19.  Modules & imports
+20.  __name__ == "__main__"
+21.  Virtual environments & pip
+22.  Exception handling
+
+Projects:
+• Log-line generator + streaming filter (a generator that yields fake log lines, filtered/transformed with comprehensions)
+• @timer/@retry decorator pair for flaky network calls (ties decorators + closures together)
+• Packaged CLI tool with proper venv + requirements.txt + if __name__ == "__main__": entrypoint, distributed as a reusable module
+
+🔵 3. Minimal Object-Oriented Python
+
+23.  Basic classes & objects (enough to read existing tools and APIs)
+24.  Constructors (__init__) and instance variables
+25.  Instance methods
+26.  Inheritance & subclassing (extending a base Scanner/Plugin/Handler class — the standard pattern in extensible security tools)
+27.  classmethod & staticmethod (factory/config patterns common in tools like Impacket)
+28.  Abstract base classes (abc — enforcing a plugin interface, e.g. every module must implement run())
+29.  Useful dunder methods (__repr__/__str__ for debugging scan results, __eq__ for dedup logic; __enter__/__exit__ ties back to context managers in section 4)
+
+Projects:
+• Mini plugin-based recon framework: abc-defined BasePlugin with run(), two concrete plugins (e.g. a port check, a header check) loaded dynamically
+• ScanResult class with __repr__, __eq__ for deduping identical findings across multiple scan runs
+• Config-loader class using classmethod factories (Config.from_json(), Config.from_env()) feeding into a scanner object
+
+🟣 4. Built-ins, Text & Binary Handling
+
+30.  collections (Counter, defaultdict, deque)
+31.  itertools (combinations, permutations, groupby)
+32.  functools (lru_cache, partial)
+33.  Dataclasses
+34.  Type hints (typing)
+35.  Context managers (with, custom context managers)
+36.  Regular expressions (re — extracting IPs, emails, hashes, and IOCs from logs)
+37.  Bytes vs strings (str/bytes, encode/decode — the distinction that matters most once you hit networking, hashing, and binary parsing)
+38.  Binary & data encoding (struct, base64, binascii, hex/bytes conversion)
+39.  Time zones & timestamp normalization (datetime, zoneinfo — aligning UTC, Unix epoch, and local offsets like IST across logs)
+
+Projects:
+• IOC extractor: regex-pull IPs/emails/hashes/URLs from a mixed log file, dedup with Counter, output as a dataclass-typed report
+• Custom context manager for “safe file staging” (auto-creates a temp dir on enter, auto-wipes on exit) used around a binary/hex inspection script
+• Log timestamp normalizer: ingest logs with mixed UTC/IST/Unix-epoch timestamps, normalize to one timezone, sort chronologically with itertools.groupby by hour
+
+🟤 5. File Handling, OS & CLI Tooling
+
+40.  File handling (read, write, with)
+41.  JSON, CSV & XML/YAML handling (parsing configs and tool reports)
+42.  Archives & compressed files (zipfile, tarfile, gzip — inspecting bundles safely against path traversal and zip bombs)
+43.  Safe staging & cleanup (tempfile, shutil — isolating untrusted artifacts during analysis)
+44.  os & environment variables
+45.  pathlib basics
+46.  System commands (subprocess — safely running tools like nmap or gobuster without shell=True)
+47.  Command-line interfaces (argparse — turning scripts into reusable CLI tools)
+48.  Local data storage (sqlite3 — storing scan results, hashes, and recon data)
+49.  Logging
+
+Projects:
+• Safe archive inspector: accepts a zip/tar, checks for path-traversal and zip-bomb ratios before extracting into an isolated tempdir
+• argparse-driven nmap/gobuster wrapper that runs the tool via subprocess (no shell=True), parses output, and stores results in SQLite
+• Recon data aggregator: reads JSON/YAML tool-output files from a directory (pathlib), normalizes them, logs progress with the logging module, and writes a consolidated SQLite report
+
+🔴 6. Concurrency & Async
+
+50.  Multithreading basics (fast I/O for scanning and requests)
+51.  GIL (conceptual clarity)
+52.  Multiprocessing (CPU-heavy tasks like offline hash cracking)
+53.  AsyncIO (async/await, aiohttp/httpx-async — firing hundreds of concurrent endpoint/subdomain probes or fuzz requests without blocking on network latency)
+
+Projects:
+• Multithreaded port scanner (thread pool over a port range/host list, compare wall-clock time vs a sequential version)
+• Multiprocessing offline hash-cracker (dictionary attack against a hash list, split across worker processes, benchmark vs single-process)
+• Async subdomain/endpoint prober using httpx/aiohttp with a concurrency limiter (semaphore), handling timeouts and rate-limit backoff gracefully
+
+⚫ 7. Testing, Debugging, Auditing & Code Quality
+
+54.  Unit testing (unittest / pytest)
+55.  Mocking basics (faking network responses, simulating vulnerable endpoints in tests)
+56.  Property-based & fuzz-style testing (hypothesis — generating edge-case inputs to shake out parsing bugs and injection-adjacent failures in your own tools)
+57.  Debugging (pdb)
+58.  Profiling basics (timeit)
+59.  Static analysis & supply-chain auditing (bandit for static checks, semgrep for custom vulnerability patterns, pip-audit for vulnerable packages in CI)
+60.  Clean code (PEP 8, structure)
+
+Projects:
+• Test suite (pytest) for your section-4 IOC extractor, with mocked HTTP responses standing in for a real log-fetch API
+• Hypothesis-driven fuzz test for your own log/IOC regex parser — find the malformed input that breaks it, then fix it
+• CI pipeline (GitHub Actions or similar) running bandit + semgrep + pip-audit on one of your earlier tool repos, failing the build on findings
+
+🟩 8. Real-World Python & Web Interaction
+
+61.  HTTP & web scraping (requests, httpx, BeautifulSoup — sessions, headers, cookies, proxies)
+62.  Browser automation (playwright — JavaScript-heavy apps, CSRF login flows, and DOM-based XSS checks)
+63.  API/HTTP fuzzing (building request mutators, wordlist-driven parameter and header fuzzing, integrating with or scripting around mitmproxy/Burp’s extension API)
+64.  REST APIs (Flask / FastAPI basics — building mock servers and test targets)
+65.  ORM basics (SQLAlchemy / Django ORM)
+66.  Project structure & packaging basics
+67.  Dependency management (requirements.txt / lockfiles)
+68.  Deployment basics (Docker, Gunicorn, WSGI/ASGI)
+69.  Performance basics (async vs multiprocessing)
+70.  Security basics (avoid eval, exec, and unsafe pickle deserialization)
+
+Projects:
+• Deliberately-vulnerable FastAPI/Flask test target (SQLi, reflected XSS, SSRF endpoint) with SQLAlchemy ORM behind it, Dockerized — your own practice range
+• Playwright script against that target that identifies reflected and DOM-based injection points, tests controlled payloads, inspects cookie attributes and CSRF protections (not just token presence), and generates a report distinguishing confirmed vulnerabilities from potential issues
+• Parameter/header fuzzer against the same target: wordlist-driven, mutates requests, flags anomalous response codes/lengths/timing
+
+🔐 9. Cybersecurity with Python (Specialization)
+
+71.  Hashing (hashlib, bcrypt, hmac)
+72.  Encryption basics (AES vs RSA – concept)
+73.  Practical cryptography (cryptography library — Fernet/AES-GCM, RSA keys, X.509 certificates)
+74.  Secure password storage (hash + salt)
+75.  API security (tokens, JWT, API keys)
+76.  Input validation & sanitization
+77.  OWASP basics (XSS, SQL Injection, SSRF – conceptual)
+78.  Network programming basics (socket, TLS/SSL wrapping with ssl)
+79.  IP math & URL parsing (ipaddress, urllib.parse — CIDR sweeps, private-range checks, query/redirect inspection)
+80.  DNS resolution (dnspython — TXT, MX, NS, PTR queries and zone-transfer checks)
+81.  Packet manipulation & sniffing (Scapy)
+82.  Executable & rule-based triage (pefile for Windows PE headers/imports, yara-python for YARA rule scanning)
+83.  Native C & OS API interfacing (ctypes — low-level endpoint forensics and system calls)
+84.  Writing simple tools (port scanner, log parser, subdomain enumerator, packet sniffer, async fuzzer)
+85.  Secrets management (.env, env variables)
+86.  Secure coding practices
+
+Projects:
+• End-to-end encrypted file-transfer tool: hybrid RSA+AES-GCM scheme, JWT-based API auth in front of it, secrets pulled from .env
+• DNS/zone recon tool: automated zone-transfer check, CIDR sweep over a target range with ipaddress, SSRF-safe redirect/query inspection with urllib.parse
+• Packet-sniffer + YARA/pefile triage pipeline: Scapy captures traffic on unencrypted protocols or lab-supplied samples (Scapy can’t see inside encrypted HTTPS payloads), files get extracted and hashed, PE headers inspected with pefile, contents scanned with YARA, and the run produces an IOC and triage report
+
+🟥 10. Advanced Offensive & Malware-Analysis Python (Expert Track)
+
+87.  Binary exploitation primitives (pwntools — crafting payloads, interacting with sockets/pipes to a vulnerable process)
+88.  Shellcode & ROP-chain scripting (using pwntools/ROPgadget output to assemble exploit chains in Python, not writing the exploit logic by hand)
+89.  Disassembler/debugger automation (capstone for disassembly, keystone for assembly, scripting radare2/r2pipe or IDA’s/Ghidra’s Python API for repeatable static analysis)
+90.  Dynamic debugger scripting (automating breakpoints, memory reads/writes, and register inspection via a debugger’s Python API, e.g. GDB’s gdb.execute/Python API)
+91.  Malware sandboxing & detonation automation (scripting a sandbox — Cuckoo-style or custom — to detonate samples, capture syscalls/network IOCs, and auto-triage results)
+92.  Unpacking & deobfuscation scripting (automating string/config extraction from packed or obfuscated binaries, XOR/RC4 key-recovery loops)
+93.  Advanced YARA/pefile workflows (writing and testing YARA rule sets programmatically, section/entropy analysis for packer detection)
+94.  Encrypted C2 channel patterns (applying the crypto from #73 to build protocol-mimicking covert channels, domain fronting concepts, beaconing/jitter logic — for red-team tooling and detection-engineering study, not live use against systems you don’t own)
+95.  Living-off-the-land & evasion-aware scripting (writing tools that avoid obvious static signatures — conceptual AMSI/EDR-evasion awareness, not a weaponization guide)
+96.  Detection engineering from the offensive side (translating the techniques above into Sigma/YARA detections — closing the loop between building and defending against your own tooling)
+
+Projects (CTF/lab-scoped only — pair each with its detection counterpart per #96):
+• pwntools exploit script against a deliberately vulnerable binary from a CTF set (e.g. pwnable.kr/picoCTF pwn challenges) — buffer overflow to shell
+• r2pipe/Ghidra-scripted static triage tool: auto-extracts strings, entropy per section, and flags likely-packed PE samples from a malware-sample zoo (use a safe corpus like theZoo in an isolated VM)
+• Sigma/YARA rule pair you write to detect the beaconing pattern from your own C2-channel prototype (#94) — build the technique, then build and test the detection for it

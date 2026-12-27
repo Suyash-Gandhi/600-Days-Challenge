@@ -1,0 +1,243 @@
+# 42. Scapy and Packet Crafting
+
+## 1. What is Scapy?
+
+Scapy is a Python-based tool and library used to create, send, capture, inspect, and manipulate network packets.
+
+Normally, applications use networking protocols through the operating system. Scapy gives you much more direct control over individual packets.
+
+For example, you can:
+
+- Create custom TCP, UDP, ICMP and DNS packets.
+- Send packets to another machine.
+- Capture incoming and outgoing packets.
+- Modify packet headers.
+- Test how firewalls and IDS/IPS systems respond.
+- Perform network security experiments.
+
+Think of Scapy as a programmable version of Wireshark combined with packet-generation capabilities.
+
+## 2. What is Packet Crafting?
+
+Packet crafting means manually constructing network packets by controlling their headers and payloads.
+
+A network packet contains different fields.
+
+For example, a TCP packet contains:
+
+Example: TCP packet structure
+
+IP Header
+
+Source IP, Destination IP, TTL
+
+TCP Header
+
+Source Port, Destination Port, Flags, Sequence Number
+
+Payload
+
+Actual application data
+
+Normally, the OS creates most of these fields automatically.
+
+With Scapy, you can manually specify many of them.
+
+For example:
+
+- Set source and destination IP addresses.
+- Choose TCP flags such as SYN, ACK and RST.
+- Change TTL values.
+- Add custom payload data.
+
+## 3. Installing Scapy
+
+Install it using pip:
+
+```bash
+pip install scapy
+```
+
+Start Scapy's interactive environment:
+
+```bash
+scapy
+```
+
+You can also use it directly inside Python:
+
+```python
+from scapy.all import 
+```
+
+On Linux, packet capture and transmission may require root privileges or appropriate network capabilities.
+
+## 4. Creating Packets with Scapy
+
+Let's look at some practical examples.
+
+Example 1: Create an IP packet
+
+```python
+from scapy.all import 
+
+packet = IP(dst="8.8.8.8")
+
+packet.show()
+```
+
+Here:
+
+- `IP()` creates an IP header.
+- `dst` specifies the destination IP.
+- `show()` displays the packet fields.
+
+Example 2: Create a TCP packet
+
+```python
+packet = IP(dst="192.168.1.10") / TCP(
+    dport=80,
+    flags="S"
+)
+
+packet.show()
+```
+
+Explanation:
+
+- `IP()` creates the IP header.
+- `TCP()` creates the TCP header.
+- `dport=80` specifies the destination port.
+- `flags="S"` sets the SYN flag.
+- `/` combines protocol layers.
+
+This creates a TCP SYN packet, commonly used to initiate a TCP connection.
+
+Example 3: Create an ICMP packet
+
+```python
+packet = IP(dst="8.8.8.8") / ICMP()
+
+packet.show()
+```
+
+This creates an ICMP Echo Request packet, similar to the packet used by the `ping` command.
+
+## 5. Sending and Capturing Packets
+
+Scapy provides several important functions.
+
+| Function  | Purpose                                       |
+| --------- | --------------------------------------------- |
+| `send()`  | Sends Layer 3 packets                         |
+| `sendp()` | Sends Layer 2 packets                         |
+| `sr()`    | Sends packets and receives responses          |
+| `sr1()`   | Sends a packet and returns the first response |
+| `sniff()` | Captures network packets                      |
+
+Example: Send an ICMP packet
+
+```python
+send(IP(dst="8.8.8.8") / ICMP())
+```
+
+Example: Send and receive a response
+
+```python
+response = sr1(
+    IP(dst="8.8.8.8") / ICMP(),
+    timeout=3
+)
+
+if response:
+    response.show()
+```
+
+Example: Capture packets
+
+```python
+packets = sniff(
+    count=10,
+    filter="icmp"
+)
+
+packets.summary()
+```
+
+This captures 10 ICMP packets visible to the selected capture interface.
+
+Note: Packet capture may require elevated privileges. The BPF filter syntax also depends on the capture backend.
+
+## 6. Scapy in Cybersecurity
+
+Scapy is particularly useful for understanding how networks behave under unusual conditions.
+
+Some applications:
+
+| Use case          | What you do                                       |
+| ----------------- | ------------------------------------------------- |
+| Firewall testing  | Check how firewall rules handle different packets |
+| IDS/IPS testing   | Generate controlled traffic to test detection     |
+| Network analysis  | Inspect packet headers and payloads               |
+| Protocol testing  | Create unusual or malformed packets               |
+| Security research | Study how network devices process packets         |
+| Troubleshooting   | Investigate unexpected network behavior           |
+
+Important: Packet crafting can be used offensively. Only test against systems and networks you own or have explicit permission to assess.
+
+## 7. Scapy vs Wireshark vs Nmap
+
+| Tool      | Primary purpose                         |
+| --------- | --------------------------------------- |
+| Scapy     | Create, manipulate and send packets     |
+| Wireshark | Graphically inspect network traffic     |
+| tcpdump   | Capture and inspect packets through CLI |
+| Nmap      | Discover hosts, ports and services      |
+
+Example:
+
+Suppose you want to test a firewall.
+
+1. Use Nmap to discover exposed ports.
+2. Use Wireshark to observe network traffic.
+3. Use Scapy to create specific packets.
+4. Use Wireshark again to inspect how the firewall handled them.
+
+## 8. Practical Learning Exercise
+
+Try this small exercise in an isolated lab or on a machine you control.
+
+Task: Create and inspect three packet types.
+
+```python
+from scapy.all import 
+
+# ICMP packet
+icmp_packet = IP(dst="127.0.0.1") / ICMP()
+
+# TCP packet
+tcp_packet = IP(dst="127.0.0.1") / TCP(dport=80, flags="S")
+
+# UDP packet
+udp_packet = IP(dst="127.0.0.1") / UDP(dport=53)
+
+# Display packets
+icmp_packet.show()
+tcp_packet.show()
+udp_packet.show()
+```
+
+Observe:
+
+- Which fields are present in each packet?
+- What changes between TCP and UDP?
+- Why does ICMP not have source and destination ports?
+
+## 9. Why This Matters
+
+- Full-stack development: Understand HTTP requests, TCP connections, DNS and how application traffic travels.
+- Cybersecurity: Test firewall rules, IDS/IPS detection and network protocol weaknesses.
+- System design: Understand communication between servers, services and network infrastructure.
+- Penetration testing: Build custom packets to investigate network behavior beyond what standard scanning tools offer.
+
+Remember: Nmap discovers network services, Wireshark observes packets, and Scapy lets you construct and manipulate packets programmatically.

@@ -1,0 +1,182 @@
+# 40. Wireshark and tcpdump
+
+Wireshark and tcpdump are network packet analysis tools. They help us inspect network traffic and understand what is happening between devices.
+
+Both tools capture packets, but they differ in how we interact with them.
+
+## 1. What is packet analysis?
+
+Whenever two devices communicate over a network, they exchange small units of data called packets.
+
+For example, when you open a website:
+
+1. Your browser sends a DNS request to find the website's IP address.
+2. Your computer establishes a TCP connection.
+3. Your browser sends an HTTP/HTTPS request.
+4. The server sends a response.
+5. Your browser displays the website.
+
+Packet analysis allows us to inspect this communication.
+
+## 2. Wireshark
+
+[Wireshark user interface - Packet Analysis with Wireshark \[Book\]](https://images.openai.com/static-rsc-4/4hxt5YiTpOf2UP7rLR0W9pU8qp6LaZdHiOUBzNKEbr9eL8BI5APTiGakRsR2k0tNyJKHz_0XS6NcTwIrDy_XBjB0emU6uJDF5pb8lTJeyFeHF0m_-1HzKRCnwtf7QT_Ct0SafOD7dw5b3MWzoX0l5eCLZbUblDvuy5448dj421c?purpose=inline)
+
+[oreilly.com](https://www.oreilly.com/library/view/packet-analysis-with/9781785887819/ch02s03.html?utm_source=chatgpt.com)
+
+Wireshark
+
+Wireshark is a graphical network analysis tool (GUI).
+
+It captures network packets and displays their contents in an understandable format.
+
+Important features:
+
+- Packet Capture: Captures live network traffic.
+- Protocol Analysis: Identifies protocols such as TCP, UDP, DNS, HTTP and TLS.
+- Display Filters: Filters packets to find specific traffic.
+- Packet Inspection: Shows packet headers and available payload data.
+- Stream Following: Helps reconstruct TCP conversations.
+
+Example:
+
+Suppose you want to inspect DNS traffic.
+
+In Wireshark, enter this display filter:
+
+```plaintext
+dns
+```
+
+It will show DNS packets captured by Wireshark.
+
+Other useful filters:
+
+| Filter                    | Purpose                       |
+| ------------------------- | ----------------------------- |
+| `tcp`                     | Show TCP packets              |
+| `udp`                     | Show UDP packets              |
+| `http`                    | Show HTTP packets             |
+| `dns`                     | Show DNS packets              |
+| `icmp`                    | Show ICMP packets             |
+| `ip.addr == 192.168.1.10` | Traffic involving an IP       |
+| `tcp.port == 443`         | TCP traffic on port 443       |
+| `tcp.flags.syn == 1`      | TCP packets with SYN flag set |
+
+## 3. tcpdump
+
+[Install tcpdump on Linux | Snap Store](https://images.openai.com/static-rsc-4/u4YiaqC31kxvTOymy2Z9kLTJ9O7PT_3Erl0KmmgyfegURjGUu_v9UmeaXuTlQSlSQpXQfNuM4_qM4GNhUHLi5Ui-wbTYD7Ju0xlcYgojOZV1844RL5uo2p3va2F7dP2PUhFrs8ft0HpV9VXOc09HmF3XupQVayycxPF5t-LtMd4?purpose=inline)
+
+[snapcraft.io](https://snapcraft.io/tcpdump?utm_source=chatgpt.com)
+
+tcpdump
+
+tcpdump is a command-line network packet analyzer.
+
+Unlike Wireshark, it works directly through the terminal.
+
+It is especially useful on Linux servers where a graphical interface might not be available.
+
+Important commands:
+
+1. Capture packets
+
+```bash
+sudo tcpdump
+```
+
+Captures packets on the default interface.
+
+2. Capture packets from a specific interface
+
+```bash
+sudo tcpdump -i eth0
+```
+
+3. Capture only DNS traffic
+
+```bash
+sudo tcpdump port 53
+```
+
+4. Capture traffic from a specific IP
+
+```bash
+sudo tcpdump host 192.168.1.10
+```
+
+5. Save captured packets
+
+```bash
+sudo tcpdump -i eth0 -w capture.pcap
+```
+
+Saves captured packets into a `.pcap` file.
+
+6. Read a saved capture
+
+```bash
+tcpdump -r capture.pcap
+```
+
+You can also open the `.pcap` file in Wireshark for graphical analysis.
+
+## 4. Wireshark vs tcpdump
+
+| Feature         | Wireshark                | tcpdump                           |
+| --------------- | ------------------------ | --------------------------------- |
+| Interface       | GUI                      | CLI                               |
+| Packet capture  | Yes                      | Yes                               |
+| Packet analysis | Detailed visual analysis | Text-based                        |
+| Filtering       | Display filters          | Capture filters                   |
+| Server usage    | Less convenient          | Very convenient                   |
+| Saving captures | Yes                      | Yes                               |
+| Best use        | Deep investigation       | Quick capture and troubleshooting |
+
+Important distinction:
+
+Wireshark has two different filter types:
+
+- Capture filter: Determines which packets are captured.
+- Display filter: Determines which already-captured packets are displayed.
+
+For example:
+
+```plaintext
+Capture filter: port 53
+Display filter: dns
+```
+
+## 5. Practical cybersecurity example
+
+Imagine a website is behaving suspiciously, and you suspect that a device is communicating with an unknown server.
+
+You can:
+
+1. Start tcpdump to capture network traffic.
+2. Save the capture in a `.pcap` file.
+3. Open the file in Wireshark.
+4. Filter traffic using `dns`, `tcp` or `ip.addr`.
+5. Identify unknown destinations, unusual connections or unexpected protocols.
+6. Investigate whether the communication is legitimate or potentially malicious.
+
+This is useful during network troubleshooting and incident response.
+
+Important: HTTPS encrypts application data. Wireshark can still show metadata such as IP addresses, ports and TLS information, but generally cannot read encrypted HTTP content without appropriate decryption keys.
+
+## 6. Relevance to your development and cybersecurity goals
+
+- Full-stack development: Debug API communication, DNS issues, connection failures and unexpected network requests.
+- Cybersecurity: Detect suspicious traffic, investigate malware communication and identify network anomalies.
+- System design: Understand communication between microservices, servers, databases and external services.
+- Network security: Investigate scanning, unusual connections, protocol misuse and possible data exfiltration.
+
+## 7. What you should practise
+
+Try these three exercises in your own lab:
+
+1. Capture DNS traffic using Wireshark and identify the DNS query and response.
+2. Use tcpdump to capture traffic on port 443 and save it as a `.pcap` file.
+3. Open that file in Wireshark and identify the source IP, destination IP and TLS handshake.
+
+Remember: tcpdump is excellent for capturing traffic quickly; Wireshark is excellent for understanding and investigating that traffic.

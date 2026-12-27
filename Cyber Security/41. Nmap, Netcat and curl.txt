@@ -1,0 +1,292 @@
+# 41. Nmap, Netcat and curl
+
+These are three important command-line tools used in networking and cybersecurity. Each has a different purpose:
+
+| Tool            | Main purpose                                      |
+| --------------- | ------------------------------------------------- |
+| Nmap        | Discover devices, ports and services on a network |
+| Netcat (nc) | Establish network connections and transfer data   |
+| curl        | Send HTTP requests and communicate with APIs      |
+
+Let's understand each with practical examples.
+
+## 1. Nmap – Network Scanner
+
+[Nmap for active reconnaissance. 1. How to Start Nmap | by JAY BHATT | Medium](https://images.openai.com/static-rsc-4/D5vh1f_IQ-1akcwQx6CkraBwfbGZvdPf4Xr7rMXTCcSd7TpjDCeIhm2n9TyGeqKgZjWV6v5kKAOj31bcIM3W-O4g5LK_q7cUQutoivdCgtFl1IDP5hBItnLDYTz9QmYOyKFQ6WI-gXSXHYDf2SFaeFFCn2zpq98cSGLZq_-Dars?purpose=inline)
+
+Nmap (Network Mapper)
+
+Used to discover devices, open ports, running services and potentially vulnerable network configurations.
+
+Imagine you are auditing a company's network. You want to know:
+
+- Which devices are connected?
+- Which ports are open?
+- Which services are running?
+- What versions of those services are being used?
+
+Nmap helps answer these questions.
+
+Important commands
+
+1. Scan a target IP
+
+```bash
+nmap 192.168.1.10
+```
+
+Scans the most common 1,000 TCP ports.
+
+2. Scan specific ports
+
+```bash
+nmap -p 80,443,22 192.168.1.10
+```
+
+Checks HTTP, HTTPS and SSH ports.
+
+3. Scan all TCP ports
+
+```bash
+nmap -p- 192.168.1.10
+```
+
+Scans ports 1–65535.
+
+4. Detect service versions
+
+```bash
+nmap -sV 192.168.1.10
+```
+
+Identifies services and their versions.
+
+Example output:
+
+```plaintext
+PORT    STATE SERVICE VERSION
+22/tcp  open  ssh     OpenSSH 9.2
+80/tcp  open  http    Apache 2.4
+443/tcp open  https   nginx
+```
+
+This tells you that the target has SSH, HTTP and HTTPS services running.
+
+5. Detect operating system
+
+```bash
+nmap -O 192.168.1.10
+```
+
+Attempts to identify the target operating system using network responses.
+
+6. Scan a network
+
+```bash
+nmap 192.168.1.0/24
+```
+
+Discovers hosts across the subnet.
+
+Only scan systems and networks you own or have explicit permission to assess.
+
+## 2. Netcat – Network Connection Tool
+
+[Writing raw HTTP requests using Netcat](https://images.openai.com/static-rsc-4/4_B9OdVZTCEWVy313utkE5bSRy3zj0Ghsoj_nDc4SwUsmE4i2Fcf888cMNBBCRUTjLA-aK2gnGk5WwPXthVq3hGfFJtXcP4hUYuAgRoeM3cDNQcIgeEjah6OWp624G3WVGOb_C_Z2NR_tXV3SfqctIQRc9ocucIhg_RMEkQD5EI?purpose=inline)
+
+Netcat (nc)
+
+A tool that can establish TCP or UDP connections and send or receive raw network data.
+
+Think of Netcat as a basic communication tool between two computers.
+
+For example, Computer A wants to send data to Computer B.
+
+Netcat can establish a connection between them.
+
+Important commands
+
+1. Check whether a port is reachable
+
+```bash
+nc -zv 192.168.1.10 80
+```
+
+Checks whether port 80 accepts a TCP connection.
+
+2. Start a listener
+
+On Computer B:
+
+```bash
+nc -lv 9000
+```
+
+This makes Computer B listen on port 9000.
+
+3. Connect to the listener
+
+On Computer A:
+
+```bash
+nc 192.168.1.20 9000
+```
+
+Now both computers can exchange text through the connection.
+
+[Netcat (nc) User Commands: Complete Man Page Guide, Options, and Examples](https://images.openai.com/static-rsc-4/N_j0IdcigI0zcU4BOaOooH5YbkHiZTYtjyqIKZBUTNEMOJDRcNVnjmr-Px28y4TUpcEUTh7M8nQqoPiuGOZFguWPOVsAaQcPglrsVSc9sc-D7e3lQmAjZm6YU8n4xNOGH5bptZ2Od8o9nqiIgI3nP_uD2vw8DX5wVBtfjYnA2oc?purpose=inline)
+
+[cleverence.com](https://www.cleverence.com/articles/oracle-documentation/netcat-man-pages-section-1-user-commands-6384/?utm_source=chatgpt.com)
+
+4. Send a file
+
+Receiver:
+
+```bash
+nc -l 9000 > received.txt
+```
+
+Sender:
+
+```bash
+nc 192.168.1.20 9000 < file.txt
+```
+
+This transfers a file over the network.
+
+Note: Netcat does not automatically encrypt connections. Do not use it to transfer sensitive data over untrusted networks.
+
+Cybersecurity applications:
+
+- Testing network connectivity.
+- Checking whether ports accept connections.
+- Troubleshooting network services.
+- Understanding how TCP and UDP communication works.
+- Testing basic client-server communication in labs.
+
+## 3. curl – URL and HTTP Client
+
+[The Power of cURL - Part II | ProstDev Blog](https://images.openai.com/static-rsc-4/f71meZEKtyj38nCsnV2z08bWmZEnB3kRT94UQn_ueOCJwQgRZ2OfHv90I74O3L3dzCYQQvaFAIGd_rBG8_1QOP3gyLlW9fS8foWoTaSqK8x1idtw0VHjeIgSQ42SJ5lyvS44uWFnDembNBNwDx3yWvQ_734M0A4JK9h6useBKxA?purpose=inline)
+
+curl (Client URL)
+
+Used to communicate with web servers, APIs and other services through protocols such as HTTP, HTTPS and FTP.
+
+Imagine your frontend application needs user information from a backend API.
+
+The frontend sends an HTTP request, and the backend returns a response.
+
+You can use curl to test the same API without opening a browser or building a frontend.
+
+Important commands
+
+1. Send a GET request
+
+```bash
+curl https://example.com
+```
+
+Fetches the server's response.
+
+2. View HTTP response headers
+
+```bash
+curl -I https://example.com
+```
+
+Displays headers such as:
+
+```plaintext
+HTTP/2 200
+content-type: text/html
+server: nginx
+```
+
+3. Send a POST request
+
+```bash
+curl -X POST https://example.com/api/users \
+-H "Content-Type: application/json" \
+-d '{"name":"John","age":22}'
+```
+
+This sends JSON data to an API.
+
+4. Add an authorization token
+
+```bash
+curl https://example.com/api/profile \
+-H "Authorization: Bearer YOUR_TOKEN"
+```
+
+Useful for testing authenticated APIs.
+
+5. Follow redirects
+
+```bash
+curl -L https://example.com
+```
+
+Automatically follows HTTP redirects.
+
+6. Display detailed connection information
+
+```bash
+curl -v https://example.com
+```
+
+Shows request headers, response headers and connection details.
+
+## 4. Difference between Nmap, Netcat and curl
+
+| Feature           | Nmap                 | Netcat                | curl                 |
+| ----------------- | -------------------- | --------------------- | -------------------- |
+| Main purpose      | Network scanning     | Network communication | Request/response     |
+| Port scanning     | Yes                  | Basic checking        | No                   |
+| Service detection | Yes                  | No                    | Limited through HTTP |
+| HTTP requests     | Limited              | Manual                | Yes                  |
+| File transfer     | Not its main purpose | Yes                   | Yes                  |
+| API testing       | No                   | Manual                | Yes                  |
+
+### 5. Practical scenario: Auditing a web server
+
+Suppose a company gives you permission to audit its server at `192.168.1.10`.
+
+You could use all three tools:
+
+Step 1 – Nmap
+
+```bash
+nmap -sV 192.168.1.10
+```
+
+Discover open ports and identify services.
+
+Step 2 – Netcat
+
+```bash
+nc -zv 192.168.1.10 443
+```
+
+Check whether the HTTPS port accepts connections.
+
+Step 3 – curl
+
+```bash
+curl -I https://example.com
+```
+
+Inspect the HTTP response headers of the company's website.
+
+Each tool answers a different question:
+
+- Nmap: What services are exposed?
+- Netcat: Can I establish a connection?
+- curl: How does the web server respond to my request?
+
+## 6. Relevance to your development and cybersecurity skills
+
+- Full-stack development: curl helps test backend APIs, authentication, HTTP methods and responses without a frontend.
+- Cybersecurity: Nmap helps identify exposed services, while Netcat helps investigate connectivity and client-server communication.
+- System design: These tools help troubleshoot communication between servers, applications, databases and network services.
+- Security auditing: Together, they help you perform initial network reconnaissance and service-level testing.
