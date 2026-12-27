@@ -1,0 +1,178 @@
+# 37. IDS/IPS and Network Segmentation
+
+These are two important network security concepts. IDS/IPS detect and prevent suspicious network activity, while network segmentation limits how far an attacker can move inside a network.
+
+## 1. IDS (Intrusion Detection System)
+
+An IDS monitors network traffic or system activity to identify suspicious behaviour and potential attacks.
+
+Think of it as a security camera. It observes what's happening and alerts the security team when something looks suspicious.
+
+### How IDS works
+
+1. Monitors incoming and outgoing network traffic.
+2. Analyses traffic for suspicious patterns.
+3. Detects potential attacks or policy violations.
+4. Generates alerts for administrators.
+
+Example:
+
+Suppose someone repeatedly tries different passwords to access your company's server.
+
+An IDS detects repeated failed login attempts and sends an alert to the security team.
+
+### Types of IDS
+
+| Type | Function                                               |
+| ---- | ------------------------------------------------------ |
+| NIDS | Monitors network traffic across a network.             |
+| HIDS | Monitors activity on an individual computer or server. |
+
+Popular IDS tools:
+
+- Snort
+- Suricata
+- OSSEC
+
+## 2. IPS (Intrusion Prevention System)
+
+An IPS monitors network traffic, detects malicious activity and automatically takes action to block threats.
+
+Think of it as a security guard who doesn't just identify suspicious people but also stops them from entering.
+
+### How IPS works
+
+1. Inspects network traffic.
+2. Identifies malicious patterns.
+3. Compares traffic against security rules.
+4. Blocks suspicious packets or connections.
+5. Records the security event.
+
+Example:
+
+An attacker sends malicious traffic to your web server.
+
+- IDS detects the attack and alerts the administrator.
+- IPS detects the attack and blocks the malicious traffic automatically.
+
+### IDS vs IPS
+
+| Feature      | IDS              | IPS                                           |
+| ------------ | ---------------- | --------------------------------------------- |
+| Main purpose | Detect attacks   | Detect and prevent attacks                    |
+| Action       | Sends alerts     | Blocks malicious traffic                      |
+| Deployment   | Usually passive  | Usually inline                                |
+| Risk         | May miss threats | Can block legitimate traffic if misconfigured |
+
+Important: An IPS is commonly deployed inline, meaning traffic passes through it. An IDS generally monitors a copy of network traffic.
+
+## 3. Network Segmentation
+
+Network segmentation means dividing a large network into smaller, isolated sections to improve security and control access.
+
+Imagine a company with:
+
+- HR department
+- Finance department
+- Development team
+- Production servers
+- Guest Wi-Fi
+
+Instead of putting everything on one network, we create separate network segments.
+
+[Implementing VLANs and Network Segmentation for Secure Enterprise Networks | Medium](https://images.openai.com/static-rsc-4/7vh4oFKKIq0ZI2PTtY1hQJAk5GYMn80rE2RYeNCjoMQKPqWeRicQkb-TxiBEh_WVw8OL6Gj6C_nUUaZMfCy5vQINRIPCkUpdSXziziT0kx7P60Ljkqv9bgepSdl6QPHI-vMObQeMrAZKA4XppcBcn20J-yrwZI4VetSSDupXfAA?purpose=inline)
+
+[oludmayor1.medium.com](https://oludmayor1.medium.com/implementing-vlans-and-network-segmentation-for-secure-enterprise-networks-4d8789583582?utm_source=chatgpt.com)
+
+### Why is segmentation important?
+
+Suppose an attacker compromises an employee's laptop.
+
+Without segmentation:
+
+- The attacker may access HR systems.
+- They may reach financial databases.
+- They may attack production servers.
+
+With segmentation:
+
+- The compromised laptop remains restricted to its network segment.
+- Access to other segments requires explicit permission.
+- Firewalls can block unauthorized communication.
+
+This reduces the attacker's ability to move laterally.
+
+### Types of network segmentation
+
+1. VLAN-based segmentation
+
+VLANs divide a physical network into separate logical networks.
+
+Example:
+
+- VLAN 10: HR
+- VLAN 20: Finance
+- VLAN 30: Development
+
+2. Subnet-based segmentation
+
+Different groups of devices receive different IP address ranges.
+
+Example:
+
+- HR: `192.168.10.0/24`
+- Finance: `192.168.20.0/24`
+- Servers: `192.168.30.0/24`
+
+3. Firewall-based segmentation
+
+Firewalls control which segments can communicate with each other.
+
+Example: HR computers can access the HR application but cannot directly access the finance database.
+
+4. Microsegmentation
+
+Creates security boundaries around individual workloads, applications or servers.
+
+Even servers within the same network can have different access policies.
+
+## 4. How IDS, IPS and Segmentation Work Together
+
+Consider a company's network:
+
+[Free Network Diagram Maker | Create Network Topology Online - Figviz](https://images.openai.com/static-rsc-4/IjNUw2Jreu2kkTcKtmRFvxnFMgMkb_d13isPo39Q6sebMgd5DGwNvwoXoM0DbLzqP8PshJ-o0r9vc_igL3eM6zvpCOQeG1RVMu0fS9fxtYbF9QcnZQ2QJQsHrmI7ttRs_gaGIH3SconXrpbg4S7Qyqar-D1S5iiiBNFLSLZLRGA?purpose=inline)
+
+[figviz.com](https://figviz.com/tools/network-diagram-generator?utm_source=chatgpt.com)
+
+- Firewall controls permitted network connections.
+- IDS monitors traffic and identifies suspicious behaviour.
+- IPS blocks detected malicious traffic.
+- Network segmentation isolates departments and critical servers.
+
+Together, they provide multiple layers of network defence.
+
+## 5. Practical Example
+
+Suppose an attacker compromises a developer's laptop.
+
+| Security mechanism   | What happens                                         |
+| -------------------- | ---------------------------------------------------- |
+| Network segmentation | Restricts access to finance and production networks. |
+| IDS                  | Detects unusual traffic from the laptop.             |
+| IPS                  | Blocks suspicious connections.                       |
+| Firewall             | Enforces access rules between network segments.      |
+
+No single security mechanism is sufficient. They work best together.
+
+## 6. Relevance to your development and cybersecurity work
+
+- Full-stack development: Protect application servers, databases and internal APIs from unauthorized network access.
+- Cybersecurity: Learn to detect attacks, analyse alerts and investigate suspicious network traffic.
+- System design: Design secure network architectures with isolated services and controlled communication.
+- Cloud security: Apply segmentation using AWS Security Groups, Network ACLs, Azure NSGs and cloud firewalls.
+
+Remember these three things:
+
+- IDS = Detect and alert.
+- IPS = Detect and block.
+- Network segmentation = Isolate and restrict access.

@@ -1,0 +1,227 @@
+# 39. Network Tunneling Fundamentals
+
+## 1. What is network tunneling?
+
+Network tunneling is a technique in which one network protocol is encapsulated inside another protocol to transport data across a network.
+
+In simple terms, tunneling creates a virtual communication path through an existing network.
+
+Example:
+
+Suppose your company has two private networks:
+
+- Office A: `192.168.1.0/24`
+- Office B: `192.168.2.0/24`
+
+These networks need to communicate over the public internet.
+
+A tunnel can encapsulate their private network traffic inside packets that can travel across the internet.
+
+[CCNP/JNCIS EN ESPAÑOL: Capítulo 14: IP Tunneling](https://images.openai.com/static-rsc-4/661XbwTzs0psj89oExMdp3VWN902yXqAnOC4yxFFMzyRmw016IeC-LtrjXUnnB4FzP3vCPh5o06gyceqkMcerT63Ck0ualoLxhKUZehAQTEkNslKqGyR5XyStGtJMKB4tQzD8wA4GKGvQtUA65AEIoe9x4AjomFu8Dsa62Qk3mQ?purpose=inline)
+
+[ccnp-jncis-en-espanol.blogspot.com](https://ccnp-jncis-en-espanol.blogspot.com/2016/03/capitulo-14-ip-tunneling.html?utm_source=chatgpt.com)
+
+### How tunneling works
+
+1. The sender creates the original data packet.
+2. The tunneling protocol wraps that packet inside another packet.
+3. The outer packet travels through the network.
+4. The receiver removes the outer wrapper.
+5. The original packet is delivered to its destination.
+
+This process is called encapsulation and decapsulation.
+
+## 2. GRE Tunneling
+
+Generic Routing Encapsulation
+
+GRE is a tunneling protocol developed by Cisco.
+
+It allows different network protocols to travel through an IP network by encapsulating their packets inside GRE packets.
+
+[What Is a GRE Tunnel and How Do You Configure One?](https://images.openai.com/static-rsc-4/YgAerz-vx8HFTu-SluLNXADMMlNav82CCYEFqYVzWhcQ5tmhyhZVmkEd6IyTjMgISoNnCA1cuUs5O5-nQUD4cdzOrTHy-FxYU8_EFmQafzaha64tMmBY6Js2aSnmx7camZLtfBGUGb7HNGvcVy2s8FeieIXxTFLPhufs_xiN3Wo?purpose=inline)
+
+[info.pivitglobal.com](https://info.pivitglobal.com/resources/what-is-a-gre-tunnel-and-how-do-you-configure-one?utm_source=chatgpt.com)
+
+### How GRE works
+
+Imagine two branch offices connected through the internet.
+
+1. Router A receives a packet from its private network.
+2. GRE encapsulates the original packet.
+3. An outer IP header is added.
+4. The packet travels across the internet.
+5. Router B removes the GRE and outer IP headers.
+6. The original packet reaches the destination network.
+
+### Important characteristics
+
+- Supports carrying different network-layer protocols.
+- Can connect geographically separated networks.
+- Does not provide encryption by itself.
+- Can be combined with IPsec for secure communication.
+
+Example: A company connects two office networks using GRE tunnels and IPsec encryption.
+
+## 3. SSH Tunneling
+
+SSH tunneling forwards network traffic through an encrypted SSH connection.
+
+It is commonly used for securely accessing remote services.
+
+[SSH Port Forwarding](https://images.openai.com/static-rsc-4/3xOYZnLaO-YMvBfFK_GgmrL0D3GzvBSaSsPaP3HCGA3oHhQQI7AqbIU1K4AUpTvab1GGnHcwWFsdcNa0HjLj4bdUTxZVbAxynSshHXyFndYTGCHTItIfI6pFTWmsKv5B9PtZ_zcTnuSRcCRFDIlILRKpUDIy4QP-y1oxaz7t66Q?purpose=inline)
+
+[pinggy.io](https://pinggy.io/blog/ssh_port_forwarding/?utm_source=chatgpt.com)
+
+### Example
+
+Suppose a database is running on a remote server:
+
+`10.0.0.5:5432`
+
+The database is not exposed publicly, but you can SSH into a server that can access it.
+
+You can create a local tunnel:
+
+```bash
+ssh -L 5433:10.0.0.5:5432 user@server.com
+```
+
+What happens?
+
+1. You connect to `localhost:5433` on your computer.
+2. SSH encrypts the traffic.
+3. The SSH server forwards it to `10.0.0.5:5432`.
+4. The database responds through the encrypted SSH connection.
+
+Your database client can now connect using:
+
+```plaintext
+localhost:5433
+```
+
+### Three types of SSH tunneling
+
+| Type                      | Purpose                                                                 |
+| ------------------------- | ----------------------------------------------------------------------- |
+| Local forwarding (`-L`)   | Access a remote service through a local port                            |
+| Remote forwarding (`-R`)  | Make a service on your local machine accessible through a remote server |
+| Dynamic forwarding (`-D`) | Create a SOCKS proxy to route application traffic                       |
+
+Practical use: Developers securely access private databases without exposing database ports to the internet.
+
+## 4. ICMP Tunneling
+
+Potential security risk
+
+ICMP is primarily used for network diagnostics and error reporting.
+
+For example, the `ping` command uses ICMP.
+
+However, attackers can misuse ICMP packets to secretly transport data between systems.
+
+This is called ICMP tunneling.
+
+[What is Tunneling | Detecting Hidden Tunnels](https://images.openai.com/static-rsc-4/ExYcOrZZgzWDi3GLRkFCHiilv_9nZoFstvS-gKVVcjBbHPR8CY5RfYwznhlDTvmdvB9GWGOWBwxIFj40CrnygLid1nOwvqCXaGvI4y3DzOTs2zpavOqyXpsG8LwwiOW1SSLnnWS0K7e2Dbkc-KF-rrlRZ8NQZ33fDXfCqRC5MFw?purpose=inline)
+
+[vectra.ai](https://www.vectra.ai/modern-attack/attack-techniques/tunneling?utm_source=chatgpt.com)
+
+### How it works conceptually
+
+Normally, ICMP packets carry diagnostic information.
+
+In ICMP tunneling:
+
+1. Data is placed inside ICMP packet payloads.
+2. The packets travel through a network.
+3. A receiving system extracts the hidden data.
+
+### Why attackers use it
+
+- Bypassing poorly configured firewall restrictions.
+- Establishing covert communication channels.
+- Transferring data outside normal application protocols.
+
+### Detection
+
+Security teams monitor:
+
+- Unusually large ICMP packets.
+- Unexpected ICMP traffic volume.
+- Abnormal patterns of ICMP communication.
+- ICMP traffic between systems that normally do not communicate.
+
+## 5. DNS Tunneling
+
+DNS is used to translate domain names into IP addresses.
+
+For example:
+
+```plaintext
+google.com → IP address
+```
+
+But DNS can also be misused to transfer data.
+
+This is called DNS tunneling.
+
+[What Is DNS Tunneling? \[+ Examples & Protection Tips\] - Palo Alto Networks](https://images.openai.com/static-rsc-4/kZP8at5eTE8wm2FtlGB7wjpCOrniyXfLIL7Oa4TGFOo5jFnqhtvnT3mCbE5F71Xx09yoL6LIqn6oacCabik_02dujM1lW_gbZVmHQejgx4K8rCO9kXXRA-xeqYAUO6tDOFimEC4vvDDEa6cuCVg3KMyR_JrUTXgUHDsoHpUxlDI?purpose=inline)
+
+[origin-www.paloaltonetworks.co.uk](https://origin-www.paloaltonetworks.co.uk/cyberpedia/what-is-dns-tunneling?utm_source=chatgpt.com)
+
+### How it works conceptually
+
+Normally, your computer sends DNS queries to resolve domain names.
+
+An attacker can encode information into unusual DNS queries and use a server they control to receive that information.
+
+For example, a compromised computer might generate unusual DNS requests containing encoded data.
+
+The attacker's DNS infrastructure can decode that data.
+
+### Why attackers use it
+
+- Data exfiltration (stealing information).
+- Command-and-control communication.
+- Bypassing network restrictions.
+- Maintaining communication with compromised systems.
+
+### Detection
+
+Look for:
+
+- Extremely long DNS queries.
+- Unusually high DNS request frequency.
+- Random-looking domain names.
+- Large volumes of TXT record queries.
+- Frequent requests to suspicious domains.
+
+## 6. Comparison: GRE vs SSH vs ICMP vs DNS Tunneling
+
+| Feature               | GRE               | SSH                   | ICMP                 | DNS               |
+| --------------------- | ----------------- | --------------------- | -------------------- | ----------------- |
+| Primary purpose       | Network tunneling | Secure remote access  | Diagnostics          | Name resolution   |
+| Encryption            | No                | Yes                   | No                   | No                |
+| Common legitimate use | Connect networks  | Secure service access | Troubleshooting      | Resolve domains   |
+| Security misuse       | Possible          | Possible              | Covert communication | Data exfiltration |
+
+Important distinction: GRE and SSH are legitimate tunneling mechanisms. ICMP and DNS tunneling often refer to covert channels that abuse protocols for hidden communication, although the underlying protocols themselves are legitimate.
+
+## 7. Practical commands to understand
+
+| Command                                 | Purpose                 |
+| --------------------------------------- | ----------------------- |
+| `ping 8.8.8.8`                          | Test ICMP connectivity  |
+| `traceroute google.com`                 | Examine network path    |
+| `ssh -L 5433:10.0.0.5:5432 user@server` | Create SSH local tunnel |
+| `nslookup google.com`                   | Perform DNS lookup      |
+| `dig google.com`                        | Inspect DNS responses   |
+
+## 8. Why this matters
+
+- Full-stack development: Securely access private databases, internal APIs and development services.
+- Cybersecurity: Understand covert channels, data exfiltration and firewall bypass techniques.
+- System design: Connect private networks and services across different environments.
+- Network security: Configure monitoring and detect suspicious traffic hidden inside legitimate protocols.
+
+Remember: Tunneling itself is not malicious. It becomes a security concern when attackers use legitimate protocols to hide unauthorized communication or steal data.

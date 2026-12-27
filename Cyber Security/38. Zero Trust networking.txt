@@ -1,0 +1,154 @@
+# 38. Zero Trust Networking
+
+## 1. What is Zero Trust?
+
+Zero Trust is a security model based on the principle: Never Trust, Always Verify.
+
+Traditional networks often trust devices once they enter the internal network. Zero Trust removes this assumption.
+
+Even if a user or device is inside the company's network, it must prove that it is authorized before accessing resources.
+
+Example:
+
+Imagine you work in a company.
+
+- You connect to the company's Wi-Fi.
+- You try to access the employee database.
+- The system checks your identity, device security and permissions.
+- If everything is valid, access is granted.
+- If your device is compromised, access can be denied even though you are connected to company Wi-Fi.
+
+[What is Zero Trust Security?](https://images.openai.com/static-rsc-4/O11-fpuZ7ymxTkqCcw7p57qivTAdCrypdWSrb08mXKyqUJ4gO-wF3Q9xhvIfS63FjdA5QmNVixWT8NiXtGIyWKFlKor_LYxL2pEMj8gubAIhrLRHJTqmrXo6IGa-tUM4etI5gpc6WsEWXdm064UdodCiBM1GTjUILC5dbdeMePU?purpose=inline)
+
+[miniorange.com](https://www.miniorange.com/blog/zero-trust-security-model/?utm_source=chatgpt.com)
+
+## 2. Traditional Security vs Zero Trust
+
+| Traditional security                  | Zero Trust                          |
+| ------------------------------------- | ----------------------------------- |
+| Trusts internal networks              | Trusts nobody automatically         |
+| Internal users often get broad access | Access is verified per resource     |
+| Focuses on network perimeter          | Focuses on identity and resources   |
+| Once inside, movement may be easy     | Limits access between systems       |
+| VPN often provides network access     | Access is granted based on policies |
+
+## 3. Core Principles of Zero Trust
+
+There are five important principles:
+
+1. Verify explicitly
+
+Always authenticate and authorize users before granting access.
+
+For example:
+
+- Username and password.
+- MFA (Multi-Factor Authentication).
+- Device identity.
+- Location and login risk.
+
+2. Least privilege access
+
+Give users only the permissions they need to perform their work.
+
+Example:
+
+A frontend developer might need access to frontend repositories but should not automatically get production database administrator access.
+
+3. Assume breach
+
+Always assume an attacker might already be inside your network.
+
+Therefore:
+
+- Monitor suspicious activity.
+- Restrict communication between systems.
+- Log access attempts.
+- Detect unusual behaviour.
+
+4. Continuous verification
+
+Security checks don't stop after login.
+
+For example, if a user's device becomes compromised or their behaviour becomes suspicious, access can be restricted or revoked.
+
+5. Micro-segmentation
+
+Divide the network into smaller isolated sections.
+
+For example:
+
+- Web server
+- Application server
+- Database server
+- Internal administration system
+
+The web server should not automatically have unrestricted access to every other system.
+
+## 4. How Zero Trust Works
+
+[Everything you need to know about NIST’s new guidance in “SP 1800-35: Implementing a Zero Trust Architecture”](https://images.openai.com/static-rsc-4/DsG83BBHwJGLql72QHV07tasBI0sPAwm4BpoNnvE1PQSWFjBzbfKlLP5IOEGSYq57T8A2acj2gE6j4xwee3EePVqaed_s7R4i9vuIUk71MU8_0Y11_6tzVpPwbEFWTdEHyrLzQvzGXKIEIO5paAyQmsa5thpaGxaPOm3OugfnRw?purpose=inline)
+
+[blog.cloudflare.com](https://blog.cloudflare.com/nist-sp-1300-85/?utm_source=chatgpt.com)
+
+Consider an employee trying to access a company application.
+
+1. Request: Employee requests access to an application.
+2. Authentication: Identity provider verifies the employee.
+3. Device verification: System checks device health and security status.
+4. Policy evaluation: Policy engine checks permissions and risk.
+5. Access decision: Policy administrator applies the decision through an enforcement point.
+6. Monitoring: Activity is continuously monitored.
+
+Access is granted only if the security policies are satisfied.
+
+## 5. Important Technologies Used in Zero Trust
+
+| Technology         | Purpose                                                  |
+| ------------------ | -------------------------------------------------------- |
+| MFA                | Adds another layer of authentication                     |
+| IAM                | Manages identities and permissions                       |
+| EDR                | Detects suspicious activity on endpoints                 |
+| ZTNA               | Provides secure access to specific applications          |
+| SIEM               | Collects and analyzes security logs                      |
+| Micro-segmentation | Isolates network resources                               |
+| SSO                | Allows users to authenticate through one identity system |
+
+ZTNA (Zero Trust Network Access) is particularly important.
+
+Traditional VPNs often provide access to a broader internal network. ZTNA provides access to specific applications based on identity, device and security policies.
+
+## 6. Practical Example: Securing a Web Application
+
+Imagine you are building an LMS application.
+
+It has:
+
+- Student dashboard
+- Teacher dashboard
+- Admin dashboard
+- PostgreSQL database
+
+Without Zero Trust:
+
+- A compromised teacher account might access resources it shouldn't.
+- An attacker who compromises one server might move towards other systems.
+
+With Zero Trust:
+
+- Students can access only student resources.
+- Teachers can access only authorized courses.
+- Admin operations require stronger authorization.
+- Application servers have restricted database permissions.
+- Suspicious requests are monitored and blocked.
+
+Remember: Authentication verifies who you are; authorization determines what you can access.
+
+## 7. Relevance to Your Fields
+
+- Full-stack development: Implement RBAC, MFA, secure API authorization and session management.
+- Cybersecurity: Prevent unauthorized access, lateral movement and privilege escalation.
+- System design: Design isolated services, secure communication and least-privilege access.
+- Cloud security: Apply identity-based access policies to AWS, Azure and GCP resources.
+
+Key takeaway: Zero Trust does not mean blocking everyone. It means granting access only after verification, limiting permissions and continuously evaluating security.
