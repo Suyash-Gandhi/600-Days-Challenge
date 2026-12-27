@@ -1,0 +1,351 @@
+# 47. Bash Scripting and Automation
+
+## 1. What is Bash?
+
+Bash (Bourne Again Shell) is a command-line interpreter and scripting language used mainly in Linux and Unix systems.
+
+You normally execute commands individually in a terminal. Bash allows you to combine multiple commands into a script and execute them automatically.
+
+For example, instead of manually:
+
+1. Creating a directory.
+2. Creating backup files.
+3. Compressing them.
+4. Moving them to another location.
+
+You can write one Bash script to perform all four operations.
+
+Example:
+
+```bash
+#!/bin/bash
+
+mkdir -p backup
+cp .txt backup/
+tar -czf backup.tar.gz backup/
+
+echo "Backup completed!"
+```
+
+Save it as `backup.sh` and execute it.
+
+## 2. Basic Bash commands
+
+| Command | Purpose                |
+| ------- | ---------------------- |
+| `pwd`   | Show current directory |
+| `ls`    | List files             |
+| `cd`    | Change directory       |
+| `mkdir` | Create directory       |
+| `touch` | Create file            |
+| `cp`    | Copy files             |
+| `mv`    | Move or rename files   |
+| `rm`    | Delete files           |
+| `cat`   | Display file contents  |
+| `grep`  | Search text            |
+| `find`  | Find files             |
+| `chmod` | Change permissions     |
+| `ps`    | Display processes      |
+| `kill`  | Terminate processes    |
+
+These commands can be combined inside scripts.
+
+## 3. Variables
+
+Variables store information that can be reused.
+
+```bash
+#!/bin/bash
+
+name="admin"
+port=8080
+
+echo "Username: $name"
+echo "Server port: $port"
+```
+
+Output:
+
+```plaintext
+Username: admin
+Server port: 8080
+```
+
+Important:
+
+- No spaces around `=` when assigning variables.
+- Use `$variable` to access its value.
+- Use quotes around variables when handling filenames or user input.
+
+## 4. Taking user input
+
+You can make scripts interactive.
+
+```bash
+#!/bin/bash
+
+echo "Enter your username:"
+read username
+
+echo "Welcome, $username"
+```
+
+This allows a script to receive information from the user.
+
+## 5. Conditional statements
+
+Conditions allow scripts to make decisions.
+
+```bash
+#!/bin/bash
+
+read -p "Enter a port number: " port
+
+if [ "$port" -eq 443 ]; then
+    echo "HTTPS port detected"
+
+elif [ "$port" -eq 80 ]; then
+    echo "HTTP port detected"
+
+else
+    echo "Other port"
+fi
+```
+
+Common comparison operators:
+
+| Operator | Meaning          |
+| -------- | ---------------- |
+| `-eq`    | Equal            |
+| `-ne`    | Not equal        |
+| `-gt`    | Greater than     |
+| `-lt`    | Less than        |
+| `-f`     | File exists      |
+| `-d`     | Directory exists |
+| `=`      | String equality  |
+
+## 6. Loops
+
+Loops automate repetitive operations.
+
+For loop:
+
+```bash
+#!/bin/bash
+
+for ip in 192.168.1.1 192.168.1.2 192.168.1.3
+do
+    ping -c 1 -W 2 "$ip"
+done
+```
+
+This checks connectivity to three IP addresses.
+
+While loop:
+
+```bash
+#!/bin/bash
+
+count=1
+
+while [ "$count" -le 5 ]
+do
+    echo "Attempt $count"
+    count=$((count + 1))
+done
+```
+
+Useful when you need to repeat an operation until a condition changes.
+
+## 7. Functions
+
+Functions let you reuse code without writing it repeatedly.
+
+```bash
+#!/bin/bash
+
+check_connection() {
+    ping -c 1 -W 2 "$1" >/dev/null 2>&1
+
+    if [ $? -eq 0 ]; then
+        echo "$1 is reachable"
+    else
+        echo "$1 is unreachable"
+    fi
+}
+
+check_connection 8.8.8.8
+check_connection 1.1.1.1
+```
+
+Here:
+
+- `$1` represents the first function argument.
+- `$?` represents the exit status of the previous command.
+- Exit status `0` generally means success.
+- Non-zero means failure.
+
+## 8. Pipes and redirection
+
+This is particularly important in cybersecurity.
+
+Pipes allow one command's output to become another command's input.
+
+```bash
+ps aux | grep ssh
+```
+
+This displays processes containing `ssh`.
+
+Redirection:
+
+| Operator | Purpose                            |
+| -------- | ---------------------------------- |
+| `>`      | Write output to a file (overwrite) |
+| `>>`     | Append output to a file            |
+| `<`      | Read input from a file             |
+| `2>`     | Redirect errors                    |
+| `2>&1`   | Redirect errors to standard output |
+
+Example:
+
+```bash
+ping -c 4 8.8.8.8 > ping_results.txt 2>&1
+```
+
+This saves both normal output and errors into a file.
+
+## 9. Automating cybersecurity tasks
+
+Bash is particularly useful for automating repetitive security operations.
+
+Example: Basic log monitoring
+
+Suppose you have an authentication log containing failed login attempts.
+
+```bash
+#!/bin/bash
+
+LOG="/var/log/auth.log"
+
+echo "Checking failed login attempts..."
+
+grep "Failed password" "$LOG" | tail -n 10
+```
+
+This:
+
+1. Reads the authentication log.
+2. Searches for failed password attempts.
+3. Displays the latest 10 matching entries.
+
+Other applications include:
+
+- Checking open ports using Nmap.
+- Collecting system information.
+- Monitoring suspicious processes.
+- Searching logs for suspicious activity.
+- Automating backups.
+- Running scheduled security checks.
+
+## 10. Running Bash scripts
+
+Create a file:
+
+```bash
+nano security_check.sh
+```
+
+Add your script and save it.
+
+Give execution permission:
+
+```bash
+chmod +x security_check.sh
+```
+
+Execute:
+
+```bash
+./security_check.sh
+```
+
+Alternatively:
+
+```bash
+bash security_check.sh
+```
+
+Important: Bash scripts generally run on Linux. On Windows, you can use WSL (Windows Subsystem for Linux) or Git Bash, although WSL provides a more complete Linux environment.
+
+## 11. Scheduling scripts with Cron
+
+Cron automatically executes scripts at specified times.
+
+For example, suppose you want to run a security check every day at midnight.
+
+Open the cron editor:
+
+```bash
+crontab -e
+```
+
+Add:
+
+```bash
+0 0    /home/user/security_check.sh
+```
+
+Cron format:
+
+```plaintext
+MINUTE HOUR DAY MONTH WEEKDAY COMMAND
+```
+
+Examples:
+
+| Schedule              | Cron expression |
+| --------------------- | --------------- |
+| Every minute          | `    `     |
+| Every hour            | `0    `     |
+| Every day at midnight | `0 0   `     |
+| Every Sunday          | `0 0   0`     |
+
+## 12. Practical cybersecurity projects
+
+Three projects to develop your skills:
+
+Project 1: Failed Login Monitor
+
+Beginner
+
+- Read Linux authentication logs.
+- Extract failed login attempts.
+- Identify frequently appearing source IPs.
+- Generate a report.
+
+Project 2: Automated Network Reconnaissance
+
+Intermediate
+
+- Accept a target IP or authorized subnet.
+- Run Nmap scans.
+- Save discovered ports and services.
+- Generate timestamped scan reports.
+
+Project 3: Linux Security Auditing Tool
+
+Advanced
+
+- Check user accounts and permissions.
+- Identify listening ports.
+- Check running processes.
+- Review firewall configuration.
+- Generate a security audit report.
+
+## 13. Why Bash matters
+
+- Full-stack development: Automate builds, deployments, server setup and application maintenance.
+- Cybersecurity: Automate reconnaissance, log analysis, security checks and incident response.
+- System design: Understand Linux environments, background processes, scheduling and server automation.
+- DevOps: Work with CI/CD pipelines, Docker, Linux servers and deployment scripts.

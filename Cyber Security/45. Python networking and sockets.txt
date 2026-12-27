@@ -1,0 +1,288 @@
+# **45. Python Networking and Sockets**
+
+Python networking allows you to write programs that communicate with other computers, servers, and network devices.
+
+For cybersecurity, it is useful for building network scanners, monitoring connections, testing services, and automating network tasks.
+
+## **1. What is a socket?**
+
+A **socket is an endpoint of network communication** between two programs.
+
+Think of it like a telephone connection:
+
+- Your computer makes a connection.
+- Another computer receives the connection.
+- Both exchange data.
+- Either side can close the connection.
+
+A socket is generally identified by:
+
+- IP address – identifies the machine.
+- Port number – identifies the application or service.
+- Protocol – TCP or UDP.
+
+Example:
+
+```plaintext
+192.168.1.10:5000
+```
+
+Here:
+
+- IP: `192.168.1.10`
+- Port: `5000`
+- Protocol: Could be TCP or UDP.
+
+## **2. TCP vs UDP sockets**
+
+Python supports both protocols.
+
+| Feature     | TCP                 | UDP                    |
+| ----------- | ------------------- | ---------------------- |
+| Connection  | Connection-oriented | Connectionless         |
+| Reliability | Reliable delivery   | No delivery guarantee  |
+| Ordering    | Maintains order     | No ordering guarantee  |
+| Speed       | More overhead       | Less overhead          |
+| Use cases   | HTTP, SSH, FTP      | DNS, streaming, gaming |
+
+**TCP:** Establishes a connection before exchanging data.
+
+**UDP:** Sends individual packets without establishing a connection.
+
+## **3. Python socket library**
+
+Python provides a built-in `socket` module.
+
+```python
+import socket
+```
+
+Create a TCP socket:
+
+```python
+import socket
+
+client = socket.socket(
+    socket.AF_INET,
+    socket.SOCK_STREAM
+)
+```
+
+Understanding the parameters:
+
+- `AF_INET`: Uses IPv4 addressing.
+- `SOCK_STREAM`: Uses TCP.
+- `SOCK_DGRAM`: Uses UDP.
+
+## **4. Building a TCP server**
+
+A server listens for incoming connections.
+
+```python
+import socket
+
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+server.bind(("127.0.0.1", 5000))
+
+server.listen(5)
+
+print("Server listening...")
+
+conn, address = server.accept()
+
+print("Connected:", address)
+
+data = conn.recv(1024)
+
+print("Received:", data.decode())
+
+conn.send("Message received".encode())
+
+conn.close()
+server.close()
+```
+
+Understand the important functions:
+
+| Function   | Purpose                        |
+| ---------- | ------------------------------ |
+| `bind()`   | Assigns IP and port            |
+| `listen()` | Waits for incoming connections |
+| `accept()` | Accepts a client connection    |
+| `recv()`   | Receives data                  |
+| `send()`   | Sends data                     |
+| `close()`  | Closes connection              |
+
+`1024` means the server attempts to receive up to 1024 bytes in that call.
+
+## **5. Building a TCP client**
+
+A client connects to the server.
+
+```python
+import socket
+
+client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+client.connect(("127.0.0.1", 5000))
+
+client.send("Hello Server".encode())
+
+response = client.recv(1024)
+
+print(response.decode())
+
+client.close()
+```
+
+**Practical exercise:**
+
+1. Run the server in one VS Code terminal.
+2. Run the client in another terminal.
+3. Observe how they exchange messages.
+
+[Binding and Listening with Sockets in Python - Tpoint Tech](https://images.openai.com/static-rsc-4/FE0KDIHSXbcExRaHL_tsyuveqRA8HSiulDygWLSeXCAI-ZffBEBarZCtp2DhcVCCzyTnTR2arF3CE2nJxop3IkEw2Q8oKUyJYLn5ZJSDvG_5QM_f8HBshOPkbLl6lHAE7s6udDZsvOKJLdWYZgQbtj3P1KOErWzBMduTtWvOuB4?purpose=inline)
+
+[tpointtech.com](https://www.tpointtech.com/binding-and-listening-with-sockets-in-python?utm_source=chatgpt.com)
+
+## **6. UDP communication**
+
+UDP doesn't establish a connection like TCP.
+
+Example UDP server:
+
+```python
+import socket
+
+server = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+server.bind(("127.0.0.1", 5001))
+
+data, address = server.recvfrom(1024)
+
+print("Received:", data.decode())
+
+server.sendto("UDP response".encode(), address)
+
+server.close()
+```
+
+Example UDP client:
+
+```python
+import socket
+
+client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+client.sendto(
+    "Hello UDP server".encode(),
+    ("127.0.0.1", 5001)
+)
+
+data, address = client.recvfrom(1024)
+
+print(data.decode())
+
+client.close()
+```
+
+Notice the difference:
+
+- TCP uses `connect()` and `accept()`.
+- UDP uses `sendto()` and `recvfrom()`.
+
+## **7. Important networking functions**
+
+These functions are particularly useful in cybersecurity.
+
+| Function          | Purpose                              |
+| ----------------- | ------------------------------------ |
+| `gethostbyname()` | Resolves hostname to IPv4            |
+| `gethostname()`   | Gets local hostname                  |
+| `getaddrinfo()`   | Resolves network address information |
+| `connect()`       | Connects to a remote server          |
+| `getpeername()`   | Gets connected remote endpoint       |
+| `getsockname()`   | Gets local socket endpoint           |
+| `settimeout()`    | Sets connection/operation timeout    |
+
+Example: DNS resolution.
+
+```python
+import socket
+
+ip = socket.gethostbyname("google.com")
+
+print(ip)
+```
+
+This converts a domain name into an IPv4 address.
+
+## **8. Network programming concepts you must understand**
+
+**A. Ports**
+
+Ports identify services running on a machine.
+
+Examples:
+
+- 22 – SSH
+- 53 – DNS
+- 80 – HTTP
+- 443 – HTTPS
+- 5432 – PostgreSQL
+
+**B. Timeouts**
+
+Without timeouts, a program might wait indefinitely for a response.
+
+```python
+client.settimeout(3)
+```
+
+This sets a three-second timeout for socket operations.
+
+**C. Exceptions**
+
+Network connections can fail.
+
+```python
+try:
+    client.connect(("127.0.0.1", 5000))
+
+except socket.timeout:
+    print("Connection timed out")
+
+except ConnectionRefusedError:
+    print("Server refused connection")
+
+except OSError as e:
+    print("Network error:", e)
+```
+
+**D. Bytes vs strings**
+
+Sockets transmit bytes, not Python strings.
+
+```python
+message = "Hello"
+
+encoded = message.encode()
+
+decoded = encoded.decode()
+```
+
+You need to understand this because network data is transmitted as bytes.
+
+## **9. Practical cybersecurity applications**
+
+| Application         | How sockets help                           |
+| ------------------- | ------------------------------------------ |
+| Port scanner        | Check whether TCP ports accept connections |
+| Network monitoring  | Observe communication endpoints            |
+| Banner grabbing     | Read service identification responses      |
+| Client-server tools | Build custom network utilities             |
+| Security testing    | Test connectivity and service responses    |
+| Network automation  | Communicate with network services          |
+
+Important: Socket programming alone does not give you packet-level visibility. For packet capture and crafting, you will use tools such as Scapy and Wireshark.
