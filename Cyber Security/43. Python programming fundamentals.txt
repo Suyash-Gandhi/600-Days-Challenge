@@ -1,0 +1,441 @@
+# 43. Python Programming Fundamentals
+
+Python is a programming language widely used in cybersecurity because it allows you to automate tasks, analyze data, interact with networks, and build security tools.
+
+Let's understand the fundamentals with practical examples.
+
+## 1. Python syntax and indentation
+
+Python uses indentation (spaces) to define code blocks instead of `{}`.
+
+```python
+if True:
+    print("Access granted")
+```
+
+- Indentation is generally 4 spaces.
+- Statements inside a block must have consistent indentation.
+- Python is case-sensitive (`name` and `Name` are different).
+
+## 2. Variables and data types
+
+Variables store information.
+
+```python
+name = "admin"       # String
+age = 25             # Integer
+score = 95.5         # Float
+is_admin = True      # Boolean
+data = None          # No value
+```
+
+Common data types:
+
+| Type    | Example             | Purpose              |
+| ------- | ------------------- | -------------------- |
+| `str`   | `"hello"`           | Text                 |
+| `int`   | `100`               | Whole numbers        |
+| `float` | `10.5`              | Decimal numbers      |
+| `bool`  | `True`              | True/False           |
+| `list`  | `[1, 2, 3]`         | Ordered collection   |
+| `tuple` | `(1, 2, 3)`         | Immutable collection |
+| `set`   | `{1, 2, 3}`         | Unique values        |
+| `dict`  | `{"user": "admin"}` | Key-value pairs      |
+
+You can check a variable's type:
+
+```python
+username = "root"
+print(type(username))
+```
+
+Output: `str`
+
+## 3. Type casting
+
+Type casting converts one data type into another.
+
+```python
+age = "25"
+
+age = int(age)
+
+print(age + 5)  # 30
+```
+
+Common conversions:
+
+```python
+int("10")       # 10
+float("10.5")   # 10.5
+str(100)        # "100"
+bool(1)         # True
+```
+
+Important: Not every conversion is valid.
+
+```python
+int("hello")  # ValueError
+```
+
+## 4. Truthy vs falsy values
+
+Python treats certain values as `False` when used in conditions.
+
+Falsy values:
+
+- `False`
+- `None`
+- `0`
+- `0.0`
+- `""` (empty string)
+- (empty list)
+- `{}` (empty dictionary)
+
+Almost everything else is truthy.
+
+Example:
+
+```python
+password = ""
+
+if password:
+    print("Password provided")
+else:
+    print("Password missing")
+```
+
+This is useful for checking whether required input exists.
+
+## 5. Operators
+
+Operators perform operations on values.
+
+| Category   | Operators         | Example          |
+| ---------- | ----------------- | ---------------- |
+| Arithmetic | `+ -  / // % ` | `10 % 3`         |
+| Comparison | `== != > < >= <=` | `10 > 5`         |
+| Logical    | `and or not`      | `True and False` |
+| Assignment | `= += -= =`      | `x += 5`         |
+| Membership | `in`, `not in`    | `"a" in "admin"` |
+| Identity   | `is`, `is not`    | `x is None`      |
+
+Example:
+
+```python
+age = 22
+has_access = True
+
+if age >= 18 and has_access:
+    print("Access granted")
+```
+
+Important distinction:
+
+- `==` checks whether two values are equal.
+- `is` checks whether two references point to the same object.
+
+Use `is None` when checking for `None`.
+
+## 6. Strings and string methods
+
+Strings represent text. They are commonly used when processing usernames, URLs, logs and network responses.
+
+```python
+username = "  ADMIN  "
+
+print(username.lower())       # admin
+print(username.upper())       # ADMIN
+print(username.strip())      # ADMIN
+print(username.replace("ADMIN", "USER"))
+```
+
+Other useful methods:
+
+```python
+text = "admin,password,123"
+
+print(text.split(","))       # Split into list
+print(text.startswith("admin"))
+print(text.endswith("123"))
+print(text.find("password"))
+```
+
+String formatting (f-strings):
+
+```python
+username = "admin"
+ip = "192.168.1.10"
+
+print(f"User {username} connected from {ip}")
+```
+
+Output:
+
+`User admin connected from 192.168.1.10`
+
+## 7. Lists, tuples, sets and dictionaries
+
+These are important data structures for storing and processing information.
+
+List — ordered and changeable
+
+```python
+ports = [22, 80, 443]
+
+ports.append(8080)
+ports.remove(80)
+
+print(ports)
+```
+
+Tuple — ordered and immutable
+
+```python
+server = ("192.168.1.10", 443)
+
+print(server[0])
+```
+
+Set — stores unique values
+
+```python
+ports = {80, 443, 80, 22}
+
+print(ports)  # {80, 443, 22}
+```
+
+Useful for removing duplicate IP addresses or ports.
+
+Dictionary — key-value pairs
+
+```python
+user = {
+    "username": "admin",
+    "role": "administrator",
+    "active": True
+}
+
+print(user["username"])
+print(user.get("role"))
+```
+
+Dictionaries are especially useful for working with JSON and API responses.
+
+## 8. Conditional statements
+
+Conditions allow programs to make decisions.
+
+```python
+login_attempts = 5
+
+if login_attempts > 3:
+    print("Suspicious login activity")
+
+elif login_attempts == 3:
+    print("Warning")
+
+else:
+    print("Normal activity")
+```
+
+Python supports:
+
+- `if`
+- `elif`
+- `else`
+
+## 9. Loops
+
+Loops execute code repeatedly.
+
+For loop:
+
+```python
+ports = [22, 80, 443]
+
+for port in ports:
+    print(f"Checking port {port}")
+```
+
+While loop:
+
+```python
+attempts = 0
+
+while attempts < 3:
+    print("Checking login")
+    attempts += 1
+```
+
+Break and continue:
+
+```python
+for port in [22, 80, 443, 8080]:
+
+    if port == 443:
+        continue
+
+    print(port)
+```
+
+- `break` terminates the loop.
+- `continue` skips the current iteration.
+
+## 10. Functions
+
+Functions are reusable blocks of code.
+
+```python
+def check_port(port):
+
+    if port == 443:
+        return "HTTPS"
+
+    return "Other service"
+
+
+result = check_port(443)
+
+print(result)
+```
+
+Functions can accept parameters and return results.
+
+Default parameters:
+
+```python
+def greet(name="User"):
+    print(f"Hello {name}")
+
+greet()
+greet("Admin")
+```
+
+Why functions matter: Instead of writing the same security-checking logic repeatedly, you write it once and reuse it.
+
+## 11. Exception handling
+
+Errors can crash programs. Exception handling allows you to handle expected failures safely.
+
+```python
+try:
+    age = int(input("Enter age: "))
+
+except ValueError:
+    print("Invalid input. Enter a number.")
+
+finally:
+    print("Program completed")
+```
+
+Important keywords:
+
+- `try`: Code that might produce an error.
+- `except`: Handles the error.
+- `else`: Runs if no exception occurs.
+- `finally`: Runs whether an exception occurs or not.
+
+In cybersecurity scripts, this is useful when handling invalid input, failed network connections and missing files.
+
+## 12. Modules and packages
+
+A module is a Python file containing reusable code.
+
+Python includes built-in modules.
+
+```python
+import os
+import sys
+import json
+import socket
+```
+
+Example:
+
+```python
+import os
+
+print(os.getcwd())
+print(os.listdir())
+```
+
+You can also import specific functions:
+
+```python
+from datetime import datetime
+
+print(datetime.now())
+```
+
+Install external packages using pip:
+
+```bash
+pip install requests
+```
+
+Then:
+
+```python
+import requests
+
+response = requests.get("https://example.com")
+print(response.status_code)
+```
+
+## Practical cybersecurity example
+
+Let's combine variables, lists, loops, conditions and functions to create a basic port categorization program.
+
+```python
+def classify_port(port):
+
+    if port == 22:
+        return "SSH"
+
+    elif port == 80:
+        return "HTTP"
+
+    elif port == 443:
+        return "HTTPS"
+
+    else:
+        return "Unknown service"
+
+
+ports = [22, 80, 443, 3306]
+
+for port in ports:
+
+    service = classify_port(port)
+
+    print(f"Port {port}: {service}")
+```
+
+Output:
+
+```plaintext
+Port 22: SSH
+Port 80: HTTP
+Port 443: HTTPS
+Port 3306: Unknown service
+```
+
+This is a basic example of how Python can help automate network analysis.
+
+## Connection to your three domains
+
+- Full-stack development: Python fundamentals help you understand backend logic, API development, data processing and automation.
+- Cybersecurity: Build scripts for log analysis, port scanning, security checks and incident investigation.
+- System design: Understand data structures, modular code, error handling and reusable components.
+- Automation: Use Python to connect tools, process files and automate repetitive security operations.
+
+## Practice tasks
+
+Try these without copying the examples.
+
+1. Write a program that checks whether a number is even or odd.
+2. Create a list of 10 IP addresses and print each one using a loop.
+3. Create a dictionary containing a username, IP address and login status.
+4. Write a function that checks whether a port is commonly associated with a known service.
+5. Write a program that counts failed login attempts from a list and prints a warning if there are more than three.

@@ -1,0 +1,459 @@
+# 44. Python Automation, File Handling, JSON and APIs
+
+This topic teaches you how to make Python perform repetitive tasks automatically, work with files, exchange structured data, and communicate with other applications.
+
+These skills are important for cybersecurity because security tools frequently automate file processing, API requests, log collection and system monitoring.
+
+## 1. Python Automation
+
+Automation means making Python perform repetitive tasks without requiring you to do them manually.
+
+For example:
+
+- Automatically scan a list of URLs.
+- Check whether websites are responding.
+- Monitor a folder for new files.
+- Collect system information.
+- Generate daily security reports.
+
+Example: Automatically check multiple websites
+
+```python
+import requests
+
+websites = [
+    "https://google.com",
+    "https://github.com",
+    "https://example.com"
+]
+
+for website in websites:
+    try:
+        response = requests.get(website, timeout=5)
+
+        print(website, response.status_code)
+
+    except requests.RequestException:
+        print(website, "Not reachable")
+```
+
+Here:
+
+- `requests` sends HTTP requests.
+- `for` loops through websites.
+- `try/except` handles errors.
+- `status_code` tells us the HTTP response status.
+
+Common HTTP status codes:
+
+| Code | Meaning      |
+| ---- | ------------ |
+| 200  | Successful   |
+| 301  | Redirect     |
+| 403  | Forbidden    |
+| 404  | Not found    |
+| 500  | Server error |
+
+## 2. File Handling
+
+File handling allows Python to create, read, update and delete files.
+
+This is particularly useful when working with logs, reports, configuration files and collected security data.
+
+### A. Reading files
+
+Suppose you have a file called `users.txt`:
+
+```plaintext
+admin
+john
+alice
+root
+```
+
+Python can read it:
+
+```python
+with open("users.txt", "r") as file:
+    content = file.read()
+
+print(content)
+```
+
+### B. Writing files
+
+```python
+with open("report.txt", "w") as file:
+    file.write("Security scan completed")
+```
+
+`w` creates a file or overwrites its existing content.
+
+### C. Appending files
+
+```python
+with open("report.txt", "a") as file:
+    file.write("\nNo critical vulnerabilities found")
+```
+
+`a` adds content without deleting existing content.
+
+### D. Reading line by line
+
+Useful when processing large log files.
+
+```python
+with open("server.log", "r") as file:
+    for line in file:
+        print(line.strip())
+```
+
+### Important file modes
+
+| Mode | Purpose                            |
+| ---- | ---------------------------------- |
+| `r`  | Read                               |
+| `w`  | Write / overwrite                  |
+| `a`  | Append                             |
+| `x`  | Create new file; fail if it exists |
+| `rb` | Read binary                        |
+| `wb` | Write binary                       |
+
+Why use&#x20;`with open()`?
+
+It automatically closes the file after the operation, even if an error occurs.
+
+## 3. Working with Directories and Filesystem
+
+Python can also interact with your computer's filesystem.
+
+Two useful modules are `os` and `pathlib`.
+
+### Using os
+
+```python
+import os
+
+print(os.getcwd())       # Current directory
+
+print(os.listdir("."))   # List files
+
+os.mkdir("reports")      # Create directory
+
+os.rename("old.txt", "new.txt")
+```
+
+### Using pathlib
+
+`pathlib` provides a cleaner, object-oriented way to handle paths.
+
+```python
+from pathlib import Path
+
+folder = Path("logs")
+
+folder.mkdir(exist_ok=True)
+
+file = folder / "server.log"
+
+file.write_text("Server started")
+
+print(file.read_text())
+```
+
+Practical difference: `os` offers many operating-system operations, while `pathlib` makes working with file and directory paths easier.
+
+## 4. JSON (JavaScript Object Notation)
+
+JSON is a format used to exchange structured data between applications.
+
+For example, imagine your security scanner collects information about a server.
+
+It might store the information like this:
+
+```json
+{
+    "ip": "192.168.1.10",
+    "hostname": "server01",
+    "ports": [22, 80, 443],
+    "secure": true
+}
+```
+
+JSON supports:
+
+- Strings
+- Numbers
+- Booleans
+- Arrays
+- Objects
+- Null values
+
+### A. Python dictionary to JSON
+
+```python
+import json
+
+server = {
+    "ip": "192.168.1.10",
+    "ports": [22, 80, 443],
+    "secure": True
+}
+
+data = json.dumps(server, indent=4)
+
+print(data)
+```
+
+`json.dumps()` converts a Python object into a JSON string.
+
+### B. JSON to Python dictionary
+
+```python
+import json
+
+data = '{"name": "admin", "role": "IT"}'
+
+user = json.loads(data)
+
+print(user["name"])
+print(user["role"])
+```
+
+`json.loads()` converts a JSON string into a Python object.
+
+### C. Save JSON to a file
+
+```python
+import json
+
+data = {
+    "username": "admin",
+    "failed_attempts": 5
+}
+
+with open("security.json", "w") as file:
+    json.dump(data, file, indent=4)
+```
+
+### D. Read JSON from a file
+
+```python
+import json
+
+with open("security.json", "r") as file:
+    data = json.load(file)
+
+print(data["username"])
+```
+
+Remember these four functions:
+
+| Function       | Purpose              |
+| -------------- | -------------------- |
+| `json.dumps()` | Python → JSON string |
+| `json.loads()` | JSON string → Python |
+| `json.dump()`  | Python → JSON file   |
+| `json.load()`  | JSON file → Python   |
+
+## 5. APIs (Application Programming Interfaces)
+
+An API allows two software applications to communicate with each other.
+
+Imagine you are building a security monitoring application.
+
+Your Python program wants information from a server. Instead of accessing its internal database directly, it sends a request to the server's API.
+
+[RESTful API: A Beginner’s Guide to Web APIs](https://images.openai.com/static-rsc-4/O1S21ugbagEbdQqRAUlqLJvXj4rNIbVe2XZ4pIjphmq3kxxKr3NqGRNr-23R0Qi5-CLf_dlu3cty1rYm-AfF-drdkoh_QphcTpXOuR_Q5SuLJ2ih_l96nq0YWAx-17Hu3tCDH9hswFC8jgAnGcuus1nG15d-NMml3ngMYHpIjl8?purpose=inline)
+
+[mailtarget.co](https://mailtarget.co/blog/how-restful-api-works/?utm_source=chatgpt.com)
+
+The basic communication process:
+
+1. Python sends an HTTP request.
+2. The API receives the request.
+3. The server processes it.
+4. The server sends a response.
+5. Python processes the returned data.
+
+### A. API methods
+
+| Method | Purpose                      |
+| ------ | ---------------------------- |
+| GET    | Retrieve information         |
+| POST   | Create or submit information |
+| PUT    | Replace existing information |
+| PATCH  | Update specific information  |
+| DELETE | Delete information           |
+
+### B. Making a GET request
+
+First install Requests:
+
+```bash
+pip install requests
+```
+
+Example:
+
+```python
+import requests
+
+url = "https://jsonplaceholder.typicode.com/users"
+
+response = requests.get(url, timeout=10)
+
+print(response.status_code)
+
+data = response.json()
+
+print(data[0]["name"])
+```
+
+Here:
+
+- `requests.get()` sends a GET request.
+- `response.status_code` checks the HTTP status.
+- `response.json()` converts the JSON response into Python data.
+- `data[0]["name"]` accesses the first user's name.
+
+### C. Making a POST request
+
+POST sends data to an API.
+
+```python
+import requests
+
+url = "https://jsonplaceholder.typicode.com/posts"
+
+payload = {
+    "title": "Security Report",
+    "body": "Scan completed",
+    "userId": 1
+}
+
+response = requests.post(
+    url,
+    json=payload,
+    timeout=10
+)
+
+print(response.status_code)
+print(response.json())
+```
+
+The `json=payload` argument automatically converts your dictionary into JSON and sends the appropriate content type.
+
+Note: JSONPlaceholder is a testing API. It simulates creating data rather than permanently storing it.
+
+## 6. API Authentication
+
+Many APIs require authentication before allowing access.
+
+Common authentication methods:
+
+| Method       | Explanation                             |
+| ------------ | --------------------------------------- |
+| API Key      | A secret key identifies the application |
+| Bearer Token | A token grants authorized access        |
+| Basic Auth   | Username and password                   |
+| OAuth 2.0    | Delegated authorization framework       |
+
+Example using a bearer token:
+
+```python
+import requests
+import os
+
+token = os.environ["API_TOKEN"]
+
+headers = {
+    "Authorization": f"Bearer {token}"
+}
+
+response = requests.get(
+    "https://api.example.com/data",
+    headers=headers,
+    timeout=10
+)
+
+print(response.status_code)
+```
+
+Important security practices:
+
+- Never hardcode API keys in source code.
+- Never upload secrets to GitHub.
+- Use environment variables.
+- Use HTTPS.
+- Set request timeouts.
+- Validate API responses.
+- Handle authentication failures properly.
+
+## 7. Putting Everything Together: Mini Project
+
+Project: Automated Security Log Collector
+
+Build a Python program that:
+
+1. Reads a server log file.
+2. Searches for failed login attempts.
+3. Counts the failed attempts.
+4. Stores the results in JSON.
+5. Sends the report to an API.
+
+[🔐 SIEM Use Case Series Day 4: Detecting Password Spray Attempts from a Host | by NineTales | Medium](https://images.openai.com/static-rsc-4/RGZ6i9OEy1imXJ2VbVtdcKejqKytODoCM8yQ503H92FT18kiAlfhhbgDfluswTcDJR30xMEMzCxH7VT3nhyfFrHUp8l87Udm4Ay8q8S54-wL9tusvEFrbxqRHHxxSE6N2mMQTqWNcK1lZFTB2PuKgVBqLsnc6di5Q_fOE2iFMqk?purpose=inline)
+
+[therealninetales.medium.com](https://therealninetales.medium.com/siem-use-case-series-day-4-detecting-password-spray-attempts-from-a-host-8f20a76194cb?utm_source=chatgpt.com)
+
+Example implementation:
+
+```python
+import json
+import requests
+
+failed_attempts = 0
+
+# Read log file
+with open("server.log", "r") as file:
+    for line in file:
+
+        if "FAILED LOGIN" in line:
+            failed_attempts += 1
+
+# Generate report
+report = {
+    "event": "Failed Login Analysis",
+    "failed_attempts": failed_attempts
+}
+
+# Save report
+with open("report.json", "w") as file:
+    json.dump(report, file, indent=4)
+
+print("Report generated:", report)
+
+# API submission
+try:
+    response = requests.post(
+        "https://jsonplaceholder.typicode.com/posts",
+        json=report,
+        timeout=10
+    )
+
+    print("API Status:", response.status_code)
+
+except requests.RequestException as error:
+    print("API Error:", error)
+```
+
+This project combines file handling, loops, conditional statements, JSON and APIs.
+
+For a real deployment, you would also validate input, handle malformed logs, retry transient API failures and protect sensitive log information.
+
+## 8. What You Should Understand Before Moving On
+
+- Full-stack development: APIs, JSON and file handling are used in backend development, integrations and data processing.
+- Cybersecurity: Automate log analysis, collect security events, monitor systems and generate reports.
+- System design: Understand how services exchange data, handle failures and securely store information.
+- Automation: Replace repetitive manual tasks with reliable Python scripts.
