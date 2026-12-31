@@ -54,7 +54,7 @@ Lab: TryHackMe “Network Fundamentals” and “Wireshark” rooms; practice pa
 
 ---
 
-PART 3 — Programming & Security Scripting
+PART 3 — Programming & Security Scripting (overview only, make a dedicated coding folder for choosen language)
 
 43. Python programming fundamentals
 44. Python automation, file handling, JSON and APIs
@@ -79,7 +79,7 @@ Lab: Automate a log parser in Python against sample auth.log/Windows Event Log e
 PART 4 — Web & Application Foundations
 
 58. HTTP fundamentals: methods, requests, responses, headers and status codes
-59. HTTP/1.1, HTTP/2 and HTTP/3
+59. HTTP 1.1, HTTP 2 and HTTP 3
 60. Cookies and sessions
 61. Same-Origin Policy and CORS
 62. CSP and browser security headers

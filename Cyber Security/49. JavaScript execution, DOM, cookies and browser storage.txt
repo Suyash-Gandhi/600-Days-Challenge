@@ -1,0 +1,399 @@
+# 49. JavaScript Execution, DOM, Cookies and Browser Storage
+
+This topic explains how JavaScript runs inside a browser, how it interacts with webpages, and how websites store information about users.
+
+These concepts are important because many browser-based vulnerabilities occur when JavaScript interacts with user input, webpage elements, and stored data.
+
+## 1. JavaScript Execution
+
+JavaScript is a programming language that browsers use to make webpages interactive.
+
+For example:
+
+- HTML creates a login form.
+- CSS styles the form.
+- JavaScript validates input and handles login requests.
+
+### How JavaScript executes
+
+JavaScript engines execute JavaScript code. Examples include:
+
+- Chrome: V8
+- Firefox: SpiderMonkey
+- Safari: JavaScriptCore
+
+The basic execution process:
+
+JavaScript Source Code
+
+Parser and Compiler
+
+Parsing, bytecode generation and optimization
+
+JavaScript Engine
+
+Executes the code
+
+Program Output
+
+Changes webpage, handles events, etc.
+
+### Important execution concepts
+
+1. Call Stack
+
+Tracks which functions are currently executing.
+
+```javascript
+function first() {
+    second();
+}
+
+function second() {
+    console.log("Hello");
+}
+
+first();
+```
+
+Execution:
+
+1. `first()` enters the stack.
+2. `second()` enters the stack.
+3. `console.log()` executes.
+4. Functions leave the stack in reverse order.
+
+2. Event Loop
+
+JavaScript generally executes synchronous code on a single main thread in the browser.
+
+The event loop coordinates asynchronous tasks such as timers and network responses.
+
+```javascript
+console.log("A");
+
+setTimeout(() => {
+    console.log("B");
+}, 0);
+
+console.log("C");
+```
+
+Output:
+
+```plaintext
+A
+C
+B
+```
+
+Why? The timer callback runs after the current synchronous execution finishes and the event loop gets a chance to process it.
+
+3. Same-Origin Policy (SOP)
+
+A browser security mechanism that restricts one origin from accessing certain resources belonging to another origin.
+
+An origin consists of:
+
+- Protocol: `https`
+- Domain: `example.com`
+- Port: `443`
+
+For example:
+
+`https://example.com` and `https://attacker.com` have different origins.
+
+SOP helps prevent malicious websites from freely reading sensitive data from other websites.
+
+## 2. DOM (Document Object Model)
+
+DOM is a programming representation of an HTML webpage.
+
+The browser converts HTML into a tree structure. JavaScript can access and modify this tree.
+
+Example HTML:
+
+```html
+<html>
+  <body>
+    <h1>Hello</h1>
+    <p>Welcome</p>
+  </body>
+</html>
+```
+
+DOM representation:
+
+html
+
+body
+
+h1
+
+Hello
+
+p
+
+Welcome
+
+### JavaScript interacting with DOM
+
+Example:
+
+```html
+<h1 id="heading">Welcome</h1>
+
+<script>
+  document.getElementById("heading").innerText =
+    "Hello User";
+</script>
+```
+
+JavaScript changes the heading without reloading the webpage.
+
+### Important DOM methods
+
+| Method               | Purpose                       |
+| -------------------- | ----------------------------- |
+| `getElementById()`   | Select element by ID          |
+| `querySelector()`    | Select first matching element |
+| `querySelectorAll()` | Select multiple elements      |
+| `innerHTML`          | Read or modify HTML           |
+| `innerText`          | Read or modify visible text   |
+| `createElement()`    | Create an HTML element        |
+| `appendChild()`      | Add an element                |
+
+### DOM-based XSS
+
+DOM-based Cross-Site Scripting occurs when JavaScript processes untrusted input and inserts it into the webpage in an unsafe way.
+
+Example of vulnerable code:
+
+```javascript
+const input = location.hash.slice(1);
+
+document.getElementById("output").innerHTML = input;
+```
+
+An attacker may manipulate the URL fragment to inject malicious HTML or JavaScript.
+
+Safer approach:
+
+```javascript
+const input = location.hash.slice(1);
+
+document.getElementById("output").textContent = input;
+```
+
+`textContent` treats the input as text instead of interpreting it as HTML.
+
+## 3. Cookies
+
+Cookies are small pieces of data stored by the browser for a particular website.
+
+Websites commonly use cookies for:
+
+- User authentication.
+- Session management.
+- User preferences.
+- Tracking and analytics.
+
+### How cookies work
+
+User logs into website
+
+Server creates session
+
+Generates a session identifier
+
+Server sends Set-Cookie header
+
+Browser stores cookie
+
+Browser sends cookie with matching requests
+
+Example HTTP response:
+
+```http
+Set-Cookie: sessionId=abc123;
+HttpOnly;
+Secure;
+SameSite=Lax
+```
+
+### Important cookie security attributes
+
+| Attribute | Purpose                                     |
+| --------- | ------------------------------------------- |
+| HttpOnly  | Prevents JavaScript from reading the cookie |
+| Secure    | Sends cookie only over HTTPS                |
+| SameSite  | Controls cross-site cookie sending          |
+| Expires   | Defines expiration date                     |
+| Max-Age   | Defines cookie lifetime                     |
+
+Three important SameSite values:
+
+- `Strict`: Cookie generally isn't sent with cross-site requests.
+- `Lax`: Allows cookies in certain cross-site top-level navigations.
+- `None`: Allows cross-site cookie sending; requires `Secure`.
+
+### Cookie-related attacks
+
+1. Session Hijacking
+
+An attacker obtains a victim's session cookie and attempts to impersonate them.
+
+2. Cross-Site Scripting (XSS)
+
+Malicious JavaScript may attempt to steal accessible cookies.
+
+HttpOnly helps protect cookies from JavaScript access.
+
+3. Cross-Site Request Forgery (CSRF)
+
+An attacker tricks a logged-in user's browser into making an unwanted request to another website.
+
+SameSite cookies and CSRF tokens help defend against this.
+
+## 4. Browser Storage
+
+Browsers provide different mechanisms for storing information locally.
+
+The three important mechanisms are:
+
+### A. LocalStorage
+
+Stores data without an automatic expiration time.
+
+```javascript
+localStorage.setItem("username", "Rahul");
+
+const user = localStorage.getItem("username");
+
+localStorage.removeItem("username");
+```
+
+Characteristics:
+
+- Data persists after browser restarts.
+- Accessible through JavaScript.
+- Stores strings.
+- Shared across tabs of the same origin.
+
+### B. SessionStorage
+
+Stores data for the lifetime of a browser tab's page session.
+
+```javascript
+sessionStorage.setItem("token", "abc123");
+
+const token = sessionStorage.getItem("token");
+```
+
+Characteristics:
+
+- Usually cleared when the tab or window session ends.
+- Accessible through JavaScript.
+- Separate between tabs.
+- Useful for temporary information.
+
+### C. IndexedDB
+
+A browser database designed for storing larger amounts of structured data.
+
+Common uses:
+
+- Offline applications.
+- Cached application data.
+- Complex structured records.
+- Progressive Web Apps (PWAs).
+
+Unlike LocalStorage, IndexedDB supports asynchronous operations and structured data.
+
+### Storage comparison
+
+| Feature                      | Cookies              | LocalStorage        | SessionStorage    | IndexedDB              |
+| ---------------------------- | -------------------- | ------------------- | ----------------- | ---------------------- |
+| Capacity                     | Small                | Usually \~5–10 MB   | Usually \~5–10 MB | Browser-dependent      |
+| Expiration                   | Configurable         | No automatic expiry | Tab session       | Managed by app/browser |
+| Sent to server automatically | Yes, when applicable | No                  | No                | No                     |
+| JavaScript access            | Depends on HttpOnly  | Yes                 | Yes               | Yes                    |
+| Main purpose                 | Sessions             | Persistent data     | Temporary data    | Large structured data  |
+
+Important security rule
+
+Never store sensitive authentication tokens in LocalStorage or SessionStorage if you can use a properly configured HttpOnly cookie instead.
+
+Why?
+
+If an attacker achieves JavaScript execution through XSS, they may be able to read browser storage.
+
+## 5. Practical Security Scenario
+
+Imagine you develop an online banking website.
+
+A user logs in and receives a session cookie.
+
+The browser stores:
+
+```http
+Set-Cookie: session=xyz789;
+HttpOnly;
+Secure;
+SameSite=Lax
+```
+
+Now consider three attacks:
+
+| Attack            | What happens                                            | Defense                                 |
+| ----------------- | ------------------------------------------------------- | --------------------------------------- |
+| XSS               | Malicious JS executes in the banking website            | Output encoding, sanitization, CSP      |
+| Session hijacking | Attacker obtains a valid session                        | HTTPS, secure cookies, session rotation |
+| CSRF              | Attacker tricks browser into making an unwanted request | SameSite, CSRF tokens, origin checks    |
+
+Remember: HttpOnly reduces cookie theft through JavaScript, but it does not prevent XSS from performing actions as the victim.
+
+## 6. Practical Commands to Experiment
+
+Open Chrome DevTools using `F12`.
+
+Explore these sections:
+
+Console
+
+Try:
+
+```javascript
+document.cookie
+
+localStorage.setItem("test", "hello")
+
+localStorage.getItem("test")
+
+sessionStorage.setItem("user", "Rahul")
+
+document.querySelector("body")
+```
+
+Application → Storage
+
+Inspect:
+
+- Cookies
+- Local Storage
+- Session Storage
+- IndexedDB
+
+  Network
+
+  Inspect HTTP requests and responses. Look for:
+- `Cookie`
+- `Set-Cookie`
+- Authorization headers
+
+## 7. Why This Matters
+
+- Full-stack development: Understand how frontend JavaScript interacts with backend APIs, sessions, and authentication.
+- Cybersecurity: Understand XSS, CSRF, session hijacking, browser security policies, and client-side attacks.
+- System design: Choose appropriate storage mechanisms and design secure authentication/session architectures.
+- Application security: Identify unsafe DOM manipulation and prevent sensitive information from leaking through browser storage.

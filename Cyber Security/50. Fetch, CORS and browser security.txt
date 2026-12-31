@@ -1,0 +1,340 @@
+# 50. Fetch, CORS and Browser Security
+
+These three concepts explain how a browser communicates with servers and protects users from malicious websites.
+
+## 1. Fetch API
+
+The Fetch API allows JavaScript to send HTTP requests to a server and receive responses.
+
+It is commonly used to communicate with backend APIs without reloading the webpage.
+
+### How it works
+
+Frontend (JavaScript)
+
+`fetch("/api/users")`
+
+HTTP request / response
+
+Backend (Node.js / Express)
+
+Processes request and queries database
+
+JSON Response
+
+`{ "name": "John" }`
+
+### Example
+
+```javascript
+async function getUsers() {
+    try {
+        const response = await fetch(
+            "https://example.com/api/users"
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        console.log(data);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+getUsers();
+```
+
+Important concepts:
+
+- `fetch()` – sends the HTTP request.
+- `response` – contains the server response.
+- `response.json()` – converts the response body into a JavaScript object.
+- `async/await` – handles asynchronous operations.
+- `try/catch` – handles network and parsing errors.
+
+Important: Fetch does not automatically throw an error for HTTP errors like 404 or 500. You must check `response.ok`.
+
+### Sending POST requests
+
+```javascript
+fetch("/api/users", {
+    method: "POST",
+
+    headers: {
+        "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify({
+        name: "John",
+        email: "john@example.com"
+    })
+});
+```
+
+Here:
+
+- `method` specifies the HTTP method.
+- `headers` describe the request content.
+- `body` contains the data being sent.
+
+## 2. CORS (Cross-Origin Resource Sharing)
+
+CORS is a browser security mechanism that controls whether a webpage can access resources from another origin.
+
+First, understand what an origin means.
+
+An origin consists of three things:
+
+1. Protocol (HTTP/HTTPS)
+2. Domain
+3. Port
+
+For example:
+
+| URL                         | Origin           |
+| --------------------------- | ---------------- |
+| `https://example.com`       | Same origin      |
+| `https://example.com/users` | Same origin      |
+| `http://example.com`        | Different origin |
+| `https://api.example.com`   | Different origin |
+| `https://example.com:3000`  | Different origin |
+
+### Why does CORS exist?
+
+Imagine:
+
+- Your frontend runs on `http://localhost:3000`.
+- Your backend runs on `http://localhost:5000`.
+
+Your frontend sends a request to the backend.
+
+Although both run on localhost, their ports differ, so they have different origins.
+
+The browser checks whether the backend permits this cross-origin request.
+
+Frontend
+
+`localhost:3000`
+
+Cross-origin request
+
+Backend
+
+`localhost:5000`
+
+`Access-Control-Allow-Origin: http://localhost:3000`
+
+Browser allows JavaScript to access the response
+
+### How to enable CORS in Express
+
+First install:
+
+```bash
+npm install cors
+```
+
+Backend:
+
+```javascript
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+
+app.use(cors({
+    origin: "http://localhost:3000"
+}));
+
+app.listen(5000);
+```
+
+This allows the specified frontend origin to access the backend through browser requests.
+
+### What is a CORS preflight request?
+
+For certain cross-origin requests, the browser first sends an HTTP `OPTIONS` request to check whether the actual request is permitted.
+
+Example:
+
+```http
+OPTIONS /api/users HTTP/1.1
+Origin: http://localhost:3000
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type, authorization
+```
+
+The server responds with permission headers.
+
+```http
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Allow-Methods: GET, POST
+Access-Control-Allow-Headers: Content-Type, Authorization
+```
+
+If permission is granted, the browser proceeds with the actual request.
+
+Not every cross-origin request requires preflight. Simple requests can be sent without it.
+
+Security point: CORS is not authentication or authorization. It does not stop attackers from using tools like curl or Postman to send requests directly to your backend.
+
+## 3. Browser Security
+
+Browsers implement several security mechanisms to protect users, websites and their data.
+
+Understand these five important concepts.
+
+### A. Same-Origin Policy (SOP)
+
+SOP is a browser security rule that restricts JavaScript on one origin from accessing sensitive resources belonging to another origin.
+
+Example:
+
+Suppose you are logged into your bank website.
+
+You visit a malicious website in another tab.
+
+Without browser security restrictions, that website might try to read sensitive information from your bank website.
+
+SOP prevents unauthorized cross-origin access to such resources.
+
+Remember: SOP is the underlying restriction. CORS provides a controlled mechanism for servers to relax certain cross-origin restrictions.
+
+### B. Cookies
+
+Cookies are small pieces of data stored by the browser and commonly used for authentication and session management.
+
+Example:
+
+```http
+Set-Cookie: sessionId=abc123; HttpOnly; Secure; SameSite=Lax
+```
+
+Important cookie security attributes:
+
+| Attribute | Purpose                                     |
+| --------- | ------------------------------------------- |
+| HttpOnly  | Prevents JavaScript from reading the cookie |
+| Secure    | Sends cookie only over HTTPS                |
+| SameSite  | Controls cross-site cookie sending          |
+| Expires   | Defines expiration time                     |
+
+Why does HttpOnly matter?
+
+If an attacker exploits an XSS vulnerability, they may execute JavaScript inside your website.
+
+Without HttpOnly, malicious JavaScript could potentially steal accessible session cookies.
+
+HttpOnly prevents JavaScript from directly reading that cookie.
+
+### C. XSS (Cross-Site Scripting)
+
+XSS occurs when attackers inject malicious JavaScript into a webpage that executes in another user's browser.
+
+Example of unsafe code:
+
+```javascript
+document.body.innerHTML = userInput;
+```
+
+If `userInput` contains malicious HTML or JavaScript, it may execute in the page.
+
+Safer approach for displaying plain text:
+
+```javascript
+document.getElementById("output").textContent =
+    userInput;
+```
+
+Prevention:
+
+- Escape untrusted output.
+- Avoid unsafe HTML insertion.
+- Use Content Security Policy (CSP).
+- Validate and sanitize input where appropriate.
+
+### D. CSRF (Cross-Site Request Forgery)
+
+CSRF tricks an authenticated user's browser into sending an unwanted request to a website.
+
+Example:
+
+1. You log into a banking website.
+2. Your browser stores an authentication cookie.
+3. You visit a malicious website.
+4. That website attempts to trigger a money-transfer request to the bank.
+5. Your browser may automatically attach the bank's cookies.
+
+If the bank does not have appropriate CSRF protections, the request could succeed.
+
+Prevention:
+
+- CSRF tokens.
+- SameSite cookie attributes.
+- Origin/Referer validation.
+- Re-authentication for sensitive actions.
+
+### E. Content Security Policy (CSP)
+
+CSP is a browser security mechanism configured through HTTP response headers.
+
+It controls which sources are allowed to load scripts, styles, images and other resources.
+
+Example:
+
+```http
+Content-Security-Policy:
+  default-src 'self';
+  script-src 'self';
+  img-src 'self' https://images.example.com;
+```
+
+This policy:
+
+- Allows resources from the website's own origin by default.
+- Allows scripts only from the same origin.
+- Allows images from the same origin and a specified image domain.
+
+CSP helps reduce the impact of XSS attacks.
+
+## 4. Important security comparison
+
+| Concept  | Main purpose                                   |
+| -------- | ---------------------------------------------- |
+| Fetch    | Send HTTP requests from JavaScript             |
+| CORS     | Control cross-origin response access           |
+| SOP      | Restrict cross-origin access                   |
+| HttpOnly | Protect cookies from JavaScript access         |
+| SameSite | Control cross-site cookie sending              |
+| XSS      | Attack through injected scripts                |
+| CSRF     | Attack through unwanted authenticated requests |
+| CSP      | Restrict resource loading and script execution |
+
+## 5. Practical security scenario
+
+Imagine you are developing an institute management system.
+
+A teacher logs into the dashboard.
+
+Consider these situations:
+
+- Fetch: Frontend requests student records from the backend.
+- CORS: Backend allows requests from your institute dashboard's origin.
+- SOP: A malicious external website cannot freely read the dashboard's data.
+- HttpOnly: JavaScript cannot directly steal the session cookie.
+- XSS: An attacker attempts to inject JavaScript through a student's name field.
+- CSRF: An attacker attempts to make the teacher unknowingly submit an unauthorized request.
+- CSP: Browser restricts scripts from unauthorized external sources.
+
+These protections work together, but none replaces proper backend authentication, authorization and input validation.
+
+## 6. Relevance to your development goals
+
+- Full-stack: Use Fetch for API communication and configure CORS correctly between frontend and backend.
+- Cybersecurity: Understand XSS, CSRF, SOP, cookie theft and browser-based attacks.
+- System design: Design secure authentication, session management and frontend-backend communication.
+- Practical development: Configure Express CORS, secure cookies and CSP headers.

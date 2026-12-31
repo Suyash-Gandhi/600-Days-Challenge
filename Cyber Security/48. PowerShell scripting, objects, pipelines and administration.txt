@@ -1,0 +1,317 @@
+# 48. PowerShell Scripting, Objects, Pipelines and Administration
+
+PowerShell is a command-line shell and scripting language developed by Microsoft. It is primarily used to automate Windows administration, manage systems, execute commands and interact with operating system components.
+
+Think of PowerShell as a more powerful Windows Command Prompt (CMD).
+
+## 1. What is PowerShell?
+
+PowerShell allows you to:
+
+- Manage files, folders and processes.
+- Create and manage Windows users.
+- Check system information.
+- Monitor network connections.
+- Automate repetitive administrative tasks.
+- Execute security checks and collect logs.
+
+Example:
+
+```powershell
+Get-Process
+```
+
+Displays running processes on your Windows machine.
+
+Compare:
+
+| CMD                            | PowerShell                     |
+| ------------------------------ | ------------------------------ |
+| Older Windows command shell    | Modern scripting environment   |
+| Primarily text-based output    | Object-based output            |
+| Limited scripting capabilities | Powerful automation            |
+| Basic system administration    | Advanced system administration |
+
+## 2. PowerShell Objects
+
+This is one of the most important concepts.
+
+Unlike CMD, PowerShell primarily works with objects instead of plain text.
+
+An object contains:
+
+- Properties: Information about something.
+- Methods: Actions you can perform on something.
+
+Example:
+
+```powershell
+Get-Process
+```
+
+Returns process objects.
+
+A process object contains properties such as:
+
+```powershell
+Get-Process | Select-Object Name, Id, CPU
+```
+
+Example output:
+
+```plaintext
+Name       Id      CPU
+----       --      ---
+chrome     4520    12.5
+explorer   1200    4.2
+Code       3210    8.1
+```
+
+Here:
+
+- `Name` = Process name.
+- `Id` = Process ID (PID).
+- `CPU` = CPU usage time.
+
+You can inspect an object's available properties and methods:
+
+```powershell
+Get-Process | Get-Member
+```
+
+Why objects matter: You don't need to extract information from complicated text output. You can directly access the properties you need.
+
+## 3. PowerShell Pipelines
+
+A pipeline connects multiple commands using `|`.
+
+The output of one command becomes the input of another command.
+
+Example:
+
+```powershell
+Get-Process | Where-Object {$_.CPU -gt 10}
+```
+
+Let's understand it:
+
+1. `Get-Process` retrieves running processes.
+2. `|` passes process objects to the next command.
+3. `Where-Object` filters those objects.
+4. `$_.CPU -gt 10` selects processes whose CPU time is greater than 10.
+
+Another example:
+
+```powershell
+Get-Service | Where-Object {$_.Status -eq "Running"}
+```
+
+Displays only running Windows services.
+
+Useful pipeline commands:
+
+| Command          | Purpose                          |
+| ---------------- | -------------------------------- |
+| `Where-Object`   | Filter objects                   |
+| `Select-Object`  | Select properties                |
+| `Sort-Object`    | Sort objects                     |
+| `ForEach-Object` | Perform an action on each object |
+| `Measure-Object` | Calculate count, average, etc.   |
+
+Example combining multiple commands:
+
+```powershell
+Get-Process |
+Where-Object {$_.CPU -gt 10} |
+Sort-Object CPU -Descending |
+Select-Object -First 5 Name, Id, CPU
+```
+
+This finds the five processes with the highest CPU time among those exceeding 10.
+
+## 4. PowerShell Variables and Scripting
+
+Variables store information.
+
+Unlike Python, PowerShell variables start with `$`.
+
+```powershell
+$name = "Windows"
+$age = 25
+```
+
+Conditional statements:
+
+```powershell
+$cpu = 80
+
+if ($cpu -gt 70) {
+    Write-Output "High CPU usage"
+}
+else {
+    Write-Output "Normal CPU usage"
+}
+```
+
+Loops:
+
+```powershell
+1..5 | ForEach-Object {
+    Write-Output "Number: $_"
+}
+```
+
+Functions:
+
+```powershell
+function Check-System {
+    Get-ComputerInfo
+}
+
+Check-System
+```
+
+You can save these commands in a `.ps1` file and execute them as a script.
+
+## 5. Windows Administration Using PowerShell
+
+PowerShell provides commands for managing Windows.
+
+Some important commands:
+
+| Command                | Purpose                       |
+| ---------------------- | ----------------------------- |
+| `Get-ComputerInfo`     | System information            |
+| `Get-Process`          | Running processes             |
+| `Get-Service`          | Windows services              |
+| `Get-NetIPAddress`     | Network IP configuration      |
+| `Get-NetTCPConnection` | Active TCP connections        |
+| `Get-LocalUser`        | Local Windows accounts        |
+| `Get-EventLog`         | Retrieve event logs           |
+| `Get-ChildItem`        | List files and directories    |
+| `Get-ExecutionPolicy`  | Check script execution policy |
+
+Examples:
+
+Check network configuration:
+
+```powershell
+Get-NetIPAddress
+```
+
+Check active TCP connections:
+
+```powershell
+Get-NetTCPConnection
+```
+
+List local Windows users:
+
+```powershell
+Get-LocalUser
+```
+
+Check Windows services:
+
+```powershell
+Get-Service
+```
+
+Find stopped services:
+
+```powershell
+Get-Service | Where-Object {$_.Status -eq "Stopped"}
+```
+
+Some administrative commands require running PowerShell as Administrator.
+
+## 6. PowerShell and Cybersecurity
+
+PowerShell is particularly important because Windows administrators use it for legitimate automation, but attackers also abuse it to execute commands and perform malicious activities.
+
+Some cybersecurity applications:
+
+| Application        | What you investigate            |
+| ------------------ | ------------------------------- |
+| Process monitoring | Suspicious processes            |
+| Network monitoring | Unexpected connections          |
+| User auditing      | Unusual user accounts           |
+| Log analysis       | Suspicious system activities    |
+| Service monitoring | Unexpected services             |
+| Automation         | Collecting security information |
+
+For example, checking active network connections:
+
+```powershell
+Get-NetTCPConnection |
+Select-Object LocalAddress, LocalPort, RemoteAddress, RemotePort, State
+```
+
+This helps identify which remote systems your computer is communicating with.
+
+Another example: finding recently created local users:
+
+```powershell
+Get-LocalUser
+```
+
+You can investigate unfamiliar accounts further rather than assuming they are malicious.
+
+## 7. Practical Project: Windows Security Audit Script
+
+Create a file named `security-audit.ps1`.
+
+```powershell
+Write-Output "===== WINDOWS SECURITY AUDIT ====="
+
+Write-Output "`n--- SYSTEM INFORMATION ---"
+Get-ComputerInfo |
+Select-Object CsName, WindowsProductName, OsVersion
+
+Write-Output "`n--- RUNNING PROCESSES ---"
+Get-Process |
+Sort-Object CPU -Descending |
+Select-Object -First 5 Name, Id, CPU
+
+Write-Output "`n--- LOCAL USERS ---"
+Get-LocalUser |
+Select-Object Name, Enabled, LastLogon
+
+Write-Output "`n--- ACTIVE NETWORK CONNECTIONS ---"
+Get-NetTCPConnection |
+Select-Object LocalPort, RemoteAddress, RemotePort, State
+
+Write-Output "`n--- WINDOWS SERVICES ---"
+Get-Service |
+Where-Object {$_.Status -eq "Running"} |
+Select-Object -First 10 Name, Status
+
+Write-Output "`n===== AUDIT COMPLETED ====="
+```
+
+Run it:
+
+```powershell
+.\security-audit.ps1
+```
+
+This project introduces you to system enumeration and basic security auditing.
+
+Note: PowerShell's execution policy may prevent scripts from running. Check it with `Get-ExecutionPolicy`. Don't weaken system-wide security settings just to run an unfamiliar script.
+
+## 8. Relevance to Your Development and Cybersecurity Goals
+
+- Full-stack development: Automate application deployment, manage environment variables, and execute development scripts.
+- Cybersecurity: Investigate suspicious processes, users, network connections and Windows logs.
+- System design: Understand Windows administration, service management and operating-system automation.
+- Security auditing: Build scripts that collect system information and identify potentially suspicious configurations.
+
+## What you should remember
+
+1. PowerShell is a shell and scripting language.
+2. PowerShell works with objects, not just text.
+3. Pipelines (`|`) pass objects between commands.
+4. `Where-Object` filters objects; `Select-Object` selects properties.
+5. `.ps1` files contain PowerShell scripts.
+6. PowerShell is extensively used in both Windows administration and cybersecurity.
+
